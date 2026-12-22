@@ -1,0 +1,8 @@
+# Protect real live database exports from accidental public commits
+harvest.json
+*.csv
+.env
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
