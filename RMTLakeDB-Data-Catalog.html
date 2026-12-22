@@ -572,8 +572,8 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;margi
    <div class="greet-left">
     <div class="avatar-badge">DB</div>
     <div>
-     <div class="greet-title">RMTLakeDB Catalog</div>
-     <div class="small muted">ค้นหาตาราง คอลัมน์ ตัวอย่างข้อมูลแยกตามบริษัท และสร้าง Query พร้อมใช้</div>
+     <div class="greet-title">Search</div>
+     <div class="small muted">RMTLakeDB Catalog · ค้นหาตาราง คอลัมน์ ตัวอย่างข้อมูลแยกตามบริษัท และสร้าง Query พร้อมใช้</div>
     </div>
    </div>
    <div class="greet-center" id="homeFocusTitle">ตารางยอดนิยม &amp; ค้นหาจากตัวอย่าง</div>
@@ -658,7 +658,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;margi
 <section class="view" id="v-model"><div class="band"><div class="wrap">
  <div class="greet-bar" style="margin-bottom:18px;padding-bottom:16px">
   <div>
-   <h1>โมเดลข้อมูล <code>RMTLakeDB</code> (<code>bi_pm</code>)</h1>
+   <h1>Data Model</h1>
    <p class="lead" style="margin:6px 0 0" id="mlead">จัดกลุ่ม 44 views ใน <code>bi_pm</code> เป็น 8 กลุ่มงานหลัก พร้อมฟิลเตอร์ตัวอย่างข้อมูลตามบริษัทอัตโนมัติ</p>
   </div>
   <div class="row">
@@ -2261,7 +2261,7 @@ function renderTable(t) {
  const filterCol = getFilterColName(t);
  const mode = getCompanyMode(t);
  $('#tout').innerHTML = `
- <div class="crumb"><a href="#home" id="back">← ${S.q ? `ผลการค้นหา “${esc(S.q)}”` : 'กลับหน้าหลัก'}</a><span>/</span><a href="#model">${esc(d.th)}</a></div>
+ <div class="crumb"><a href="#home" id="back">← ${S.q ? `Search “${esc(S.q)}”` : 'Search'}</a><span>/</span><a href="#model">Data Model · ${esc(d.th)}</a></div>
  <div class="thead">
   <div class="row">${t.featured ? '<span class="badge b-honey">★ ตารางเด่น</span>' : ''}${certB(t)}${clsB(t)}${domB(t)}${subB(t)}${t.discovered ? '<span class="badge b-live">ดึงสดจาก DB</span>' : ''}</div>
   <h1 style="font-size:clamp(26px,3.8vw,38px)">${esc(t.th)}</h1>
@@ -2429,7 +2429,7 @@ function renderGuide() {
  $('#gout').innerHTML = `
  <div class="greet-bar" style="margin-bottom:18px;padding-bottom:16px">
   <div>
-   <h1>คู่มือ &amp; มาตรฐาน Data Governance</h1>
+   <h1>Guide &amp; Standards</h1>
    <p class="lead" style="margin:6px 0 0">สำหรับผู้ใช้ที่จะขอสิทธิ์ครั้งแรก และสำหรับ Data Owner / Steward ที่ดูแล RMTLakeDB catalog</p>
   </div>
  </div>
@@ -2672,11 +2672,10 @@ function route() {
   const on = a.getAttribute('href') === '#' + (v === 'table' ? 'home' : v);
   on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
  });
- if (v === 'home') renderHome();
+ if (v === 'home') { renderHome(); document.title = 'Search · RMTLakeDB Data Catalog'; }
  if (v === 'table') { renderTable(t); document.title = `${t.name} · RMTLakeDB Data Catalog`; }
- else document.title = 'RMTLakeDB Data Catalog';
- if (v === 'model') renderModel();
- if (v === 'guide') renderGuide();
+ if (v === 'model') { renderModel(); document.title = 'Data Model · RMTLakeDB Data Catalog'; }
+ if (v === 'guide') { renderGuide(); document.title = 'Guide & Standards · RMTLakeDB Data Catalog'; }
 }
 let lastView = '';
 addEventListener('hashchange', () => {
