@@ -553,14 +553,14 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;margi
    RMTLakeDB
    <small>bi_pm · 44 views</small>
   </a>
-  <nav id="nav" aria-label="หน้าหลัก">
-   <a href="#home">ค้นหา</a>
-   <a href="#model">สำรวจโมเดลข้อมูล</a>
-   <a href="#guide">คู่มือ &amp; มาตรฐาน</a>
+  <nav id="nav" aria-label="Main navigation">
+   <a href="#home">Search</a>
+   <a href="#model">Data Model</a>
+   <a href="#guide">Guide &amp; Standards</a>
   </nav>
   <div class="top-right">
-   <label class="co-pill" for="co">บริษัท <select id="co"></select></label>
-   <button class="iconbtn" id="themeBtn" title="สลับโหมดสว่าง / มืด" aria-label="สลับโหมดสี">☾</button>
+   <label class="co-pill" for="co">Company <select id="co"></select></label>
+   <button class="iconbtn" id="themeBtn" title="Toggle light / dark mode" aria-label="Toggle color theme">☾</button>
   </div>
  </header>
 </div>
@@ -768,7 +768,7 @@ const coLabel = () => S.co ? `${S.co} (${coCodes().join(', ')})` : '';
 const normCode = v => String(v ?? '').trim().replace(/^0+(?=\d{4}$)/, '');
 
 /* company picker (single source of truth) */
-const coOpts = () => `<option value="">ทุกบริษัท</option>` + C.companies.map(c => `<option value="${esc(c.tab)}"${S.co === c.tab ? ' selected' : ''}>${esc(c.tab)} · ${esc(c.codes.join('+'))}</option>`).join('');
+const coOpts = () => `<option value="">All Companies</option>` + C.companies.map(c => `<option value="${esc(c.tab)}"${S.co === c.tab ? ' selected' : ''}>${esc(c.tab)} · ${esc(c.codes.join('+'))}</option>`).join('');
 const setCo = v => {
  S.co = v;
  S.sampleAll = false;
