@@ -68,8 +68,8 @@
       },
       {
         id: 'mn_mo',
-        th: 'ใบแจ้งงาน & ใบสั่งงาน (MN / MO)',
-        short: 'ใบแจ้งงาน / MO',
+        th: 'MN/MO',
+        short: 'MN/MO',
         color: '#2563eb',
         scope: 'bi_pm',
         desc: 'วงจรแจ้งซ่อมและสั่งงานซ่อม (Notification & Maintenance Order) โดยตารางหลักที่แนะนำคือ vMNConclusion และ vMOConclusion',
