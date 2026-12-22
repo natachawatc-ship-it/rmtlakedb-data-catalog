@@ -118,7 +118,7 @@
       },
       {
         id: 'kpi',
-        th: 'KPI (bi_pm)',
+        th: 'KPI',
         short: 'KPI',
         color: '#7c3aed',
         scope: 'bi_pm',
