@@ -671,17 +671,11 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;margi
 
  <div class="mbar">
   <div class="row">
-   <span class="small muted">ตัวกรอง:</span>
-   <div class="seg" role="group" aria-label="ขอบเขตการแสดงผล">
+   <span class="small muted">แสดงผล:</span>
+   <div class="seg" role="group" aria-label="ตัวกรองตาราง">
     <button id="sc-main" aria-pressed="true">ทั้งหมด (bi_pm)</button>
     <button id="sc-feat" aria-pressed="false">★ ตารางเด่น</button>
-    <button id="sc-cert" aria-pressed="false">เฉพาะ Certified</button>
-    <button id="sc-all" aria-pressed="false">ทุก Schema</button>
    </div>
-  </div>
-  <div class="seg" role="group" aria-label="รูปแบบการแสดงผล">
-   <button id="gv-group" aria-pressed="true">จัดกลุ่มตามสายงาน</button>
-   <button id="gv-schema" aria-pressed="false">จัดกลุ่มตาม Schema</button>
   </div>
  </div>
 
@@ -746,7 +740,7 @@ try {
  const s = JSON.parse(localStorage.getItem('rmtcat3') || localStorage.getItem('db3cat2') || '{}');
  S.co = s.co || '';
  S.tool = s.tool || 'excel';
- S.scope = ['main', 'feat', 'cert', 'all'].includes(s.scope) ? s.scope : 'main';
+ S.scope = ['main', 'feat'].includes(s.scope) ? s.scope : 'main';
  S.theme = s.theme === 'dark' ? 'dark' : 'light';
 } catch (e) {}
 const save = () => {
@@ -1190,9 +1184,7 @@ function visibleTables() {
  return C.tables.filter(t => {
   const s = sch(t);
   if (S.scope === 'feat') return !!t.featured;
-  if (S.scope === 'cert') return t.cert === 'certified';
-  if (S.scope === 'main') return isTargetObject(s, t.name);
-  return true;
+  return isTargetObject(s, t.name);
  });
 }
 
@@ -1204,10 +1196,6 @@ function renderModel() {
 
  $('#sc-main').setAttribute('aria-pressed', S.scope === 'main');
  $('#sc-feat').setAttribute('aria-pressed', S.scope === 'feat');
- $('#sc-cert').setAttribute('aria-pressed', S.scope === 'cert');
- $('#sc-all').setAttribute('aria-pressed', S.scope === 'all');
- $('#gv-group').setAttribute('aria-pressed', S.groupView === 'business');
- $('#gv-schema').setAttribute('aria-pressed', S.groupView === 'schema');
 
  const activeDomains = C.domains.filter(d => pool.some(t => t.domain === d.id));
  if (S.domf !== 'all' && !activeDomains.some(d => d.id === S.domf)) S.domf = 'all';
@@ -1222,31 +1210,21 @@ function renderModel() {
  const sortFeat = list => [...list].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
  const shown = pool.filter(t => S.domf === 'all' || t.domain === S.domf);
 
- if (S.groupView === 'schema') {
-  const bySch = new Map();
-  shown.forEach(t => { const s = sch(t); if (!bySch.has(s)) bySch.set(s, []); bySch.get(s).push(t); });
-  $('#tlist').innerHTML = [...bySch.entries()].map(([s, list]) => `
-   <div class="grpsec">
-    <div class="grphead"><div><h3><i class="dot" style="background:${isBiPmSchema(s) ? '#2eb872' : '#6366f1'}"></i>Schema <code>${esc(s)}</code></h3></div><span class="badge">${list.length} views</span></div>
-    <div class="tgrid">${sortFeat(list).map(t => renderTableCard(t, '', false)).join('')}</div>
-   </div>`).join('');
- } else {
-  const groupsToShow = S.domf === 'all' ? activeDomains : activeDomains.filter(d => d.id === S.domf);
-  $('#tlist').innerHTML = groupsToShow.map(d => {
-   const list = sortFeat(shown.filter(t => t.domain === d.id));
-   if (!list.length) return '';
-   return `<div class="grpsec">
-    <div class="grphead">
-     <div><h3><i class="dot" style="background:${d.color}"></i>${esc(d.th)}</h3>${d.desc ? `<p>${esc(d.desc)}</p>` : ''}</div>
-     <span class="badge b-honey">${list.length} ตาราง</span>
-    </div>
-    <div class="tgrid">${list.map(t => renderTableCard(t, '', false)).join('')}</div>
-   </div>`;
-  }).join('');
- }
+ const groupsToShow = S.domf === 'all' ? activeDomains : activeDomains.filter(d => d.id === S.domf);
+ $('#tlist').innerHTML = groupsToShow.map(d => {
+  const list = sortFeat(shown.filter(t => t.domain === d.id));
+  if (!list.length) return '';
+  return `<div class="grpsec">
+   <div class="grphead">
+    <div><h3><i class="dot" style="background:${d.color}"></i>${esc(d.th)}</h3>${d.desc ? `<p>${esc(d.desc)}</p>` : ''}</div>
+    <span class="badge b-honey">${list.length} ตาราง</span>
+   </div>
+   <div class="tgrid">${list.map(t => renderTableCard(t, '', false)).join('')}</div>
+  </div>`;
+ }).join('');
  bindGo($('#tlist'));
 
- const U = (C.live?.uncatalogued || []).filter(u => S.scope === 'all' || isTargetObject(u.schema, u.name));
+ const U = (C.live?.uncatalogued || []).filter(u => isTargetObject(u.schema, u.name));
  $('#uncat').innerHTML = U.length ? `<div class="surface" style="margin-top:22px"><h2>พบเพิ่มใน RMTLAKEDB (${U.length})</h2><p class="small muted">ตารางที่รอเพิ่มคำอธิบายโดย Data Steward</p><div class="scroll" style="max-height:420px;overflow-y:auto"><table class="stack"><thead><tr><th>Object</th><th>ชนิด</th><th>คอลัมน์</th></tr></thead><tbody>${U.slice(0, 300).map(u => `<tr><td><code>${esc(u.schema)}.${esc(u.name)}</code></td><td>${esc(u.type)}</td><td>${esc(u.columns)}</td></tr>`).join('')}</tbody></table></div></div>` : '';
 
  drawErd(pool);
@@ -1254,10 +1232,6 @@ function renderModel() {
 
 $('#sc-main').onclick = () => { S.scope = 'main'; save(); renderModel(); };
 $('#sc-feat').onclick = () => { S.scope = 'feat'; save(); renderModel(); };
-$('#sc-cert').onclick = () => { S.scope = 'cert'; save(); renderModel(); };
-$('#sc-all').onclick = () => { S.scope = 'all'; save(); renderModel(); };
-$('#gv-group').onclick = () => { S.groupView = 'business'; renderModel(); };
-$('#gv-schema').onclick = () => { S.groupView = 'schema'; renderModel(); };
 
 function drawErd(pool) {
  const tables = pool || visibleTables();
