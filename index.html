@@ -323,6 +323,7 @@ th{font-weight:600;font-size:12.5px;color:var(--mute);text-transform:none}
 }
 .tcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:var(--line-strong)}
 .tcard.rec{border:1.5px solid var(--jet);box-shadow:var(--shadow)}
+.tcard.feat{border:1.5px solid var(--honey-2);background:linear-gradient(180deg,rgba(248,207,92,.14) 0%,var(--card-solid) 42%);box-shadow:0 12px 28px rgba(235,180,45,.14)}
 .tcard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
 .tcard-title{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:600;color:var(--ink)}
 .tcard-meta{
@@ -550,7 +551,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;margi
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="5" cy="5" r="2.5" fill="currentColor"/><circle cx="11" cy="5" r="2.5" fill="currentColor" opacity=".45"/><circle cx="5" cy="11" r="2.5" fill="currentColor" opacity=".45"/><circle cx="11" cy="11" r="2.5" fill="currentColor"/></svg>
    </span>
    RMTLakeDB
-   <small>bi_pm* · dbo.KPI*</small>
+   <small>bi_pm · 44 views</small>
   </a>
   <nav id="nav" aria-label="หน้าหลัก">
    <a href="#home">ค้นหา</a>
@@ -596,8 +597,8 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;margi
     </div>
 
     <div class="kpi-hero">
-     <div class="kpi-big" id="kpiTotal">20</div>
-     <div class="kpi-sub" id="kpiSub">ตารางใน bi_pm* และ dbo.KPI*</div>
+     <div class="kpi-big" id="kpiTotal">44</div>
+     <div class="kpi-sub" id="kpiSub">ตารางใน schema bi_pm (8 กลุ่มงาน)</div>
     </div>
 
     <div class="honey-card">
@@ -606,8 +607,8 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;margi
       <span class="honey-pill">Statistic</span>
      </div>
      <div class="honey-grid" id="honeyStats">
-      <div><b>17</b><small>bi_pm*</small></div>
-      <div><b>3</b><small>dbo.KPI*</small></div>
+      <div><b>44</b><small>bi_pm</small></div>
+      <div><b>8</b><small>กลุ่มงาน</small></div>
       <div><b>9</b><small>บริษัท</small></div>
      </div>
      <button class="honey-fab" id="goModelBtn" title="ไปหน้าสำรวจโมเดลข้อมูล" aria-label="สำรวจโมเดลข้อมูล">→</button>
@@ -657,8 +658,8 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;margi
 <section class="view" id="v-model"><div class="band"><div class="wrap">
  <div class="greet-bar" style="margin-bottom:18px;padding-bottom:16px">
   <div>
-   <h1>โมเดลข้อมูล <code>bi_pm*</code> / <code>bi.pm*</code> และ <code>dbo.KPI*</code></h1>
-   <p class="lead" style="margin:6px 0 0" id="mlead">จัดกลุ่มตาราง/view ใน <code>RMTLAKEDB</code> ตามสายงานจริง พร้อมฟิลเตอร์ตัวอย่างข้อมูลตามบริษัทอัตโนมัติ</p>
+   <h1>โมเดลข้อมูล <code>RMTLakeDB</code> (<code>bi_pm</code>)</h1>
+   <p class="lead" style="margin:6px 0 0" id="mlead">จัดกลุ่ม 44 views ใน <code>bi_pm</code> เป็น 8 กลุ่มงานหลัก พร้อมฟิลเตอร์ตัวอย่างข้อมูลตามบริษัทอัตโนมัติ</p>
   </div>
   <div class="row">
    <input type="file" id="impFile" accept=".json,.csv" hidden>
@@ -670,12 +671,12 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;margi
 
  <div class="mbar">
   <div class="row">
-   <span class="small muted">ขอบเขต:</span>
-   <div class="seg" role="group" aria-label="ขอบเขต Schema">
-    <button id="sc-main" aria-pressed="true">bi_pm* + dbo.KPI*</button>
-    <button id="sc-bipm" aria-pressed="false">เฉพาะ bi_pm*</button>
-    <button id="sc-dbokpi" aria-pressed="false">เฉพาะ dbo.KPI*</button>
-    <button id="sc-all" aria-pressed="false">ทั้งหมด</button>
+   <span class="small muted">ตัวกรอง:</span>
+   <div class="seg" role="group" aria-label="ขอบเขตการแสดงผล">
+    <button id="sc-main" aria-pressed="true">ทั้งหมด (bi_pm)</button>
+    <button id="sc-feat" aria-pressed="false">★ ตารางเด่น</button>
+    <button id="sc-cert" aria-pressed="false">เฉพาะ Certified</button>
+    <button id="sc-all" aria-pressed="false">ทุก Schema</button>
    </div>
   </div>
   <div class="seg" role="group" aria-label="รูปแบบการแสดงผล">
@@ -745,7 +746,7 @@ try {
  const s = JSON.parse(localStorage.getItem('rmtcat3') || localStorage.getItem('db3cat2') || '{}');
  S.co = s.co || '';
  S.tool = s.tool || 'excel';
- S.scope = ['main', 'bipm', 'dbokpi', 'all'].includes(s.scope) ? s.scope : 'main';
+ S.scope = ['main', 'feat', 'cert', 'all'].includes(s.scope) ? s.scope : 'main';
  S.theme = s.theme === 'dark' ? 'dark' : 'light';
 } catch (e) {}
 const save = () => {
@@ -878,10 +879,10 @@ function renderTableCard(t, noteHtml, isRec, extraBadge = '') {
  const coMeta = cObj
   ? (mode === 'shared' ? `กลาง (${sampleCount} แถว)` : `${cObj.tab} · ${sampleCount} แถว`)
   : (filterCol || (mode === 'fixed' ? (t.fixedCo || []).join(',') : 'ใช้ร่วมกัน'));
- return `<button class="tcard${isRec ? ' rec' : ''}" data-go="${esc(slug(t.id))}">
+ return `<button class="tcard${isRec ? ' rec' : ''}${t.featured ? ' feat' : ''}" data-go="${esc(slug(t.id))}">
   <div class="tcard-top">
    <div class="tcard-title"><i class="dot" style="background:${d.color}"></i><span>${esc(t.th)}</span></div>
-   <div class="row" style="gap:5px;justify-content:flex-end">${isRec ? '<span class="badge b-honey">แนะนำ</span>' : ''}${t.discovered ? '<span class="badge b-live">ดึงสด</span>' : ''}${extraBadge}${certB(t, true)}${t.cls === 'confidential' ? '<span class="badge b-conf">Confidential</span>' : ''}</div>
+   <div class="row" style="gap:5px;justify-content:flex-end">${t.featured ? '<span class="badge b-honey">★ เด่น</span>' : ''}${isRec && !t.featured ? '<span class="badge b-honey">แนะนำ</span>' : ''}${t.discovered ? '<span class="badge b-live">ดึงสด</span>' : ''}${extraBadge}${certB(t, true)}${t.cls === 'confidential' ? '<span class="badge b-conf">Confidential</span>' : ''}</div>
   </div>
   <div class="tcard-meta">
    <div><small>Technical Name</small><span class="mono">${esc(full(t))}</span></div>
@@ -928,15 +929,14 @@ function interpret(q) {
 }
 
 function updateHomeSummary() {
- const bipmCount = C.tables.filter(t => isBiPmSchema(sch(t))).length;
- const kpiCount = C.tables.filter(t => isDboKpi(sch(t), t.name)).length;
- const total = bipmCount + kpiCount;
+ const total = C.tables.length;
+ const groupCount = C.domains.filter(d => C.tables.some(t => t.domain === d.id)).length;
  $('#kpiTotal').textContent = total;
  $('#kpiSub').textContent = S.co
   ? `พร้อมตัวอย่างกรองสำหรับบริษัท ${coLabel()}`
-  : `ตารางใน bi_pm* (${bipmCount}) และ dbo.KPI* (${kpiCount})`;
+  : `ตารางใน schema bi_pm ครอบคลุม ${groupCount} กลุ่มงาน`;
  $('#ctxCoSub').textContent = S.co ? `กำลังกรอง: ${coLabel()}` : `ทุกบริษัท (${C.companies.length} กลุ่ม)`;
- $('#honeyStats').innerHTML = `<div><b>${bipmCount}</b><small>bi_pm*</small></div><div><b>${kpiCount}</b><small>dbo.KPI*</small></div><div><b>${C.companies.length}</b><small>บริษัท</small></div>`;
+ $('#honeyStats').innerHTML = `<div><b>${total}</b><small>bi_pm</small></div><div><b>${groupCount}</b><small>กลุ่มงาน</small></div><div><b>${C.companies.length}</b><small>บริษัท</small></div>`;
  $('#quickQs').innerHTML = C.questions.map(x => `<button class="qitem" data-go="${esc(slug(x.t[0]))}"><div><b>${esc(x.q)}</b><small>${esc((byId[x.t[0]] || {}).name || x.t[0])}</small></div><span class="tri">▸</span></button>`).join('');
  bindGo($('#quickQs'));
 }
@@ -945,8 +945,8 @@ function renderHome() {
  updateHomeSummary();
  const o = $('#homeout');
  if (!S.q.trim()) {
-  $('#homeFocusTitle').textContent = S.co ? `ตารางหลักสำหรับ ${S.co}` : 'ตารางยอดนิยม (Certified & หลัก)';
-  const featured = ['V_PM_COST_ACTUAL_ALL', 'vMOConclusion', 'vPR_PO_Status', 'vMS_CAT_Company', 'MS_KPI_MTCost']
+  $('#homeFocusTitle').textContent = S.co ? `ตารางเด่นสำหรับ ${S.co}` : 'ตารางเด่น & ยอดนิยม (Featured)';
+  const featured = ['vMNConclusion', 'vMOConclusion', 'V_CostMonitoring_All_BU', 'vPR_PO_Status', 'vStockBalance', 'vMS_KPI_MTCost']
    .map(id => byId[id]).filter(Boolean);
   o.innerHTML = `<div class="stack-cards">${featured.map((t, i) => renderTableCard(t, esc(t.desc).slice(0, 74) + '…', i === 0)).join('')}</div>`;
   return bindGo(o);
@@ -1141,7 +1141,7 @@ function renderTable(t) {
  $('#tout').innerHTML = `
  <div class="crumb"><a href="#home" id="back">← ${S.q ? `ผลการค้นหา “${esc(S.q)}”` : 'กลับหน้าหลัก'}</a><span>/</span><a href="#model">${esc(d.th)}</a></div>
  <div class="thead">
-  <div class="row">${certB(t)}${clsB(t)}${domB(t)}${subB(t)}${t.discovered ? '<span class="badge b-live">ดึงสดจาก DB</span>' : ''}</div>
+  <div class="row">${t.featured ? '<span class="badge b-honey">★ ตารางเด่น</span>' : ''}${certB(t)}${clsB(t)}${domB(t)}${subB(t)}${t.discovered ? '<span class="badge b-live">ดึงสดจาก DB</span>' : ''}</div>
   <h1 style="font-size:clamp(26px,3.8vw,38px)">${esc(t.th)}</h1>
   <div class="tech"><code>${esc(full(t))}</code><button class="btn sm" data-copy="tname">คัดลอกชื่อตาราง</button><span id="tname" hidden>${esc(full(t))}</span></div>
   <p style="font-size:16px;color:var(--ink-2);margin:2px 0 0">${esc(t.desc)}</p>
@@ -1189,8 +1189,8 @@ function renderTable(t) {
 function visibleTables() {
  return C.tables.filter(t => {
   const s = sch(t);
-  if (S.scope === 'bipm') return isBiPmSchema(s);
-  if (S.scope === 'dbokpi') return isDboKpi(s, t.name);
+  if (S.scope === 'feat') return !!t.featured;
+  if (S.scope === 'cert') return t.cert === 'certified';
   if (S.scope === 'main') return isTargetObject(s, t.name);
   return true;
  });
@@ -1199,11 +1199,12 @@ function visibleTables() {
 function renderModel() {
  const pool = visibleTables();
  const schemasFound = [...new Set(pool.map(sch))];
- $('#mlead').innerHTML = `${pool.length} ตาราง/view ใน schema ${schemasFound.map(s => `<code>${esc(s)}</code>`).join(', ')} · จัดกลุ่มใหม่ตามสายงาน${S.co ? ` · กำลังกรองบริษัท <b>${esc(coLabel())}</b>` : ''}`;
+ const groupCount = C.domains.filter(d => pool.some(t => t.domain === d.id)).length;
+ $('#mlead').innerHTML = `${pool.length} views ใน ${groupCount} กลุ่มงาน (${schemasFound.map(s => `<code>${esc(s)}</code>`).join(', ')})${S.co ? ` · กำลังกรองบริษัท <b>${esc(coLabel())}</b>` : ''}`;
 
  $('#sc-main').setAttribute('aria-pressed', S.scope === 'main');
- $('#sc-bipm').setAttribute('aria-pressed', S.scope === 'bipm');
- $('#sc-dbokpi').setAttribute('aria-pressed', S.scope === 'dbokpi');
+ $('#sc-feat').setAttribute('aria-pressed', S.scope === 'feat');
+ $('#sc-cert').setAttribute('aria-pressed', S.scope === 'cert');
  $('#sc-all').setAttribute('aria-pressed', S.scope === 'all');
  $('#gv-group').setAttribute('aria-pressed', S.groupView === 'business');
  $('#gv-schema').setAttribute('aria-pressed', S.groupView === 'schema');
@@ -1218,6 +1219,7 @@ function renderModel() {
   .map(d => `<button data-d="${d.id}" aria-pressed="${S.domf === d.id}">${d.color ? `<i class="dot" style="background:${d.color}"></i>` : ''}${esc(d.th)} <span class="muted">${dc[d.id] || 0}</span></button>`).join('');
  $('#dom').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.domf = b.dataset.d; renderModel(); };
 
+ const sortFeat = list => [...list].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
  const shown = pool.filter(t => S.domf === 'all' || t.domain === S.domf);
 
  if (S.groupView === 'schema') {
@@ -1225,13 +1227,13 @@ function renderModel() {
   shown.forEach(t => { const s = sch(t); if (!bySch.has(s)) bySch.set(s, []); bySch.get(s).push(t); });
   $('#tlist').innerHTML = [...bySch.entries()].map(([s, list]) => `
    <div class="grpsec">
-    <div class="grphead"><div><h3><i class="dot" style="background:${isBiPmSchema(s) ? '#2eb872' : '#6366f1'}"></i>Schema <code>${esc(s)}</code></h3></div><span class="badge">${list.length} ตาราง/view</span></div>
-    <div class="tgrid">${list.map(t => renderTableCard(t, '', false)).join('')}</div>
+    <div class="grphead"><div><h3><i class="dot" style="background:${isBiPmSchema(s) ? '#2eb872' : '#6366f1'}"></i>Schema <code>${esc(s)}</code></h3></div><span class="badge">${list.length} views</span></div>
+    <div class="tgrid">${sortFeat(list).map(t => renderTableCard(t, '', false)).join('')}</div>
    </div>`).join('');
  } else {
   const groupsToShow = S.domf === 'all' ? activeDomains : activeDomains.filter(d => d.id === S.domf);
   $('#tlist').innerHTML = groupsToShow.map(d => {
-   const list = shown.filter(t => t.domain === d.id);
+   const list = sortFeat(shown.filter(t => t.domain === d.id));
    if (!list.length) return '';
    return `<div class="grpsec">
     <div class="grphead">
@@ -1244,20 +1246,15 @@ function renderModel() {
  }
  bindGo($('#tlist'));
 
- const U = (C.live?.uncatalogued || []).filter(u => {
-  if (S.scope === 'bipm') return isBiPmSchema(u.schema);
-  if (S.scope === 'dbokpi') return isDboKpi(u.schema, u.name);
-  if (S.scope === 'main') return isTargetObject(u.schema, u.name);
-  return true;
- });
+ const U = (C.live?.uncatalogued || []).filter(u => S.scope === 'all' || isTargetObject(u.schema, u.name));
  $('#uncat').innerHTML = U.length ? `<div class="surface" style="margin-top:22px"><h2>พบเพิ่มใน RMTLAKEDB (${U.length})</h2><p class="small muted">ตารางที่รอเพิ่มคำอธิบายโดย Data Steward</p><div class="scroll" style="max-height:420px;overflow-y:auto"><table class="stack"><thead><tr><th>Object</th><th>ชนิด</th><th>คอลัมน์</th></tr></thead><tbody>${U.slice(0, 300).map(u => `<tr><td><code>${esc(u.schema)}.${esc(u.name)}</code></td><td>${esc(u.type)}</td><td>${esc(u.columns)}</td></tr>`).join('')}</tbody></table></div></div>` : '';
 
  drawErd(pool);
 }
 
 $('#sc-main').onclick = () => { S.scope = 'main'; save(); renderModel(); };
-$('#sc-bipm').onclick = () => { S.scope = 'bipm'; save(); renderModel(); };
-$('#sc-dbokpi').onclick = () => { S.scope = 'dbokpi'; save(); renderModel(); };
+$('#sc-feat').onclick = () => { S.scope = 'feat'; save(); renderModel(); };
+$('#sc-cert').onclick = () => { S.scope = 'cert'; save(); renderModel(); };
 $('#sc-all').onclick = () => { S.scope = 'all'; save(); renderModel(); };
 $('#gv-group').onclick = () => { S.groupView = 'business'; renderModel(); };
 $('#gv-schema').onclick = () => { S.groupView = 'schema'; renderModel(); };

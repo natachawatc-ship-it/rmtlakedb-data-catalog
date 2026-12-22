@@ -323,6 +323,7 @@ th{font-weight:600;font-size:12.5px;color:var(--mute);text-transform:none}
 }
 .tcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:var(--line-strong)}
 .tcard.rec{border:1.5px solid var(--jet);box-shadow:var(--shadow)}
+.tcard.feat{border:1.5px solid var(--honey-2);background:linear-gradient(180deg,rgba(248,207,92,.14) 0%,var(--card-solid) 42%);box-shadow:0 12px 28px rgba(235,180,45,.14)}
 .tcard-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
 .tcard-title{display:flex;align-items:center;gap:9px;font-size:17px;font-weight:600;color:var(--ink)}
 .tcard-meta{
@@ -550,7 +551,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;margi
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="5" cy="5" r="2.5" fill="currentColor"/><circle cx="11" cy="5" r="2.5" fill="currentColor" opacity=".45"/><circle cx="5" cy="11" r="2.5" fill="currentColor" opacity=".45"/><circle cx="11" cy="11" r="2.5" fill="currentColor"/></svg>
    </span>
    RMTLakeDB
-   <small>bi_pm* · dbo.KPI*</small>
+   <small>bi_pm · 44 views</small>
   </a>
   <nav id="nav" aria-label="หน้าหลัก">
    <a href="#home">ค้นหา</a>
@@ -596,8 +597,8 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;margi
     </div>
 
     <div class="kpi-hero">
-     <div class="kpi-big" id="kpiTotal">20</div>
-     <div class="kpi-sub" id="kpiSub">ตารางใน bi_pm* และ dbo.KPI*</div>
+     <div class="kpi-big" id="kpiTotal">44</div>
+     <div class="kpi-sub" id="kpiSub">ตารางใน schema bi_pm (8 กลุ่มงาน)</div>
     </div>
 
     <div class="honey-card">
@@ -606,8 +607,8 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;margi
       <span class="honey-pill">Statistic</span>
      </div>
      <div class="honey-grid" id="honeyStats">
-      <div><b>17</b><small>bi_pm*</small></div>
-      <div><b>3</b><small>dbo.KPI*</small></div>
+      <div><b>44</b><small>bi_pm</small></div>
+      <div><b>8</b><small>กลุ่มงาน</small></div>
       <div><b>9</b><small>บริษัท</small></div>
      </div>
      <button class="honey-fab" id="goModelBtn" title="ไปหน้าสำรวจโมเดลข้อมูล" aria-label="สำรวจโมเดลข้อมูล">→</button>
@@ -657,8 +658,8 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;margi
 <section class="view" id="v-model"><div class="band"><div class="wrap">
  <div class="greet-bar" style="margin-bottom:18px;padding-bottom:16px">
   <div>
-   <h1>โมเดลข้อมูล <code>bi_pm*</code> / <code>bi.pm*</code> และ <code>dbo.KPI*</code></h1>
-   <p class="lead" style="margin:6px 0 0" id="mlead">จัดกลุ่มตาราง/view ใน <code>RMTLAKEDB</code> ตามสายงานจริง พร้อมฟิลเตอร์ตัวอย่างข้อมูลตามบริษัทอัตโนมัติ</p>
+   <h1>โมเดลข้อมูล <code>RMTLakeDB</code> (<code>bi_pm</code>)</h1>
+   <p class="lead" style="margin:6px 0 0" id="mlead">จัดกลุ่ม 44 views ใน <code>bi_pm</code> เป็น 8 กลุ่มงานหลัก พร้อมฟิลเตอร์ตัวอย่างข้อมูลตามบริษัทอัตโนมัติ</p>
   </div>
   <div class="row">
    <input type="file" id="impFile" accept=".json,.csv" hidden>
@@ -670,12 +671,12 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;margi
 
  <div class="mbar">
   <div class="row">
-   <span class="small muted">ขอบเขต:</span>
-   <div class="seg" role="group" aria-label="ขอบเขต Schema">
-    <button id="sc-main" aria-pressed="true">bi_pm* + dbo.KPI*</button>
-    <button id="sc-bipm" aria-pressed="false">เฉพาะ bi_pm*</button>
-    <button id="sc-dbokpi" aria-pressed="false">เฉพาะ dbo.KPI*</button>
-    <button id="sc-all" aria-pressed="false">ทั้งหมด</button>
+   <span class="small muted">ตัวกรอง:</span>
+   <div class="seg" role="group" aria-label="ขอบเขตการแสดงผล">
+    <button id="sc-main" aria-pressed="true">ทั้งหมด (bi_pm)</button>
+    <button id="sc-feat" aria-pressed="false">★ ตารางเด่น</button>
+    <button id="sc-cert" aria-pressed="false">เฉพาะ Certified</button>
+    <button id="sc-all" aria-pressed="false">ทุก Schema</button>
    </div>
   </div>
   <div class="seg" role="group" aria-label="รูปแบบการแสดงผล">
@@ -711,847 +712,1132 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;margi
 <footer class="band"><div class="wrap" id="foot"></div></footer>
 
 <script id="catalog-data">
-/* RMTLakeDB (DB3) data catalog — metadata
- * Source of truth for the catalog page (index.html). Maintained by Data Stewards.
- * Focused on schemas starting with bi_pm / bi.pm (plus optional dbo KPI views).
- * Supports live metadata & per-company sample override via harvest.json (Phase 2).
- *
- * Column fields: n = technical name, b = business meaning, t = type, sap = SAP field,
- *                k = PK/FK, p = value pattern id (see patterns), d = extra note
- * Table fields:  domain = business group id, sub = sub-group label,
- *                co = direct company code column, coMode = direct|prefix|bu|fixed|shared,
- *                coCol = column used for prefix/bu filtering when co is empty,
- *                fixedCo = array of company codes if table only holds specific companies
+/* RMTLakeDB (DB3) Data Catalog — Metadata (v0.4)
+ * 8 Business Groups · 44 views in schema bi_pm
+ * Includes complete 9-company sample rows for dynamic company filtering
+ * and supports live metadata / per-company sample override via harvest.json.
  */
-window.CATALOG = {
-  version: '0.3',
-  updated: '2026-12-22',
-  about: 'Catalog สำหรับฐานข้อมูล RMTLAKEDB (DB3) ครอบคลุม schema ที่ขึ้นต้นด้วย bi_pm / bi.pm และ schema dbo ที่ขึ้นต้นด้วย KPI (dbo.KPI* / dbo.MS_KPI_*) จัดกลุ่มใหม่ตามสายงาน และรองรับการดึง metadata และตัวอย่างข้อมูลสดแยกตามบริษัทผ่าน harvest.json',
-  source: {
-    database: 'RMTLAKEDB',
-    schema: 'bi_pm',
-    schemaPrefixes: ['bi_pm', 'bi.pm'],
-    dboTablePrefixes: ['KPI', 'MS_KPI'],
-    endpoint: 'xxxxxxxx.datawarehouse.fabric.microsoft.com',
-    endpointNote: 'ชื่อ server จริงขอได้จาก Data Custodian (ทีม Fabric) หลังได้รับอนุมัติสิทธิ์ — ไม่เผยแพร่ใน catalog'
-  },
+(function () {
+  const CO9 = [
+    {tab: 'ROC', names: ['ROC'], codes: ['0470'], buAliases: ['ROC', 'Olefins'], full: 'RAYONG OLEFINS CO., LTD.', ppl: '0470', pl: '0470', sec: 'HD1', cc: '04701042', mo: '4010023456', mn: '2010004512', eq: '000000000010023456', fl: '0470-HD1-P101', wc: 'MECH-HD1', pg: 'ME1'},
+    {tab: 'MOC', names: ['MOC'], codes: ['7850'], buAliases: ['MOC', 'Olefins'], full: 'MAP TA PHUT OLEFINS', ppl: '7850', pl: '7850', sec: 'CCS', cc: '78501021', mo: '4020011890', mn: '2020003104', eq: '000000000020004410', fl: '7850-CCS-GD312', wc: 'INST-CCS', pg: 'IE1'},
+    {tab: 'TPE', names: ['TPE'], codes: ['0100'], buAliases: ['TPE', 'Polymer', 'Poly'], full: 'THAI POLYETHYLENE', ppl: '0100', pl: '0100', sec: 'LD1', cc: '01000501', mo: '4030005512', mn: '2030001920', eq: '000000000030007788', fl: '0100-LD1-M205', wc: 'ELEC-LD1', pg: 'EM1'},
+    {tab: 'MMA', names: ['TMMA'], codes: ['1190'], buAliases: ['MMA', 'TMMA'], full: 'THAI MMA CO., LTD.', ppl: '1190', pl: '1190', sec: 'B01', cc: '11909121', mo: '4040000877', mn: '2040000811', eq: '000000000040000321', fl: '1190-B01-E201', wc: 'MECH-B01', pg: 'ME2'},
+    {tab: 'MRR', names: ['MTT', 'RTC'], codes: ['1050', '0790'], buAliases: ['MRR', 'MTT', 'RTC'], full: 'MTT (Map Ta Phut Tank) + RTC', rollup: true, ppl: '1050', pl: '1050', sec: 'TK1', cc: '10502110', mo: '4050004120', mn: '2050002210', eq: '000000000050001122', fl: '1050-TK1-P301', wc: 'MECH-TK1', pg: 'ME1'},
+    {tab: 'CPD', names: ['GSC', 'ICO'], codes: ['6140', '2220'], buAliases: ['CPD', 'GSC', 'ICO'], full: 'GSC (Grand Siam) + ICO (SCG ICO)', rollup: true, ppl: '6140', pl: '6140', sec: 'CP1', cc: '61401201', mo: '4060007731', mn: '2060003408', eq: '000000000060004890', fl: '6140-CP1-EX02', wc: 'MECH-CP1', pg: 'ME1'},
+    {tab: 'RIL', names: ['RIL'], codes: ['1160'], buAliases: ['RIL'], full: 'RAYONG INDUSTRIAL LAND', ppl: '1160', pl: '1160', sec: 'UT1', cc: '11601010', mo: '4070001188', mn: '2070000950', eq: '000000000010023456', fl: '1160-UT1-CW05', wc: 'MECH-UT1', pg: 'ME1'},
+    {tab: 'TPC', names: ['TPC'], codes: ['5260'], buAliases: ['TPC', 'Vinyl'], full: 'THAI PLASTIC AND CHEMICALS', ppl: '5260', pl: '5260', sec: 'PVC', cc: '52604100', mo: '4080009340', mn: '2080004815', eq: '000000000070002211', fl: '5260-PVC-R102', wc: 'MECH-PVC', pg: 'ME1'},
+    {tab: 'TPR', names: ['TPR'], codes: ['7790'], buAliases: ['TPR'], full: 'THAI PET RESIN', ppl: '7790', pl: '7790', sec: 'PET', cc: '77901102', mo: '4090002265', mn: '2090001344', eq: '000000000010023456', fl: '7790-PET-P410', wc: 'MECH-PET', pg: 'ME1'}
+  ];
 
-  /* Re-grouped domains for bi_pm* / bi.pm* schemas (+ optional dbo KPI) */
-  domains: [
-    {
-      id: 'master_asset',
-      th: 'ข้อมูลหลัก & สินทรัพย์ (Master & Asset)',
-      short: 'Master & Asset',
-      color: '#d97706',
-      scope: 'bi_pm',
-      desc: 'ตารางมิติอ้างอิงกลาง (Company, Cost Center, Planner Group, Activity Type) และข้อมูลเครื่องจักร ตำแหน่งติดตั้ง วัสดุ/อะไหล่',
-      owner: 'หัวหน้าฝ่ายวางแผนซ่อมบำรุง / Reliability (รอยืนยัน)',
-      steward: 'ทีม Maintenance Planning & Asset Data (รอยืนยัน)'
+  // Expand all 11 SAP company codes (including both codes of rollup groups MRR & CPD)
+  const UNITS = [
+    {code: '0470', name: 'ROC', full: 'RAYONG OLEFINS CO., LTD.', bu: 'ROC', buGrp: 'Olefins', sec: 'HD1', loc: 'HDPE-1', cc: '04701042', mo: '4010023456', mn: '2010004512', eq: '000000000010023456', fl: '0470-HD1-P101', wc: 'MECH-HD1', pg: 'ME1', mat: '100234567', matDesc: 'MECHANICAL SEAL 2IN', res: '900102341', po: '4500123456', pr: '1001234567', mp: '300001101', tl: 'TL-PUMP-01', vnd: 'V100041', vndName: 'Vendor A (sample)', amt: '18450.00'},
+    {code: '7850', name: 'MOC', full: 'MAP TA PHUT OLEFINS', bu: 'MOC', buGrp: 'Olefins', sec: 'CCS', loc: 'CRACKER-2', cc: '78501021', mo: '4020011890', mn: '2020003104', eq: '000000000020004410', fl: '7850-CCS-GD312', wc: 'INST-CCS', pg: 'IE1', mat: '100512990', matDesc: 'CONTROL VALVE TRIM', res: '900102488', po: '4500124001', pr: '1001239001', mp: '300001245', tl: 'TL-VALV-02', vnd: 'V100052', vndName: 'Vendor B (sample)', amt: '12300.00'},
+    {code: '0100', name: 'TPE', full: 'THAI POLYETHYLENE', bu: 'Polymer', buGrp: 'Polymer', sec: 'LD1', loc: 'LDPE-1', cc: '01000501', mo: '4030005512', mn: '2030001920', eq: '000000000030007788', fl: '0100-LD1-M205', wc: 'ELEC-LD1', pg: 'EM1', mat: '100877120', matDesc: 'BEARING 6312 C3', res: '900102610', po: '4500125020', pr: '1001240555', mp: '300002210', tl: 'TL-MOTR-03', vnd: 'V100063', vndName: 'Vendor B (sample)', amt: '7420.50'},
+    {code: '1190', name: 'TMMA', full: 'THAI MMA CO., LTD.', bu: 'MMA', buGrp: 'MMA', sec: 'B01', loc: 'MMA-1', cc: '11909121', mo: '4040000877', mn: '2040000811', eq: '000000000040000321', fl: '1190-B01-E201', wc: 'MECH-B01', pg: 'ME2', mat: 'W2000145', matDesc: 'EXCHANGER GASKET KIT', res: '900102755', po: '4500125570', pr: '1001241200', mp: '300002890', tl: 'TL-HXCH-04', vnd: 'V100074', vndName: 'Vendor C (sample)', amt: '45200.00'},
+    {code: '1050', name: 'MTT', full: 'MAP TA PHUT TANK TERMINAL', bu: 'MRR', buGrp: 'MRR', sec: 'TK1', loc: 'TANK-FARM-1', cc: '10502110', mo: '4050004120', mn: '2050002210', eq: '000000000050001122', fl: '1050-TK1-P301', wc: 'MECH-TK1', pg: 'ME1', mat: '100234567', matDesc: 'TANK PUMP SEAL KIT', res: '900102890', po: '4500126110', pr: '1001242310', mp: '300003105', tl: 'TL-PUMP-01', vnd: 'V100085', vndName: 'Vendor D (sample)', amt: '18500.00'},
+    {code: '0790', name: 'RTC', full: 'RAYONG TERMINAL CO., LTD.', bu: 'MRR', buGrp: 'MRR', sec: 'JET', loc: 'JETTY-2', cc: '07903015', mo: '4050004899', mn: '2050002588', eq: '000000000020004410', fl: '0790-JET-V104', wc: 'INST-JET', pg: 'IE1', mat: '100512990', matDesc: 'LOADING ARM VALVE KIT', res: '900102944', po: '4500126420', pr: '1001242890', mp: '300003340', tl: 'TL-VALV-02', vnd: 'V100085', vndName: 'Vendor D (sample)', amt: '9800.00'},
+    {code: '6140', name: 'GSC', full: 'GRAND SIAM COMPOSITES', bu: 'CPD', buGrp: 'CPD', sec: 'CP1', loc: 'COMP-LINE-1', cc: '61401201', mo: '4060007731', mn: '2060003408', eq: '000000000060004890', fl: '6140-CP1-EX02', wc: 'MECH-CP1', pg: 'ME1', mat: 'W2000891', matDesc: 'EXTRUDER GEARBOX SEAL', res: '900103012', po: '4500126800', pr: '1001243400', mp: '300003710', tl: 'TL-EXTR-05', vnd: 'V100096', vndName: 'Vendor E (sample)', amt: '27500.00'},
+    {code: '2220', name: 'ICO', full: 'SCG ICO POLYMER', bu: 'CPD', buGrp: 'CPD', sec: 'IC1', loc: 'ICO-LINE-2', cc: '22201405', mo: '4060007902', mn: '2060003690', eq: '000000000030007788', fl: '2220-IC1-BL09', wc: 'ELEC-IC1', pg: 'EM1', mat: '100877120', matDesc: 'V-BELT SPB 2500', res: '900103150', po: '4500126950', pr: '1001243912', mp: '300004012', tl: 'TL-MOTR-03', vnd: 'V100052', vndName: 'Vendor B (sample)', amt: '4150.00'},
+    {code: '1160', name: 'RIL', full: 'RAYONG INDUSTRIAL LAND', bu: 'RIL', buGrp: 'RIL', sec: 'UT1', loc: 'UTILITY-1', cc: '11601010', mo: '4070001188', mn: '2070000950', eq: '000000000010023456', fl: '1160-UT1-CW05', wc: 'MECH-UT1', pg: 'ME1', mat: '100234567', matDesc: 'CW PUMP COUPLING', res: '900103288', po: '4500127120', pr: '1001244105', mp: '300004500', tl: 'TL-PUMP-01', vnd: 'V100041', vndName: 'Vendor A (sample)', amt: '12000.00'},
+    {code: '5260', name: 'TPC', full: 'THAI PLASTIC AND CHEMICALS', bu: 'Vinyl', buGrp: 'Vinyl', sec: 'PVC', loc: 'PVC-PLANT-2', cc: '52604100', mo: '4080009340', mn: '2080004815', eq: '000000000070002211', fl: '5260-PVC-R102', wc: 'MECH-PVC', pg: 'ME1', mat: 'W2000145', matDesc: 'REACTOR AGITATOR SEAL', res: '900103410', po: '4500127540', pr: '1001244680', mp: '300004820', tl: 'TL-REAC-06', vnd: 'V100074', vndName: 'Vendor C (sample)', amt: '64000.00'},
+    {code: '7790', name: 'TPR', full: 'THAI PET RESIN', bu: 'TPR', buGrp: 'TPR', sec: 'PET', loc: 'PET-LINE-1', cc: '77901102', mo: '4090002265', mn: '2090001344', eq: '000000000010023456', fl: '7790-PET-P410', wc: 'MECH-PET', pg: 'ME1', mat: '100877120', matDesc: 'PET PUMP BEARING SET', res: '900103555', po: '4500127890', pr: '1001245011', mp: '300005118', tl: 'TL-PUMP-01', vnd: 'V100052', vndName: 'Vendor B (sample)', amt: '8900.00'}
+  ];
+
+  window.CATALOG = {
+    version: '0.4',
+    updated: '2026-12-22',
+    about: 'Data Catalog สำหรับฐานข้อมูล RMTLAKEDB (DB3) ครอบคลุม 8 กลุ่มงาน 44 views ใน schema bi_pm (รวม Common Master, Master Asset, ใบแจ้งงาน/ใบสั่งงาน, Cost, PR/PO, Sparepart/Material, EPR/IAR และ KPI) พร้อมตัวอย่างข้อมูลฟิลเตอร์ตามบริษัทครบทั้ง 9 กลุ่มบริษัท',
+    source: {
+      database: 'RMTLAKEDB',
+      schema: 'bi_pm',
+      schemaPrefixes: ['bi_pm', 'bi.pm'],
+      dboTablePrefixes: ['KPI', 'MS_KPI'],
+      endpoint: 'xxxxxxxx.datawarehouse.fabric.microsoft.com',
+      endpointNote: 'ชื่อ server จริงขอได้จาก Data Custodian (ทีม Fabric) หลังได้รับอนุมัติสิทธิ์ — ไม่เผยแพร่ใน catalog'
     },
-    {
-      id: 'work_order',
-      th: 'ใบสั่งงาน & จัดซื้อ (MO & PR/PO)',
-      short: 'MO & PR/PO',
-      color: '#2563eb',
-      scope: 'bi_pm',
-      desc: 'วงจรงานซ่อมบำรุงตั้งแต่ใบสั่งงาน (MO) สถานะ Backlog ไปจนถึงการขอซื้อ สั่งซื้อ รับของ และใบแจ้งหนี้ (PR → PO → GR)',
-      owner: 'หัวหน้าฝ่ายวางแผนซ่อมบำรุง / จัดซื้อ (รอยืนยัน)',
-      steward: 'ทีม Maintenance Planning & Procurement Data (รอยืนยัน)'
+
+    /* 8 Business Groups matching RMTLakeDB bi_pm architecture */
+    domains: [
+      {
+        id: 'common_master',
+        th: 'Common Master',
+        short: 'Common Master',
+        color: '#d97706',
+        scope: 'bi_pm',
+        desc: 'ข้อมูลหลักกลางอ้างอิงร่วมทุกสายงาน (Company, Cost Center, Cost Element, Location, Activity Type, Object Type, Planner Group, Plant Section, Vendor, Work Center)',
+        owner: 'หัวหน้าฝ่ายวางแผนซ่อมบำรุง (รอยืนยัน)',
+        steward: 'ทีม Master Data & Maintenance Planning'
+      },
+      {
+        id: 'master_asset',
+        th: 'Master Asset',
+        short: 'Master Asset',
+        color: '#ea580c',
+        scope: 'bi_pm',
+        desc: 'ข้อมูลทะเบียนเครื่องจักร ตำแหน่งติดตั้ง (Equipment / Functional Location) และแผนบำรุงรักษาเชิงป้องกัน (Task List & Maintenance Plan)',
+        owner: 'หัวหน้าฝ่าย Reliability (รอยืนยัน)',
+        steward: 'ทีม Asset Data & PM Planning'
+      },
+      {
+        id: 'mn_mo',
+        th: 'ใบแจ้งงาน & ใบสั่งงาน (MN / MO)',
+        short: 'ใบแจ้งงาน / MO',
+        color: '#2563eb',
+        scope: 'bi_pm',
+        desc: 'วงจรแจ้งซ่อมและสั่งงานซ่อม (Notification & Maintenance Order) โดยตารางหลักที่แนะนำคือ vMNConclusion และ vMOConclusion',
+        owner: 'หัวหน้าฝ่ายวางแผนซ่อมบำรุง (รอยืนยัน)',
+        steward: 'ทีม Maintenance Planning'
+      },
+      {
+        id: 'cost',
+        th: 'Cost & Budget (VC / FOH)',
+        short: 'Cost',
+        color: '#059669',
+        scope: 'bi_pm',
+        desc: 'ติดตามค่าใช้จ่ายซ่อมบำรุงทุก BU (V_CostMonitoring_All_BU) และค่าใช้จ่ายคงที่ FOH จริงเทียบแผน (V_Cost_FOH_Actual / Plan)',
+        owner: 'Controller ฝ่ายบัญชีต้นทุน (รอยืนยัน)',
+        steward: 'ทีม Cost Control'
+      },
+      {
+        id: 'procure',
+        th: 'PR / PO',
+        short: 'PR / PO',
+        color: '#0891b2',
+        scope: 'bi_pm',
+        desc: 'ติดตามสถานะการจัดซื้อตั้งแต่ใบขอซื้อ (PR) ใบสั่งซื้อ (PO) การรับของ (GR) จนถึงใบแจ้งหนี้ (Invoice)',
+        owner: 'หัวหน้าฝ่ายจัดซื้อ (รอยืนยัน)',
+        steward: 'ทีม Procurement Data'
+      },
+      {
+        id: 'sparepart',
+        th: 'Sparepart & Material',
+        short: 'Sparepart',
+        color: '#0d9488',
+        scope: 'bi_pm',
+        desc: 'ข้อมูลอะไหล่และคลังพัสดุ: การเบิกจอง (Reservation), ยอดคงคลัง (Stock Balance/Enhance), การเคลื่อนไหว, BOM, PO Text และ Aging',
+        owner: 'หัวหน้าฝ่ายคลังพัสดุ / วางแผนอะไหล่ (รอยืนยัน)',
+        steward: 'ทีม Inventory & Sparepart Control'
+      },
+      {
+        id: 'reliability',
+        th: 'Reliability (EPR / IAR)',
+        short: 'EPR / IAR',
+        color: '#db2777',
+        scope: 'bi_pm',
+        desc: 'รายงานปัญหาอุปกรณ์และการหยุดโรงงาน (EPR) และรายงานเหตุผิดปกติด้านความปลอดภัย/สิ่งแวดล้อม (IAR)',
+        owner: 'หัวหน้าฝ่าย Reliability (รอยืนยัน)',
+        steward: 'ทีม Reliability'
+      },
+      {
+        id: 'kpi',
+        th: 'KPI (bi_pm)',
+        short: 'KPI',
+        color: '#7c3aed',
+        scope: 'bi_pm',
+        desc: 'ตัวเลข KPI รายเดือนระดับผู้บริหารใน schema bi_pm: MT Cost, Safety และ Uptime Loss',
+        owner: 'ฝ่าย Performance Management (รอยืนยัน)',
+        steward: 'ผู้จัดทำรายงาน KPI'
+      },
+      {
+        id: 'other_bipm',
+        th: 'ตาราง bi_pm อื่นๆ (ดึงเพิ่มจาก DB)',
+        short: 'Other bi_pm',
+        color: '#64748b',
+        scope: 'bi_pm',
+        desc: 'ตาราง/view อื่นๆ ที่ดึงพบใหม่จาก RMTLAKEDB และรอจัดกลุ่ม',
+        owner: 'Data Custodian',
+        steward: 'ทีม Fabric / Data Governance'
+      }
+    ],
+
+    autoGroupRules: [
+      {domain: 'kpi', sub: 'KPI', re: '(kpi)'},
+      {domain: 'common_master', sub: 'Common Master', re: '(ms_cat_|dim_|master_co|costctr|cost_element|planner|plantsection|vendor|workctr|objtype|location)'},
+      {domain: 'master_asset', sub: 'Master Asset', re: '(eqmaster|flmaster|tasklist|mpitem|mpobj|mpschedule|maintplan)'},
+      {domain: 'mn_mo', sub: 'MN / MO', re: '(^v?mn|^v?mo|notif|order|backlog)'},
+      {domain: 'cost', sub: 'Cost', re: '(cost|foh|budget|spend|actual|plan)'},
+      {domain: 'procure', sub: 'PR / PO', re: '(pr_po|procure|purch)'},
+      {domain: 'sparepart', sub: 'Sparepart', re: '(reserv|stock|movement|matpo|matspec|matbom|aging|spare|material)'},
+      {domain: 'reliability', sub: 'Reliability', re: '(epr|iar|rel|incident|shutdown)'}
+    ],
+
+    patterns: [
+      {id: 'company', home: 'vMS_CAT_Company', re: '^\\d{4}$', label: 'Company Code (4 หลัก)', w: 16},
+      {id: 'coname', home: 'vMS_CAT_Company', re: '^(ROC|MOC|TPE|TMMA|MMA|MTT|RTC|GSC|ICO|RIL|TPC|TPR|MRR|CPD)$', label: 'ชื่อย่อบริษัท', w: 16},
+      {id: 'cc', home: 'vMS_CAT_CostCtr', re: '^\\d{8}$', label: 'Cost Center (8 หลัก = Company Code + 4)', w: 12},
+      {id: 'mn', home: 'vMNConclusion', re: '^0*20\\d{8}$', label: 'เลขใบแจ้งงาน (MN / Notification)', w: 18},
+      {id: 'order', home: 'vMOConclusion', re: '^0*40\\d{8}$', label: 'เลขใบสั่งงานซ่อม (MO / PM Order)', w: 18},
+      {id: 'res', home: 'vReservation', re: '^90\\d{7}$', label: 'เลขใบเบิกจองอะไหล่ (Reservation)', w: 18},
+      {id: 'mp', home: 'vMPScheduleOrder', re: '^30\\d{7}$', label: 'เลขแผนซ่อม (Maintenance Plan)', w: 16},
+      {id: 'po', home: 'vPR_PO_Status', re: '^45\\d{8}(-\\d+)?$', label: 'เลขใบสั่งซื้อ PO', w: 18},
+      {id: 'pr', home: 'vPR_PO_Status', re: '^10\\d{8}$', label: 'เลขใบขอซื้อ PR', w: 18},
+      {id: 'ce', home: 'vMS_CAT_Cost_Element', re: '^0*5\\d{5}$', label: 'Cost Element / GL (เช่น 521001)', w: 16},
+      {id: 'act', home: 'vMS_CAT_MT_CostType', re: '^Z(0[1-6]|2[1-8]|4\\d|5[0-2]|6[1-3]|71|8[12]|99|A[1-4])$', label: 'PM Activity Type (ประเภทงานซ่อม)', w: 18},
+      {id: 'mostat', home: 'vMOConclusion', re: '^(INIT|PLND|INPR|WMAT|WMAN|RSCH|WAQC|WAPR|WTPR|PLAN|REDY|WPSD|WPCN|WTPO|RCLS|WACD|CLSD|TECO|OSNO|NOPR|NOCO)$', label: 'สถานะใบแจ้งงาน/ใบสั่งงาน', w: 18},
+      {id: 'pg', home: 'vMS_CAT_PlannerGrp', re: '^(ME[12RS]|EM[12]|IE[12]|IM[12]|AM[12]|PM[12]|SFT|OP1)$', label: 'Planner Group', w: 16},
+      {id: 'eq', home: 'vEQMaster', re: '^0{6,}\\d{6,}$', label: 'เลข Equipment (มี 0 นำหน้ายาว)', w: 14},
+      {id: 'fl', home: 'vFLMaster', re: '^\\d{4}-[A-Z0-9]+-[A-Z0-9-]+$', label: 'Functional Location', w: 14},
+      {id: 'mat', home: 'vMatSpec', re: '^(W\\d{6,}|1\\d{8})$', label: 'Material Number (W = มีสัญญา)', w: 12},
+      {id: 'vnd', home: 'vMS_CAT_Vendor', re: '^V\\d{6}$', label: 'รหัสผู้ขาย (Vendor Code)', w: 14},
+      {id: 'abc', home: 'vEQMaster', re: '^[ABC+]$', label: 'ABC indicator (ความสำคัญเครื่องจักร)', w: 6},
+      {id: 'epr', home: 'vMtEPRTrn', re: '^EPR', label: 'เลขเอกสาร EPR', w: 18},
+      {id: 'iar', home: 'vMtIARTrn', re: '^IAR', label: 'เลขเอกสาร IAR', w: 18},
+      {id: 'level', home: 'vMtIARTrn', re: '^Level\\s?[123]', label: 'ระดับความรุนแรง', w: 12},
+      {id: 'date', re: '^(19|20)\\d{2}-?\\d{2}-?\\d{2}$', label: 'วันที่', w: 3},
+      {id: 'section', home: 'vMS_CAT_PlannerGrp', re: '^(ME|MER|MES|EE|IE|ROI)$', label: 'Section / ส่วนงาน', w: 10}
+    ],
+
+    examples: ['0470', '2010004512', '4010023456', 'Z41', '521001', '900102341', 'PR Wait Release', '100234567', 'shutdown'],
+
+    questions: [
+      {q: 'ติดตามค่าซ่อมบำรุงจริง & งบประมาณทุก BU', why: 'ตารางหลักรวมค่าซ่อมทุก BU เชื่อม Cost Center และ Cost Element', t: ['V_CostMonitoring_All_BU', 'V_Cost_FOH_Actual', 'V_Cost_FOH_Plan']},
+      {q: 'สรุปใบแจ้งงานซ่อม (Notification) ทั้งหมด', why: 'ตารางเด่นสำหรับดูหัวใบแจ้งงาน สถานะ และเลข MO ที่เปิดต่อ', t: ['vMNConclusion', 'vMNTask', 'vMNActivity']},
+      {q: 'สรุปใบสั่งงานซ่อม (MO), สถานะ และ Backlog', why: 'ตารางเด่นของใบสั่งงานพร้อมค่าแรง/อะไหล่ และตาราง Backlog แยกเฉพาะ', t: ['vMOConclusion', 'vMOBacklog', 'vMOComponent']},
+      {q: 'PR / PO ค้างอนุมัติ หรือรอรับของ', why: 'สถานะจัดซื้อทุกขั้นตั้งแต่ PR ถึง GR และใบแจ้งหนี้', t: ['vPR_PO_Status', 'vMS_CAT_Vendor']},
+      {q: 'สต็อกอะไหล่ การเบิกจอง และ Aging', why: 'เช็กยอดคงคลัง ใบจองอะไหล่ การเบิกจ่าย และอะไหล่ค้างสต็อก', t: ['vStockBalance', 'vReservation', 'vAgingMovement']},
+      {q: 'แผน PM, Task List และทะเบียนเครื่องจักร', why: 'ดูทะเบียน Equipment/FL พร้อมรายการแผน PM และรอบการออก MO', t: ['vEQMaster', 'vMPScheduleOrder', 'vTaskList']},
+      {q: 'ปัญหาเครื่องจักร (EPR) และเหตุ Safety (IAR)', why: 'รายงานอุปกรณ์เสีย/Shutdown และเหตุผิดปกติ Safety/Environment', t: ['vMtEPRTrn', 'vMtIARTrn']},
+      {q: 'KPI รายเดือน: MT Cost, Safety, Uptime Loss', why: 'ตัวเลข KPI สรุปรายเดือนระดับ BU ใน schema bi_pm', t: ['vMS_KPI_MTCost', 'vMS_KPI_Safety', 'vMS_KPI_Uptimeloss']}
+    ],
+
+    master: {
+      table: 'bi_pm.vMS_CAT_Company',
+      note: 'Company Code ซ้ำได้ใน master (ควรใช้ DISTINCT / MIN เพื่อกันยอดเบิ้ล) · ทุกตารางหลักในกลุ่ม Common Master อยู่ใน schema bi_pm และเชื่อมกับ fact ด้วย Company Code / Plant'
     },
-    {
-      id: 'cost_budget',
-      th: 'ต้นทุน & งบประมาณ (VC & FOH)',
-      short: 'Cost & Budget',
-      color: '#059669',
-      scope: 'bi_pm',
-      desc: 'ค่าใช้จ่ายซ่อมบำรุงผันแปรจริง (VC) ต้นทางรายการบัญชี SAP ECC / TMMA และค่าใช้จ่ายคงที่ (FOH) แผนเทียบจริง',
-      owner: 'Controller ฝ่ายบัญชีต้นทุน (รอยืนยัน)',
-      steward: 'ทีม Cost Control (รอยืนยัน)'
+
+    companies: CO9.map(({tab, names, codes, buAliases, full, rollup, ppl, pl}) => ({tab, names, codes, buAliases, full, rollup, ppl, pl})),
+
+    plantNotes: [
+      '<b>Plant ในตาราง SAP</b> (<code>V_CostMonitoring_All_BU.Plant</code>, <code>vPR_PO_Status.Plant</code>, <code>vStockBalance.Plant</code>) คือรหัส plant (WERKS) ใช้กรองระดับโรงงานภายในบริษัท',
+      '<b>Plant ใน EPR / IAR</b> (<code>vMtEPRTrn.Plant</code>, <code>vMtIARTrn.Plant</code>) เป็น<b>ข้อความชื่อบริษัท</b> ให้กรองด้วย <code>CompanyCode</code> / <code>RequesterCompanyCode</code> แทน',
+      '<b>Plant_ ในตาราง KPI</b> (<code>bi_pm.vMS_KPI_*</code>) คือ BU ระดับรายงาน เช่น Vinyl, Polymer, MMA, ROC, MOC, MRR, CPD',
+      '<b>PlantSection</b> (เช่น HD1, CCS, LD1, B01, PVC) คือหน่วยผลิตย่อย สามารถดูตารางอ้างอิงกลางได้ที่ <code>bi_pm.vMS_CAT_PlantSection</code>',
+      'ตัวอย่างข้อมูลในหน้าเว็บกรองตามบริษัทที่เลือกได้ครบทั้ง 9 กลุ่มบริษัท และจะเปลี่ยนเป็นข้อมูลจริงอัตโนมัติเมื่อโหลด <code>harvest.json</code>'
+    ],
+    coRecommend: [
+      'สร้าง view <code>bi_pm.vDim_Company</code> หนึ่งแถวต่อ Company Code (dedupe จาก vMS_CAT_Company) พร้อม CompanyShortName และ BU group',
+      'ใน Power BI ให้ทุก fact เชื่อมกับ dimension นี้ผ่านคอลัมน์ company แล้วตั้ง Row-level security ตาม Company Code:'
+    ],
+    rlsDax: "-- Power BI role \"Company access\" on table vDim_Company\nVAR me = USERPRINCIPALNAME()\nRETURN\n    vDim_Company[Company Code]\n        IN CALCULATETABLE ( VALUES ( UserCompany[Company Code] ), UserCompany[UPN] = me )",
+
+    tables: [
+      /* ══════════════════ 1. COMMON MASTER (10) ══════════════════ */
+      {id: 'vMS_CAT_Company', name: 'vMS_CAT_Company', schema: 'bi_pm', domain: 'common_master', sub: 'Company', cert: 'certified', cls: 'internal',
+        th: 'Master บริษัท (Company)', en: 'Company master', tags: ['company', 'บริษัท', 'master', 'plant', 'BUKRS'],
+        desc: 'ตารางแปลง Company Code (SAP BUKRS) เป็นชื่อย่อและชื่อเต็มของบริษัท ใช้เป็นมิติกลางของทุกตาราง',
+        grain: '1 แถวต่อ Company Code (ควร SELECT DISTINCT)', co: 'Company Code', coMode: 'direct', pl: 'Maint. Plant', date: '', src: 'SAP T001', refresh: 'ตามรอบ pipeline Fabric',
+        rules: ['Company Code อาจซ้ำ ให้ SELECT DISTINCT [Company Code],[Company Name] ก่อน join เพื่อกันยอดเบิ้ล'],
+        cols: [
+          {n: 'Company Code', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'PK', p: 'company'},
+          {n: 'Company Name', b: 'ชื่อย่อบริษัท', t: 'varchar(100)', sap: '', p: 'coname'},
+          {n: 'Full Company Name', b: 'ชื่อเต็มบริษัท', t: 'varchar(255)', sap: 'BUTXT'},
+          {n: 'Maint. Planning plant', b: 'Plant ที่วางแผนซ่อม', t: 'varchar(10)', sap: 'IWERK'},
+          {n: 'Maint. Plant', b: 'Plant ที่ทำงานซ่อม', t: 'varchar(10)', sap: 'SWERK'}
+        ],
+        rows: UNITS.map(u => [u.code, u.name, u.full, u.code, u.code])},
+
+      {id: 'vMS_CAT_CostCtr', name: 'vMS_CAT_CostCtr', schema: 'bi_pm', domain: 'common_master', sub: 'Cost Center', cert: 'curated', cls: 'internal',
+        th: 'Master ศูนย์ต้นทุน (Cost Center → BU)', en: 'Cost center master', tags: ['cost center', 'BU', 'ศูนย์ต้นทุน', 'KOSTL'],
+        desc: 'แปลง Cost Center เป็น BU ใช้จัดกลุ่มค่าใช้จ่ายทั้ง VC และ FOH',
+        grain: '1 แถวต่อ Cost Center', co: '', coMode: 'prefix', coCol: 'Cost Center', pl: '', date: '', src: 'SAP CSKS + BU mapping', refresh: 'ตามรอบ pipeline Fabric',
+        rules: ['4 หลักแรกของ Cost Center คือ Company Code', 'Cost Center ซ้ำได้ ให้ใช้ MIN(BU) GROUP BY [Cost Center]'],
+        cols: [
+          {n: 'Cost Center', b: 'ศูนย์ต้นทุน (4 หลักแรก = Company Code)', t: 'varchar', sap: 'KOSTL', k: 'PK', p: 'cc'},
+          {n: 'BU', b: 'หน่วยธุรกิจ', t: 'varchar'},
+          {n: 'Cost Center Name', b: 'ชื่อศูนย์ต้นทุน', t: 'varchar', sap: 'LTEXT'}
+        ],
+        rows: UNITS.map(u => [u.cc, u.bu, `${u.name} Maintenance ${u.sec}`])},
+
+      {id: 'vMS_CAT_Cost_Element', name: 'vMS_CAT_Cost_Element', schema: 'bi_pm', domain: 'common_master', sub: 'Cost Element', cert: 'curated', cls: 'internal',
+        th: 'Master บัญชีต้นทุน (Cost Element)', en: 'Cost element master', tags: ['cost element', 'GL', 'บัญชีต้นทุน', 'KSTAR', '521001'],
+        desc: 'รหัสบัญชีต้นทุน (Cost Element / GL) พร้อมชื่อและหมวดค่าใช้จ่าย เช่น Stocked Spare, Service, FOH',
+        grain: '1 แถวต่อ Cost Element', co: '', coMode: 'shared', pl: '', date: '', src: 'SAP CSKA / CSKU', refresh: 'ตามรอบ pipeline Fabric',
+        rules: ['521001–521003 = Spare parts stocked · 521101 = Maintenance service · 521999 = Direct material', 'ตัดรหัสขึ้นต้น 00009 ออกในรายงาน VC'],
+        cols: [
+          {n: 'Cost Element', b: 'รหัสบัญชีต้นทุน', t: 'varchar(10)', sap: 'KSTAR', k: 'PK', p: 'ce'},
+          {n: 'Cost Element Name', b: 'ชื่อบัญชีต้นทุน', t: 'varchar(100)', sap: 'LTEXT'},
+          {n: 'Cost Group', b: 'กลุ่มค่าใช้จ่าย (VC / FOH)', t: 'varchar(30)'}
+        ],
+        rows: [
+          ['521001', 'Spare parts - Stocked', 'VC - Material'],
+          ['521002', 'Consumable & Bearing', 'VC - Material'],
+          ['521101', 'Maintenance Service', 'VC - Service'],
+          ['521999', 'Material Direct (No Contract)', 'VC - Direct'],
+          ['531010', 'Fixed Overhead - Labor', 'FOH'],
+          ['532200', 'Fixed Overhead - Facility', 'FOH']
+        ]},
+
+      {id: 'vMS_CAT_Location', name: 'vMS_CAT_Location', schema: 'bi_pm', domain: 'common_master', sub: 'Location', cert: 'curated', cls: 'internal',
+        th: 'Master พื้นที่ติดตั้ง (Location)', en: 'Plant location master', tags: ['location', 'พื้นที่', 'STORT', 'plant'],
+        desc: 'รหัสและชื่อพื้นที่ (Location) ภายในแต่ละ Plant สำหรับระบุตำแหน่งเครื่องจักรและงานซ่อม',
+        grain: '1 แถวต่อ Plant × Location', co: 'CompanyCode', coMode: 'direct', pl: 'Plant', date: '', src: 'SAP T499S', refresh: 'ตามรอบ pipeline Fabric',
+        cols: [
+          {n: 'CompanyCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'Plant', b: 'รหัส Plant', t: 'varchar(10)', sap: 'WERKS', k: 'PK'},
+          {n: 'Location', b: 'รหัสพื้นที่', t: 'varchar(20)', sap: 'STORT', k: 'PK'},
+          {n: 'LocationName', b: 'ชื่อพื้นที่', t: 'varchar(100)', sap: 'KTEXT'}
+        ],
+        rows: UNITS.map(u => [u.code, u.code, u.loc, `${u.name} Area ${u.loc}`])},
+
+      {id: 'vMS_CAT_MT_CostType', name: 'vMS_CAT_MT_CostType', schema: 'bi_pm', domain: 'common_master', sub: 'Activity Type', cert: 'curated', cls: 'internal',
+        th: 'Master ประเภทงานซ่อม (Activity Type)', en: 'PM activity type to cost category', tags: ['activity type', 'PM', 'CM', 'breakdown', 'ประเภทงาน'],
+        desc: 'แปลง PM Activity Type (Z01…ZA4) เป็นหมวดค่าซ่อม เช่น PM Routine, Breakdown, Cleaning และกลุ่ม PM / CM',
+        grain: '1 แถวต่อ Activity Type', co: '', coMode: 'shared', pl: '', date: '', src: 'SAP T353I', refresh: 'ตามรอบ pipeline Fabric',
+        rules: ['ชื่อคอลัมน์อาจมีช่องว่าง 2 ช่อง: [MT Cost  Type] และค่ามีช่องว่างท้าย เช่น \'4.Breakdown \' ให้ RTRIM ก่อนเทียบ'],
+        cols: [
+          {n: 'PM Activity Type', b: 'ประเภทงานซ่อม', t: 'varchar', sap: 'ILART', k: 'PK', p: 'act'},
+          {n: 'MT Cost  Type', b: 'หมวดค่าซ่อม', t: 'varchar'},
+          {n: 'MT Cost  Type_2', b: 'หมวดย่อย (Time / Condition base)', t: 'varchar'},
+          {n: 'Order Type Group', b: 'PM หรือ CM', t: 'varchar'}
+        ],
+        rows: [
+          ['Z01', '1.PM Routine', 'PM Time Base', 'PM'],
+          ['Z02', '2.PM Inspection', 'PM Time Base', 'PM'],
+          ['Z03', '3.PM Condition Base', 'PM Condition Base', 'PM'],
+          ['Z41', '4.Breakdown', '', 'CM'],
+          ['Z61', '7.Cleaning', '', 'CM'],
+          ['Z71', '8.Modification', '', 'CM']
+        ]},
+
+      {id: 'vMS_CAT_ObjType', name: 'vMS_CAT_ObjType', schema: 'bi_pm', domain: 'common_master', sub: 'Object Type', cert: 'curated', cls: 'internal',
+        th: 'Master ประเภทเครื่องจักร (Object Type)', en: 'Technical object type master', tags: ['object type', 'objtype', 'EQART', 'ประเภทเครื่องจักร', 'pump', 'valve'],
+        desc: 'คำอธิบายประเภทเครื่องจักร (Object Type) เช่น Centrifugal Pump, Heat Exchanger, Control Valve ใช้จัดกลุ่มวิเคราะห์ค่าซ่อมและความถี่เสีย',
+        grain: '1 แถวต่อ Object Type', co: '', coMode: 'shared', pl: '', date: '', src: 'SAP T370K', refresh: 'ตามรอบ pipeline Fabric',
+        cols: [
+          {n: 'ObjType', b: 'รหัสประเภทวัตถุ', t: 'varchar(20)', sap: 'EQART', k: 'PK'},
+          {n: 'ObjTypeDesc', b: 'คำอธิบายประเภทเครื่องจักร', t: 'varchar(120)', sap: 'EARTX'},
+          {n: 'AssetCategory', b: 'หมวดหลัก (Rotating/Static/Elec/Inst)', t: 'varchar(40)'}
+        ],
+        rows: [
+          ['PUMP_CENT', 'Centrifugal Pump', 'Rotating'],
+          ['COMPRESSOR', 'Process Compressor', 'Rotating'],
+          ['EXCHANGER', 'Heat Exchanger', 'Static'],
+          ['REACTOR', 'Process Reactor', 'Static'],
+          ['CTRLVALVE', 'Control Valve', 'Instrument'],
+          ['MOTOR_AC', 'AC Induction Motor', 'Electrical'],
+          ['EXTRUDER', 'Polymer Extruder', 'Rotating'],
+          ['TANK_STOR', 'Storage Tank', 'Static']
+        ]},
+
+      {id: 'vMS_CAT_PlannerGrp', name: 'vMS_CAT_PlannerGrp', schema: 'bi_pm', domain: 'common_master', sub: 'Planner Group', cert: 'curated', cls: 'internal',
+        th: 'Master กลุ่มผู้วางแผน (Planner Group → Section)', en: 'Planner group master', tags: ['planner', 'section', 'ส่วนงาน', 'ME', 'EE', 'IE'],
+        desc: 'แปลงกลุ่มผู้วางแผน (Planner Group) เป็นส่วนงาน ME / EE / IE / ROI แยกตามบริษัท',
+        grain: '1 แถวต่อ Planner Group ต่อบริษัท', co: 'Company Code', coMode: 'direct', pl: '', date: '', src: 'SAP T024I', refresh: 'ตามรอบ pipeline Fabric',
+        rules: ['Planner Group ซ้ำข้ามบริษัทได้ ต้อง join คู่กับ Company Code เสมอ'],
+        cols: [
+          {n: 'Planner Group', b: 'กลุ่มผู้วางแผน', t: 'varchar', sap: 'INGRP', k: 'PK', p: 'pg'},
+          {n: 'Section', b: 'ส่วนงาน', t: 'varchar', p: 'section'},
+          {n: 'Company Code', b: 'รหัสบริษัท', t: 'varchar', sap: 'BUKRS', k: 'PK', p: 'company'},
+          {n: 'Company', b: 'ชื่อย่อบริษัท', t: 'varchar', p: 'coname'},
+          {n: 'Planner Grp Description', b: 'คำอธิบาย', t: 'varchar'}
+        ],
+        rows: UNITS.map(u => [u.pg, u.pg.startsWith('ME') ? 'ME' : u.pg.startsWith('IE') ? 'IE' : 'EE', u.code, u.name, `${u.name} ${u.pg} Planning`])},
+
+      {id: 'vMS_CAT_PlantSection', name: 'vMS_CAT_PlantSection', schema: 'bi_pm', domain: 'common_master', sub: 'Plant Section', cert: 'curated', cls: 'internal',
+        th: 'Master หน่วยผลิตย่อย (Plant Section)', en: 'Plant section master', tags: ['plant section', 'หน่วยผลิต', 'BEBER', 'HD1', 'CCS'],
+        desc: 'รหัสและชื่อหน่วยผลิตย่อย (Plant Section) ภายในแต่ละโรงงาน พร้อมผู้รับผิดชอบพื้นที่',
+        grain: '1 แถวต่อ Plant × Plant Section', co: 'CompanyCode', coMode: 'direct', pl: 'Plant', date: '', src: 'SAP T357', refresh: 'ตามรอบ pipeline Fabric',
+        cols: [
+          {n: 'CompanyCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'Plant', b: 'รหัส Plant', t: 'varchar(10)', sap: 'WERKS', k: 'PK'},
+          {n: 'PlantSection', b: 'รหัสหน่วยผลิตย่อย', t: 'varchar(10)', sap: 'BEBER', k: 'PK'},
+          {n: 'PlantSectionDesc', b: 'ชื่อหน่วยผลิต', t: 'varchar(100)', sap: 'FING'}
+        ],
+        rows: UNITS.map(u => [u.code, u.code, u.sec, `${u.name} Unit ${u.sec}`])},
+
+      {id: 'vMS_CAT_Vendor', name: 'vMS_CAT_Vendor', schema: 'bi_pm', domain: 'common_master', sub: 'Vendor', cert: 'curated', cls: 'confidential',
+        th: 'Master ผู้ขาย / ผู้รับเหมา (Vendor)', en: 'Vendor master', tags: ['vendor', 'supplier', 'ผู้ขาย', 'ผู้รับเหมา', 'LIFNR'],
+        desc: 'ข้อมูลผู้ขายและผู้รับเหมาซ่อมบำรุง ใช้เชื่อมกับ PR/PO และค่าใช้จ่ายบริการ',
+        grain: '1 แถวต่อ Vendor Code', co: '', coMode: 'shared', pl: '', date: '', src: 'SAP LFA1 / LFB1', refresh: 'ตามรอบ pipeline Fabric',
+        cols: [
+          {n: 'VendorCode', b: 'รหัสผู้ขาย', t: 'varchar(20)', sap: 'LIFNR', k: 'PK', p: 'vnd'},
+          {n: 'VendorName', b: 'ชื่อผู้ขาย / ผู้รับเหมา', t: 'varchar(150)', sap: 'NAME1'},
+          {n: 'VendorGroup', b: 'กลุ่มผู้ขาย', t: 'varchar(30)', sap: 'KTOKK'},
+          {n: 'Country', b: 'ประเทศ', t: 'varchar(10)', sap: 'LAND1'}
+        ],
+        rows: [
+          ['V100041', 'Vendor A (sample)', 'Local Service', 'TH'],
+          ['V100052', 'Vendor B (sample)', 'Sparepart Supplier', 'TH'],
+          ['V100063', 'Vendor C (sample)', 'Contract Maintenance', 'TH'],
+          ['V100074', 'Vendor D (sample)', 'Specialty Mechanical', 'TH'],
+          ['V100085', 'Vendor E (sample)', 'OEM Parts', 'JP']
+        ]},
+
+      {id: 'vMS_CAT_WorkCtr', name: 'vMS_CAT_WorkCtr', schema: 'bi_pm', domain: 'common_master', sub: 'Work Center', cert: 'curated', cls: 'internal',
+        th: 'Master ทีมปฏิบัติงาน (Work Center)', en: 'Maintenance work center master', tags: ['work center', 'ARBPL', 'ทีมซ่อม', 'MECH', 'ELEC', 'INST'],
+        desc: 'รหัสและรายละเอียดทีมช่าง / Work Center หลักที่รับผิดชอบงานซ่อมในแต่ละ Plant',
+        grain: '1 แถวต่อ Plant × Work Center', co: 'CompanyCode', coMode: 'direct', pl: 'Plant', date: '', src: 'SAP CRHD / CRTX', refresh: 'ตามรอบ pipeline Fabric',
+        cols: [
+          {n: 'CompanyCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'Plant', b: 'รหัส Plant', t: 'varchar(10)', sap: 'WERKS', k: 'PK'},
+          {n: 'WorkCenter', b: 'รหัส Work Center', t: 'varchar(20)', sap: 'ARBPL', k: 'PK'},
+          {n: 'WorkCenterDesc', b: 'ชื่อทีมช่าง', t: 'varchar(100)', sap: 'KTEXT'},
+          {n: 'CostCenter', b: 'Cost Center ของทีม', t: 'varchar(20)', sap: 'KOSTL', k: 'FK', p: 'cc'}
+        ],
+        rows: UNITS.map(u => [u.code, u.code, u.wc, `${u.name} Team ${u.wc}`, u.cc])},
+
+      /* ══════════════════ 2. MASTER ASSET (6) ══════════════════ */
+      {id: 'vEQMaster', name: 'vEQMaster', schema: 'bi_pm', domain: 'master_asset', sub: 'Equipment', cert: 'curated', cls: 'internal',
+        th: 'Master เครื่องจักร (Equipment)', en: 'Equipment master', tags: ['equipment', 'เครื่องจักร', 'อุปกรณ์', 'ABC', 'EQUNR'],
+        desc: 'ทะเบียนเครื่องจักรรายตัว ประเภทวัตถุ (ObjType), Functional Location และระดับความสำคัญ ABC',
+        grain: '1 แถวต่อ Equipment', co: 'CompanyCode', coMode: 'direct', pl: 'MaintPlant', date: '', src: 'SAP EQUI / EQUZ', refresh: 'ตามรอบ pipeline Fabric',
+        rules: ['ABC ที่ใช้รายงาน = ABC ของ Equipment ถ้าว่างใช้ของ Functional Location ถ้าว่างอีกให้เป็น C'],
+        cols: [
+          {n: 'CompanyCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'EQNo', b: 'เลข Equipment', t: 'varchar(18)', sap: 'EQUNR', k: 'PK', p: 'eq'},
+          {n: 'EQDesc', b: 'ชื่อเครื่องจักร', t: 'varchar(120)', sap: 'EQKTX'},
+          {n: 'FLNo', b: 'Functional Location', t: 'varchar(40)', sap: 'TPLNR', k: 'FK', p: 'fl'},
+          {n: 'ObjType', b: 'ประเภทวัตถุ', t: 'varchar(20)', sap: 'EQART', k: 'FK'},
+          {n: 'ABCInd', b: 'ระดับความสำคัญ A/B/C', t: 'char(1)', sap: 'ABCKZ', p: 'abc'}
+        ],
+        rows: UNITS.map((u, i) => [u.code, u.eq, `${u.name} Main Equipment ${u.sec}`, u.fl, ['PUMP_CENT','CTRLVALVE','MOTOR_AC','EXCHANGER','TANK_STOR','CTRLVALVE','EXTRUDER','MOTOR_AC','PUMP_CENT','REACTOR','PUMP_CENT'][i], i % 3 === 0 ? 'A' : 'B'])},
+
+      {id: 'vFLMaster', name: 'vFLMaster', schema: 'bi_pm', domain: 'master_asset', sub: 'Functional Location', cert: 'curated', cls: 'internal',
+        th: 'Master ตำแหน่งติดตั้ง (Functional Location)', en: 'Functional location master', tags: ['functional location', 'ตำแหน่ง', 'FL', 'TPLNR'],
+        desc: 'ตำแหน่งติดตั้งเครื่องจักรในโรงงาน ใช้ระบุพื้นที่และสืบทอดค่า ABC ให้เครื่องจักร',
+        grain: '1 แถวต่อ Functional Location', co: '', coMode: 'prefix', coCol: 'FLNo', pl: 'PlantSection', date: '', src: 'SAP IFLOT', refresh: 'ตามรอบ pipeline Fabric',
+        rules: ['4 หลักแรกของ FLNo คือรหัส Plant/Company (เช่น 0470-HD1-P101) ใช้กรองแยกบริษัทได้ด้วย LIKE \'<CompanyCode>-%\''],
+        cols: [
+          {n: 'FLNo', b: 'รหัส Functional Location', t: 'varchar(40)', sap: 'TPLNR', k: 'PK', p: 'fl'},
+          {n: 'FLDesc', b: 'ชื่อตำแหน่งติดตั้ง', t: 'varchar(120)', sap: 'PLTXT'},
+          {n: 'PlantSection', b: 'หน่วยผลิต', t: 'varchar(10)', sap: 'BEBER'},
+          {n: 'ABCInd', b: 'ระดับความสำคัญ', t: 'char(1)', sap: 'ABCKZ', p: 'abc'}
+        ],
+        rows: UNITS.map((u, i) => [u.fl, `${u.name} ${u.sec} Station`, u.sec, i % 2 === 0 ? 'A' : 'B'])},
+
+      {id: 'vTaskList', name: 'vTaskList', schema: 'bi_pm', domain: 'master_asset', sub: 'Task List', cert: 'curated', cls: 'internal',
+        th: 'มาตรฐานขั้นตอนงานซ่อม (Task List)', en: 'Maintenance task list', tags: ['task list', 'PM', 'ขั้นตอนงาน', 'PLNNR', 'work center'],
+        desc: 'รายการขั้นตอนมาตรฐานงาน PM, Work Center และชั่วโมงแรงงานมาตรฐานที่ใช้ผูกกับ Maintenance Plan',
+        grain: '1 แถวต่อ Task List × Operation', co: 'CompanyCode', coMode: 'direct', pl: 'Plant', date: '', src: 'SAP PLKO / PLPO', refresh: 'ตามรอบ pipeline Fabric',
+        cols: [
+          {n: 'CompanyCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'TaskListGroup', b: 'รหัส Task List', t: 'varchar(20)', sap: 'PLNNR', k: 'PK'},
+          {n: 'GroupCounter', b: 'ลำดับย่อย', t: 'varchar(5)', sap: 'PLNAL', k: 'PK'},
+          {n: 'TaskListDesc', b: 'ชื่องานมาตรฐาน', t: 'varchar(120)', sap: 'KTEXT'},
+          {n: 'WorkCenter', b: 'ทีมปฏิบัติงาน', t: 'varchar(20)', sap: 'ARBPL', k: 'FK'},
+          {n: 'StdDurationHrs', b: 'ชั่วโมงงานมาตรฐาน', t: 'decimal'}
+        ],
+        rows: UNITS.map(u => [u.code, u.tl, '01', `PM Standard Checklist ${u.sec}`, u.wc, '4.0'])},
+
+      {id: 'vMPItem', name: 'vMPItem', schema: 'bi_pm', domain: 'master_asset', sub: 'Maintenance Plan', cert: 'curated', cls: 'internal',
+        th: 'รายการแผนบำรุงรักษา (Maintenance Plan Item)', en: 'Maintenance plan items', tags: ['MP', 'maintenance plan', 'แผนซ่อม', 'WARPL', 'WAPOS'],
+        desc: 'รายละเอียด Maintenance Plan Item ผูกแผนซ่อมกับ Equipment, Functional Location, Task List และ Planner Group',
+        grain: '1 แถวต่อ Maintenance Item', co: 'CompanyCode', coMode: 'direct', pl: 'Plant', date: '', src: 'SAP MPOS / MPLA', refresh: 'ตามรอบ pipeline Fabric',
+        cols: [
+          {n: 'CompanyCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'MTPNo', b: 'เลขแผนซ่อม', t: 'varchar(20)', sap: 'WARPL', k: 'PK', p: 'mp'},
+          {n: 'MPItemNo', b: 'รหัส Item ในแผน', t: 'varchar(20)', sap: 'WAPOS', k: 'PK'},
+          {n: 'MPItemDesc', b: 'คำอธิบายแผน PM', t: 'varchar(120)', sap: 'PSTXT'},
+          {n: 'EQNo', b: 'เลข Equipment', t: 'varchar(18)', sap: 'EQUNR', k: 'FK', p: 'eq'},
+          {n: 'FLNo', b: 'Functional Location', t: 'varchar(40)', sap: 'TPLNR', k: 'FK', p: 'fl'},
+          {n: 'TaskListGroup', b: 'Task List ที่ใช้', t: 'varchar(20)', sap: 'PLNNR', k: 'FK'}
+        ],
+        rows: UNITS.map(u => [u.code, u.mp, `${u.mp}-01`, `3M PM Routine ${u.sec}`, u.eq, u.fl, u.tl])},
+
+      {id: 'vMPObjList', name: 'vMPObjList', schema: 'bi_pm', domain: 'master_asset', sub: 'Maintenance Plan', cert: 'curated', cls: 'internal',
+        th: 'รายการเครื่องจักรในแผนซ่อม (MP Object List)', en: 'Maintenance plan object list', tags: ['MP', 'object list', 'equipment', 'แผนซ่อม'],
+        desc: 'รายชื่อเครื่องจักรและ Functional Location ทั้งหมดที่อยู่ใน Object List ของแต่ละ Maintenance Plan Item',
+        grain: '1 แถวต่อ Plan Item × Equipment/FL', co: 'CompanyCode', coMode: 'direct', pl: '', date: '', src: 'SAP OBJK / MPOS', refresh: 'ตามรอบ pipeline Fabric',
+        cols: [
+          {n: 'CompanyCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'MTPNo', b: 'เลขแผนซ่อม', t: 'varchar(20)', sap: 'WARPL', k: 'FK', p: 'mp'},
+          {n: 'MPItemNo', b: 'รหัส Item ในแผน', t: 'varchar(20)', sap: 'WAPOS', k: 'FK'},
+          {n: 'EQNo', b: 'เลข Equipment', t: 'varchar(18)', sap: 'EQUNR', k: 'FK', p: 'eq'},
+          {n: 'FLNo', b: 'Functional Location', t: 'varchar(40)', sap: 'TPLNR', k: 'FK', p: 'fl'}
+        ],
+        rows: UNITS.map(u => [u.code, u.mp, `${u.mp}-01`, u.eq, u.fl])},
+
+      {id: 'vMPScheduleOrder', name: 'vMPScheduleOrder', schema: 'bi_pm', domain: 'master_asset', sub: 'Maintenance Plan', cert: 'curated', cls: 'internal',
+        th: 'ตารางรอบแผน PM และใบสั่งงาน (MP Schedule Order)', en: 'Maintenance plan schedule & orders', tags: ['MP', 'schedule', 'PM compliance', 'call date', 'แผนซ่อม'],
+        desc: 'ตารางกำหนดการ (Call Date / Planned Date) ของแผน PM และเลขใบสั่งงาน (MO) ที่ระบบสร้างขึ้น เพื่อวัด PM Compliance',
+        grain: '1 แถวต่อแผนซ่อม × รอบ Call', co: 'CompanyCode', coMode: 'direct', pl: '', date: 'PlannedDate', src: 'SAP MHIS / MPLA', refresh: 'ตามรอบ pipeline Fabric',
+        cols: [
+          {n: 'CompanyCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'MTPNo', b: 'เลขแผนซ่อม', t: 'varchar(20)', sap: 'WARPL', k: 'PK', p: 'mp'},
+          {n: 'CallNo', b: 'ครั้งที่ Call', t: 'int', sap: 'ABNUM', k: 'PK'},
+          {n: 'PlannedDate', b: 'วันที่ครบกำหนดตามแผน', t: 'date', sap: 'NPLDA', p: 'date'},
+          {n: 'MONo', b: 'เลขใบสั่งงานที่ถูกสร้าง', t: 'varchar(12)', sap: 'AUFNR', k: 'FK', p: 'order'},
+          {n: 'ScheduleStatus', b: 'สถานะรอบแผน', t: 'varchar(30)'}
+        ],
+        rows: UNITS.map(u => [u.code, u.mp, '12', '2026-11-15', u.mo, 'Called / Order Created'])},
+
+      /* ══════════════════ 3. ใบแจ้งงาน & ใบสั่งงาน (11) ══════════════════ */
+      {id: 'vMNConclusion', name: 'vMNConclusion', schema: 'bi_pm', domain: 'mn_mo', sub: 'ใบแจ้งงาน (MN)', cert: 'certified', cls: 'internal', featured: true,
+        th: 'สรุปใบแจ้งงานซ่อม (MN Conclusion)', en: 'Maintenance notification summary', tags: ['MN', 'notification', 'ใบแจ้งงาน', 'เด่น', 'QMNUM', 'แจ้งซ่อม'],
+        desc: 'ตารางหลัก (เด่น) ของหัวใบแจ้งงานซ่อม (Maintenance Notification) ทุกบริษัท พร้อมผู้แจ้ง สถานะ ความเร่งด่วน เครื่องจักร และเลขใบสั่งงาน (MO) ที่เปิดรองรับ',
+        grain: '1 แถวต่อใบแจ้งงาน (MNNo)', co: 'ComCode', coMode: 'direct', pl: 'Plant', date: 'CreateDate', src: 'SAP QMEL / QMIH / JEST', refresh: 'ตามรอบ pipeline Fabric',
+        rules: ['ตารางหลักที่แนะนำสำหรับรายงานจำนวนใบแจ้งงาน, Notification Backlog และอัตราการเปิด MO จาก MN', 'เชื่อมกับใบสั่งงานผ่านคอลัมน์ MONo → vMOConclusion.MONo'],
+        cols: [
+          {n: 'ComCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'MNNo', b: 'เลขใบแจ้งงาน', t: 'varchar(12)', sap: 'QMNUM', k: 'PK', p: 'mn'},
+          {n: 'MNType', b: 'ประเภทใบแจ้งงาน (M1/M2/M3)', t: 'varchar(10)', sap: 'QMART'},
+          {n: 'MNDesc', b: 'รายละเอียดอาการเสีย / แจ้งซ่อม', t: 'varchar(200)', sap: 'QMTXT'},
+          {n: 'MNStatus', b: 'สถานะใบแจ้งงาน', t: 'varchar(20)', sap: 'JEST', p: 'mostat'},
+          {n: 'Priority', b: 'ความเร่งด่วน', t: 'varchar(10)', sap: 'PRIOK'},
+          {n: 'CreateDate', b: 'วันที่แจ้งงาน', t: 'date', sap: 'ERDAT', p: 'date'},
+          {n: 'EQNo', b: 'เลข Equipment', t: 'varchar(18)', sap: 'EQUNR', k: 'FK', p: 'eq'},
+          {n: 'FLNo', b: 'Functional Location', t: 'varchar(40)', sap: 'TPLNR', k: 'FK', p: 'fl'},
+          {n: 'PlannerGrp', b: 'กลุ่มผู้วางแผน', t: 'varchar(10)', sap: 'INGRP', k: 'FK', p: 'pg'},
+          {n: 'MONo', b: 'เลขใบสั่งงานที่เปิดต่อ', t: 'varchar(12)', sap: 'AUFNR', k: 'FK', p: 'order'}
+        ],
+        rows: UNITS.map((u, i) => [u.code, u.mn, i % 2 === 0 ? 'M2' : 'M1', `${u.name} ${u.sec} abnormal vibration / leak`, i % 3 === 0 ? 'NOPR' : 'OSNO', i % 2 === 0 ? '2-High' : '3-Medium', '2026-11-01', u.eq, u.fl, u.pg, u.mo])},
+
+      {id: 'vMOConclusion', name: 'vMOConclusion', schema: 'bi_pm', domain: 'mn_mo', sub: 'ใบสั่งงาน (MO)', cert: 'certified', cls: 'internal', featured: true,
+        th: 'สรุปใบสั่งงานซ่อม (MO Conclusion)', en: 'Maintenance order summary', tags: ['MO', 'order', 'work order', 'ใบสั่งงาน', 'เด่น', 'backlog', 'AUFNR'],
+        desc: 'ตารางหลัก (เด่น) ของหัวใบสั่งงานซ่อม (Maintenance Order) ทุกบริษัท พร้อมสถานะ ประเภทงาน วันที่ตามแผน และยอดค่าแรง/อะไหล่/บริการ แผนเทียบจริง',
+        grain: '1 แถวต่อใบสั่งงาน (MONo)', co: 'ComCode', coMode: 'direct', pl: '', date: 'CreateDate', src: 'SAP AUFK / AFIH / JEST', refresh: 'ตามรอบ pipeline Fabric',
+        rules: [
+          'Activity type: Z01–Z04, Z06 = PM · Z41–Z52 = CM (Breakdown) · Z61–Z63 = Cleaning · Z81–Z82 = TA',
+          'Breakdown ที่ไม่ได้วางแผน = ActType ช่วง CM และ MTPNo ว่าง',
+          'คอลัมน์ค่าอะไหล่จริงสะกดว่า SpartPartActualAmt (สะกดผิดในต้นทาง)'
+        ],
+        cols: [
+          {n: 'ComCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'MONo', b: 'เลขใบสั่งงาน', t: 'varchar(12)', sap: 'AUFNR', k: 'PK', p: 'order'},
+          {n: 'ActType', b: 'ประเภทงานซ่อม', t: 'varchar(10)', sap: 'ILART', k: 'FK', p: 'act'},
+          {n: 'MOUsrStatus', b: 'สถานะใบสั่งงาน', t: 'varchar(20)', sap: 'JEST', p: 'mostat'},
+          {n: 'MTPNo', b: 'เลขแผนซ่อม', t: 'varchar(20)', sap: 'WARPL', k: 'FK', p: 'mp'},
+          {n: 'CreateDate', b: 'วันที่สร้าง', t: 'date', sap: 'ERDAT', p: 'date'},
+          {n: 'BasicSDate', b: 'วันเริ่มตามแผน', t: 'date', sap: 'GSTRP', p: 'date'},
+          {n: 'BasicEDate', b: 'วันเสร็จตามแผน', t: 'date', sap: 'GLTRP', p: 'date'},
+          {n: 'PlannerGrp', b: 'กลุ่มผู้วางแผน', t: 'varchar(10)', sap: 'INGRP', k: 'FK', p: 'pg'},
+          {n: 'EQNo', b: 'เลข Equipment', t: 'varchar(18)', sap: 'EQUNR', k: 'FK', p: 'eq'},
+          {n: 'FLNo', b: 'Functional Location', t: 'varchar(40)', sap: 'TPLNR', k: 'FK', p: 'fl'},
+          {n: 'SettlementRecv1', b: 'Cost Center ที่รับต้นทุน', t: 'varchar(20)', sap: 'COBRB', k: 'FK', p: 'cc'},
+          {n: 'SpartPartActualAmt', b: 'ค่าอะไหล่ (จริง)', t: 'decimal'}
+        ],
+        rows: UNITS.map((u, i) => [u.code, u.mo, i % 2 === 0 ? 'Z41' : 'Z01', ['INPR','RCLS','WMAT','REDY','INPR','WMAT','PLND','RCLS','REDY','INPR','PLND'][i], i % 2 === 0 ? '' : u.mp, '2026-11-02', '2026-11-05', '2026-11-09', u.pg, u.eq, u.fl, u.cc, u.amt])},
+
+      {id: 'vMNActionLog', name: 'vMNActionLog', schema: 'bi_pm', domain: 'mn_mo', sub: 'ใบแจ้งงาน (MN)', cert: 'curated', cls: 'internal',
+        th: 'ประวัติการเปลี่ยนแปลงใบแจ้งงาน (MN Action Log)', en: 'Notification status action log', tags: ['MN', 'log', 'history', 'audit', 'ใบแจ้งงาน'],
+        desc: 'บันทึกประวัติการเปลี่ยนสถานะและเวลาดำเนินการแต่ละขั้นของใบแจ้งงาน (MN)',
+        grain: '1 แถวต่อเหตุการณ์เปลี่ยนสถานะ MN', co: 'ComCode', coMode: 'direct', pl: '', date: 'ActionDate', src: 'SAP JCDS / QMEL', refresh: 'ตามรอบ pipeline Fabric',
+        cols: [
+          {n: 'ComCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'MNNo', b: 'เลขใบแจ้งงาน', t: 'varchar(12)', sap: 'QMNUM', k: 'FK', p: 'mn'},
+          {n: 'ActionDate', b: 'วันที่เปลี่ยนสถานะ', t: 'date', sap: 'UDATE', p: 'date'},
+          {n: 'StatusCode', b: 'สถานะที่เปลี่ยน', t: 'varchar(20)', p: 'mostat'},
+          {n: 'ActionBy', b: 'ผู้ดำเนินการ', t: 'varchar(60)'}
+        ],
+        rows: UNITS.map(u => [u.code, u.mn, '2026-11-02', 'NOPR', 'Planner (sample)'])},
+
+      {id: 'vMNActivity', name: 'vMNActivity', schema: 'bi_pm', domain: 'mn_mo', sub: 'ใบแจ้งงาน (MN)', cert: 'curated', cls: 'internal',
+        th: 'กิจกรรมการแก้ไขในใบแจ้งงาน (MN Activity)', en: 'Notification activities', tags: ['MN', 'activity', 'แก้ไข', 'QMMA'],
+        desc: 'รายละเอียดกิจกรรม/การแก้ไขที่บันทึกไว้ในใบแจ้งงานซ่อม',
+        grain: '1 แถวต่อใบแจ้งงาน × กิจกรรม', co: 'ComCode', coMode: 'direct', pl: '', date: 'StartDate', src: 'SAP QMMA', refresh: 'ตามรอบ pipeline Fabric',
+        cols: [
+          {n: 'ComCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'MNNo', b: 'เลขใบแจ้งงาน', t: 'varchar(12)', sap: 'QMNUM', k: 'FK', p: 'mn'},
+          {n: 'ActivityCode', b: 'รหัสกิจกรรม', t: 'varchar(20)', sap: 'MNCOD'},
+          {n: 'ActivityText', b: 'รายละเอียดการแก้ไข', t: 'varchar(200)', sap: 'MATXT'},
+          {n: 'StartDate', b: 'วันที่ดำเนินการ', t: 'date', p: 'date'}
+        ],
+        rows: UNITS.map(u => [u.code, u.mn, 'ACT-01', `Initial inspection & isolation (${u.sec})`, '2026-11-02'])},
+
+      {id: 'vMNAttachment', name: 'vMNAttachment', schema: 'bi_pm', domain: 'mn_mo', sub: 'ใบแจ้งงาน (MN)', cert: 'curated', cls: 'internal',
+        th: 'ไฟล์แนบใบแจ้งงาน (MN Attachment)', en: 'Notification attachments', tags: ['MN', 'attachment', 'ไฟล์แนบ', 'รูปภาพ'],
+        desc: 'รายการไฟล์แนบและรูปภาพประกอบที่อัปโหลดในใบแจ้งงาน (MN)',
+        grain: '1 แถวต่อไฟล์แนบใน MN', co: 'ComCode', coMode: 'direct', pl: '', date: 'UploadDate', src: 'SAP GOS / DMS', refresh: 'ตามรอบ pipeline Fabric',
+        cols: [
+          {n: 'ComCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'MNNo', b: 'เลขใบแจ้งงาน', t: 'varchar(12)', sap: 'QMNUM', k: 'FK', p: 'mn'},
+          {n: 'FileName', b: 'ชื่อไฟล์แนบ', t: 'varchar(200)'},
+          {n: 'FileType', b: 'ประเภทไฟล์', t: 'varchar(20)'},
+          {n: 'UploadDate', b: 'วันที่อัปโหลด', t: 'date', p: 'date'}
+        ],
+        rows: UNITS.map(u => [u.code, u.mn, `photo_${u.sec}_leak.jpg`, 'JPG', '2026-11-01'])},
+
+      {id: 'vMNCatalog', name: 'vMNCatalog', schema: 'bi_pm', domain: 'mn_mo', sub: 'ใบแจ้งงาน (MN)', cert: 'curated', cls: 'internal',
+        th: 'รหัสอาการเสียและสาเหตุ (MN Catalog)', en: 'Notification damage & cause catalog', tags: ['MN', 'catalog', 'damage', 'cause', 'สาเหตุ', 'QMFE'],
+        desc: 'รหัสชิ้นส่วนที่เสีย (Object Part), ลักษณะความเสียหาย (Damage) และสาเหตุ (Cause) เพื่อวิเคราะห์ Reliability / Bad Actor',
+        grain: '1 แถวต่อใบแจ้งงาน × รหัสความเสียหาย', co: 'ComCode', coMode: 'direct', pl: '', date: '', src: 'SAP QMFE / QMUR', refresh: 'ตามรอบ pipeline Fabric',
+        cols: [
+          {n: 'ComCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'MNNo', b: 'เลขใบแจ้งงาน', t: 'varchar(12)', sap: 'QMNUM', k: 'FK', p: 'mn'},
+          {n: 'ObjectPart', b: 'ชิ้นส่วนที่เสีย', t: 'varchar(40)', sap: 'OTEIL'},
+          {n: 'DamageCode', b: 'ลักษณะความเสียหาย', t: 'varchar(40)', sap: 'FECOD'},
+          {n: 'CauseCode', b: 'รหัสสาเหตุ', t: 'varchar(40)', sap: 'URCOD'}
+        ],
+        rows: UNITS.map(u => [u.code, u.mn, 'SEAL / BEARING', 'LEAK / WEAR', 'AGING / FATIGUE'])},
+
+      {id: 'vMNTask', name: 'vMNTask', schema: 'bi_pm', domain: 'mn_mo', sub: 'ใบแจ้งงาน (MN)', cert: 'curated', cls: 'internal',
+        th: 'งานย่อยในใบแจ้งงาน (MN Task)', en: 'Notification tasks', tags: ['MN', 'task', 'งานย่อย', 'QMSM'],
+        desc: 'รายการงานย่อย (Task) ที่มอบหมายในใบแจ้งงาน พร้อมกำหนดเสร็จและสถานะปิดงาน',
+        grain: '1 แถวต่อใบแจ้งงาน × Task', co: 'ComCode', coMode: 'direct', pl: '', date: 'PlannedFinishDate', src: 'SAP QMSM', refresh: 'ตามรอบ pipeline Fabric',
+        cols: [
+          {n: 'ComCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'MNNo', b: 'เลขใบแจ้งงาน', t: 'varchar(12)', sap: 'QMNUM', k: 'FK', p: 'mn'},
+          {n: 'TaskNo', b: 'ลำดับงานย่อย', t: 'varchar(10)', sap: 'MANUM', k: 'PK'},
+          {n: 'TaskDesc', b: 'รายละเอียดงานย่อย', t: 'varchar(200)', sap: 'MATXT'},
+          {n: 'PlannedFinishDate', b: 'กำหนดเสร็จ', t: 'date', p: 'date'},
+          {n: 'TaskStatus', b: 'สถานะ', t: 'varchar(20)'}
+        ],
+        rows: UNITS.map(u => [u.code, u.mn, '0010', `Prepare scaffold & permit (${u.sec})`, '2026-11-04', 'Completed'])},
+
+      {id: 'vMOActionLog', name: 'vMOActionLog', schema: 'bi_pm', domain: 'mn_mo', sub: 'ใบสั่งงาน (MO)', cert: 'curated', cls: 'internal',
+        th: 'ประวัติการเปลี่ยนแปลงใบสั่งงาน (MO Action Log)', en: 'Order status action log', tags: ['MO', 'log', 'status', 'history', 'ใบสั่งงาน'],
+        desc: 'บันทึกประวัติการเปลี่ยนสถานะของใบสั่งงานซ่อม (MO) ใช้วัด Lead Time แต่ละขั้นตอน (เช่น INIT → PLND → REDY → CLSD)',
+        grain: '1 แถวต่อเหตุการณ์เปลี่ยนสถานะ MO', co: 'ComCode', coMode: 'direct', pl: '', date: 'ActionDate', src: 'SAP JCDS / AUFK', refresh: 'ตามรอบ pipeline Fabric',
+        cols: [
+          {n: 'ComCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'MONo', b: 'เลขใบสั่งงาน', t: 'varchar(12)', sap: 'AUFNR', k: 'FK', p: 'order'},
+          {n: 'ActionDate', b: 'วันที่เปลี่ยนสถานะ', t: 'date', sap: 'UDATE', p: 'date'},
+          {n: 'MOUsrStatus', b: 'สถานะใบสั่งงาน', t: 'varchar(20)', p: 'mostat'},
+          {n: 'ActionBy', b: 'ผู้ดำเนินการ', t: 'varchar(60)'}
+        ],
+        rows: UNITS.map(u => [u.code, u.mo, '2026-11-03', 'INPR', 'Supervisor (sample)'])},
+
+      {id: 'vMOAttachment', name: 'vMOAttachment', schema: 'bi_pm', domain: 'mn_mo', sub: 'ใบสั่งงาน (MO)', cert: 'curated', cls: 'internal',
+        th: 'ไฟล์แนบใบสั่งงาน (MO Attachment)', en: 'Order attachments', tags: ['MO', 'attachment', 'ไฟล์แนบ', 'drawing', 'report'],
+        desc: 'รายการไฟล์แนบ เช่น Drawing, Work Permit, Inspection Report ที่ผูกกับใบสั่งงาน (MO)',
+        grain: '1 แถวต่อไฟล์แนบใน MO', co: 'ComCode', coMode: 'direct', pl: '', date: 'UploadDate', src: 'SAP GOS / DMS', refresh: 'ตามรอบ pipeline Fabric',
+        cols: [
+          {n: 'ComCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'MONo', b: 'เลขใบสั่งงาน', t: 'varchar(12)', sap: 'AUFNR', k: 'FK', p: 'order'},
+          {n: 'FileName', b: 'ชื่อไฟล์แนบ', t: 'varchar(200)'},
+          {n: 'FileType', b: 'ประเภทไฟล์', t: 'varchar(20)'},
+          {n: 'UploadDate', b: 'วันที่อัปโหลด', t: 'date', p: 'date'}
+        ],
+        rows: UNITS.map(u => [u.code, u.mo, `MO_${u.mo}_report.pdf`, 'PDF', '2026-11-05'])},
+
+      {id: 'vMOBacklog', name: 'vMOBacklog', schema: 'bi_pm', domain: 'mn_mo', sub: 'ใบสั่งงาน (MO)', cert: 'curated', cls: 'internal',
+        th: 'งานค้างซ่อมบำรุง (MO Backlog)', en: 'Maintenance order backlog', tags: ['MO', 'backlog', 'งานค้าง', 'aging', 'overdue'],
+        desc: 'รายการใบสั่งงานที่ยังค้างดำเนินการ (Backlog) พร้อมอายุงานค้าง (Aging Days), สถานะรออะไหล่/รอแรงงาน และกลุ่มผู้วางแผน',
+        grain: '1 แถวต่อใบสั่งงานค้าง (MONo)', co: 'ComCode', coMode: 'direct', pl: '', date: 'BasicEDate', src: 'SAP AUFK / AFIH / JEST', refresh: 'ตามรอบ pipeline Fabric',
+        rules: ['ไม่นับ Planner Group SFT, AM1, AM2, OP1 ใน backlog มาตรฐาน'],
+        cols: [
+          {n: 'ComCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'MONo', b: 'เลขใบสั่งงาน', t: 'varchar(12)', sap: 'AUFNR', k: 'PK', p: 'order'},
+          {n: 'MOUsrStatus', b: 'สถานะงานค้าง', t: 'varchar(20)', p: 'mostat'},
+          {n: 'PlannerGrp', b: 'กลุ่มผู้วางแผน', t: 'varchar(10)', sap: 'INGRP', k: 'FK', p: 'pg'},
+          {n: 'WorkCenter', b: 'ทีมซ่อมหลัก', t: 'varchar(20)', sap: 'ARBPL', k: 'FK'},
+          {n: 'BasicEDate', b: 'วันเสร็จตามแผน', t: 'date', p: 'date'},
+          {n: 'BacklogDays', b: 'จำนวนวันค้าง', t: 'int'}
+        ],
+        rows: UNITS.map((u, i) => [u.code, u.mo, i % 2 === 0 ? 'WMAT' : 'PLND', u.pg, u.wc, '2026-11-09', String(14 + i * 5)])},
+
+      {id: 'vMOComponent', name: 'vMOComponent', schema: 'bi_pm', domain: 'mn_mo', sub: 'ใบสั่งงาน (MO)', cert: 'curated', cls: 'internal',
+        th: 'รายการอะไหล่/วัสดุในใบสั่งงาน (MO Component)', en: 'Order material components', tags: ['MO', 'component', 'อะไหล่', 'material', 'RESB'],
+        desc: 'รายการอะไหล่และวัสดุที่วางแผนเบิกใช้ในใบสั่งงานแต่ละใบ เชื่อมกับ Material Master และใบจอง (Reservation)',
+        grain: '1 แถวต่อใบสั่งงาน × รายการวัสดุ', co: 'ComCode', coMode: 'direct', pl: 'Plant', date: 'ReqDate', src: 'SAP RESB', refresh: 'ตามรอบ pipeline Fabric',
+        cols: [
+          {n: 'ComCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'MONo', b: 'เลขใบสั่งงาน', t: 'varchar(12)', sap: 'AUFNR', k: 'FK', p: 'order'},
+          {n: 'ResNo', b: 'เลขใบจอง (Reservation)', t: 'varchar(12)', sap: 'RSNUM', k: 'FK', p: 'res'},
+          {n: 'MatNo', b: 'เลขวัสดุ / อะไหล่', t: 'varchar(18)', sap: 'MATNR', k: 'FK', p: 'mat'},
+          {n: 'MatDesc', b: 'ชื่ออะไหล่', t: 'varchar(120)', sap: 'MAKTX'},
+          {n: 'ReqQty', b: 'จำนวนที่ขอใช้', t: 'decimal'},
+          {n: 'WithdrawnQty', b: 'จำนวนที่เบิกจริง', t: 'decimal'},
+          {n: 'ReqDate', b: 'วันที่ต้องการใช้', t: 'date', p: 'date'}
+        ],
+        rows: UNITS.map(u => [u.code, u.mo, u.res, u.mat, u.matDesc, '2', '2', '2026-11-05'])},
+
+      /* ══════════════════ 4. COST (3) ══════════════════ */
+      {id: 'V_CostMonitoring_All_BU', name: 'V_CostMonitoring_All_BU', schema: 'bi_pm', domain: 'cost', sub: 'Cost Monitoring (VC)', cert: 'certified', cls: 'confidential', featured: true,
+        th: 'ติดตามค่าใช้จ่ายซ่อมบำรุงทุก BU (Cost Monitoring)', en: 'Maintenance cost monitoring (all BUs)', tags: ['cost', 'monitoring', 'actual', 'VC', 'ค่าใช้จ่าย', 'ค่าซ่อม', 'ค่าอะไหล่', 'ค่าบริการ'],
+        desc: 'ตารางหลักสำหรับติดตามค่าใช้จ่ายซ่อมบำรุง (Cost Monitoring) รวมทุกบริษัทและทุก BU ระบุใบสั่งงาน Cost Center Cost Element PO และวัสดุ',
+        grain: '1 แถวต่อรายการบัญชีต้นทุน', co: 'Company_Code', coMode: 'direct', pl: 'Plant', date: 'Posting_Date', src: 'SAP COEP / COBK + TMMA', refresh: 'ตามรอบ pipeline Fabric',
+        filters: ["Cost_Element NOT LIKE '00009%'"],
+        rules: [
+          'ตัดรายการ Cost_Element ขึ้นต้น 00009 ออกทุกครั้ง และกรอง Company_Code IS NOT NULL',
+          'Posting_Date แนะนำแปลงด้วย TRY_CONVERT(DATE, Posting_Date) ก่อนกรองช่วงวัน',
+          'Stocked = Cost_Element 521001–521003 · Service = 521101 · Direct no-contract = 521999'
+        ],
+        cols: [
+          {n: 'Posting_Date', b: 'วันที่ลงบัญชี', t: 'date', sap: 'BUDAT', p: 'date'},
+          {n: 'Company_Code', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'Company_Short_Name', b: 'ชื่อย่อบริษัท', t: 'varchar(20)', p: 'coname'},
+          {n: 'BU', b: 'หน่วยธุรกิจ', t: 'varchar(40)'},
+          {n: 'Plant', b: 'Plant', t: 'varchar(10)', sap: 'WERKS'},
+          {n: 'Cost_Center', b: 'ศูนย์ต้นทุน', t: 'varchar(20)', sap: 'KOSTL', k: 'FK', p: 'cc'},
+          {n: 'Cost_Element', b: 'รหัสบัญชีต้นทุน', t: 'varchar(10)', sap: 'KSTAR', k: 'FK', p: 'ce'},
+          {n: 'Value_Object_Currency', b: 'จำนวนเงิน (บาท)', t: 'decimal', sap: 'WOGBTR'},
+          {n: 'PM_Order', b: 'เลขใบสั่งงาน', t: 'varchar(12)', sap: 'AUFNR', k: 'FK', p: 'order'},
+          {n: 'PO', b: 'เลข PO', t: 'varchar(20)', sap: 'EBELN', k: 'FK', p: 'po'},
+          {n: 'Material_Number', b: 'เลขวัสดุ', t: 'varchar(18)', sap: 'MATNR', k: 'FK', p: 'mat'}
+        ],
+        rows: UNITS.map((u, i) => ['2026-11-10', u.code, u.name, u.bu, u.code, u.cc, i % 2 === 0 ? '521001' : '521101', u.amt, u.mo, u.po, u.mat])},
+
+      {id: 'V_Cost_FOH_Actual', name: 'V_Cost_FOH_Actual', schema: 'bi_pm', domain: 'cost', sub: 'FOH Actual', cert: 'curated', cls: 'confidential',
+        th: 'ค่าใช้จ่ายคงที่ (FOH) จริง', en: 'Fixed overhead actuals', tags: ['FOH', 'fixed cost', 'ค่าใช้จ่ายคงที่', 'actual', 'reversal'],
+        desc: 'ค่าใช้จ่ายคงที่ (Fixed Overhead) จริงระดับบริษัท / Cost Center / Cost Element จากระบบบัญชี FI-CO',
+        grain: '1 แถวต่อรายการลงบัญชี FOH', co: 'CompanyCode', coMode: 'direct', pl: '', date: 'PostingDate', src: 'SAP FI-CO', refresh: 'ตามรอบ pipeline Fabric',
+        filters: ["(ReversalFlag IS NULL OR ReversalFlag <> N'X')"],
+        rules: ['ตัดรายการกลับรายการออกทุกครั้ง: ReversalFlag IS NULL OR ReversalFlag <> \'X\''],
+        cols: [
+          {n: 'CompanyCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'PostingDate', b: 'วันที่ลงบัญชี', t: 'date', sap: 'BUDAT', p: 'date'},
+          {n: 'CostCenterNo', b: 'ศูนย์ต้นทุน', t: 'varchar(20)', sap: 'KOSTL', k: 'FK', p: 'cc'},
+          {n: 'CostElement', b: 'บัญชีต้นทุน', t: 'varchar(10)', sap: 'KSTAR', k: 'FK', p: 'ce'},
+          {n: 'Amount', b: 'จำนวนเงิน (บาท)', t: 'decimal'},
+          {n: 'ReversalFlag', b: 'X = กลับรายการ', t: 'char(1)', sap: 'STFLG'}
+        ],
+        rows: UNITS.map((u, i) => [u.code, '2026-11-30', u.cc, i % 2 === 0 ? '531010' : '532200', String((40 + i * 15) * 1000) + '.00', ''])},
+
+      {id: 'V_Cost_FOH_Plan', name: 'V_Cost_FOH_Plan', schema: 'bi_pm', domain: 'cost', sub: 'FOH Plan', cert: 'curated', cls: 'confidential',
+        th: 'งบประมาณค่าใช้จ่ายคงที่ (FOH Plan)', en: 'Fixed overhead plan', tags: ['FOH', 'plan', 'budget', 'งบประมาณ', 'แผน'],
+        desc: 'งบประมาณ FOH รายเดือนระดับบริษัท / Cost Center / Cost Element ใช้เปรียบเทียบกับ V_Cost_FOH_Actual',
+        grain: '1 แถวต่อบริษัท × ปี × งวด × Cost Center × Cost Element', co: 'CompanyCode', coMode: 'direct', pl: '', date: 'Year', src: 'SAP CO Planning', refresh: 'ตามรอบ pipeline Fabric',
+        rules: ['Year เป็นข้อความ 4 หลัก Period คือ 1–12 · สกุลเงินตั้งต้น THB'],
+        cols: [
+          {n: 'CompanyCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'Year', b: 'ปี', t: 'varchar(4)', sap: 'GJAHR'},
+          {n: 'Period', b: 'งวด (เดือน)', t: 'int', sap: 'PERIO'},
+          {n: 'CostCenterNo', b: 'ศูนย์ต้นทุน', t: 'varchar(20)', sap: 'KOSTL', k: 'FK', p: 'cc'},
+          {n: 'CostElement', b: 'บัญชีต้นทุน', t: 'varchar(10)', sap: 'KSTAR', k: 'FK', p: 'ce'},
+          {n: 'Amount', b: 'งบประมาณ (บาท)', t: 'decimal'},
+          {n: 'Currency', b: 'สกุลเงิน', t: 'varchar(5)', sap: 'WAERS'}
+        ],
+        rows: UNITS.map((u, i) => [u.code, '2026', '11', u.cc, i % 2 === 0 ? '531010' : '532200', String((42 + i * 15) * 1000) + '.00', 'THB'])},
+
+      /* ══════════════════ 5. PR / PO (1) ══════════════════ */
+      {id: 'vPR_PO_Status', name: 'vPR_PO_Status', schema: 'bi_pm', domain: 'procure', sub: 'PR / PO / GR', cert: 'certified', cls: 'confidential',
+        th: 'สถานะ PR → PO → GR → Invoice', en: 'PR/PO/GR status', tags: ['PR', 'PO', 'GR', 'จัดซื้อ', 'ขอซื้อ', 'สั่งซื้อ', 'vendor', 'accrual'],
+        desc: 'ติดตามรายการขอซื้อ/สั่งซื้อทุกขั้น ตั้งแต่ PR รออนุมัติ ถึงรับของและใบแจ้งหนี้ ผูกกับใบสั่งงานและ Cost Center',
+        grain: '1 แถวต่อรายการ PR / PO', co: 'CompanyCode', coMode: 'direct', pl: 'Plant', date: 'PRRequestDate', src: 'SAP EBAN / EKKO / EKPO / EKBE', refresh: 'ตามรอบ pipeline Fabric',
+        rules: [
+          'PR ที่ยังเปิด: PRClosed เป็น 0, ว่าง หรือ NULL · DeliveryCompletedInd = X คือส่งของครบ',
+          'GR ที่ยังไม่มีใบแจ้งหนี้ (accrual): QuantityInvoiced < GRQuantity'
+        ],
+        cols: [
+          {n: 'CompanyCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'Plant', b: 'Plant', t: 'varchar(10)', sap: 'WERKS'},
+          {n: 'PRNumber', b: 'เลข PR', t: 'varchar(20)', sap: 'BANFN', p: 'pr'},
+          {n: 'PONumber', b: 'เลข PO', t: 'varchar(20)', sap: 'EBELN', p: 'po'},
+          {n: 'PO_Item', b: 'คีย์รวม PO-รายการ', t: 'varchar(25)', k: 'PK', p: 'po'},
+          {n: 'PRRequestDate', b: 'วันที่ขอซื้อ', t: 'date', sap: 'BADAT', p: 'date'},
+          {n: 'VendorCode', b: 'รหัสผู้ขาย', t: 'varchar(20)', sap: 'LIFNR', k: 'FK', p: 'vnd'},
+          {n: 'VendorName', b: 'ผู้ขาย', t: 'varchar(120)', sap: 'LFA1-NAME1'},
+          {n: 'ALLSTATUS', b: 'สถานะรวม', t: 'varchar(40)'},
+          {n: 'OrderNumber', b: 'เลขใบสั่งงาน', t: 'varchar(12)', sap: 'AUFNR', k: 'FK', p: 'order'},
+          {n: 'CostCenter', b: 'ศูนย์ต้นทุน', t: 'varchar(20)', sap: 'KOSTL', k: 'FK', p: 'cc'},
+          {n: 'GrossOrderValueOrderCurr', b: 'มูลค่า PO', t: 'decimal', sap: 'BRTWR'}
+        ],
+        rows: UNITS.map((u, i) => [u.code, u.code, u.pr, u.po, `${u.po}-10`, '2026-10-25', u.vnd, u.vndName, i % 3 === 0 ? 'PR Wait Release' : i % 2 === 0 ? 'Wait GR' : 'Completed', u.mo, u.cc, u.amt])},
+
+      /* ══════════════════ 6. SPAREPART & MATERIAL (8) ══════════════════ */
+      {id: 'vReservation', name: 'vReservation', schema: 'bi_pm', domain: 'sparepart', sub: 'Reservation', cert: 'curated', cls: 'internal',
+        th: 'ใบเบิกจองอะไหล่ (Reservation)', en: 'Material reservations', tags: ['reservation', 'เบิกจอง', 'อะไหล่', 'RSNUM', 'RESB'],
+        desc: 'รายการใบเบิกจองอะไหล่จากคลังพัสดุสำหรับใบสั่งงานซ่อม (MO) พร้อมจำนวนจอง จำนวนเบิกจริง และสถานะคงค้าง',
+        grain: '1 แถวต่อ Reservation × Item', co: 'CompanyCode', coMode: 'direct', pl: 'Plant', date: 'ReqDate', src: 'SAP RKPF / RESB', refresh: 'ตามรอบ pipeline Fabric',
+        cols: [
+          {n: 'CompanyCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'Plant', b: 'รหัส Plant', t: 'varchar(10)', sap: 'WERKS'},
+          {n: 'ResNo', b: 'เลขใบเบิกจอง', t: 'varchar(12)', sap: 'RSNUM', k: 'PK', p: 'res'},
+          {n: 'ResItem', b: 'ลำดับรายการ', t: 'varchar(6)', sap: 'RSPOS', k: 'PK'},
+          {n: 'MONo', b: 'เลขใบสั่งงาน', t: 'varchar(12)', sap: 'AUFNR', k: 'FK', p: 'order'},
+          {n: 'MatNo', b: 'เลขวัสดุ', t: 'varchar(18)', sap: 'MATNR', k: 'FK', p: 'mat'},
+          {n: 'ReqQty', b: 'จำนวนที่จอง', t: 'decimal', sap: 'BDMNG'},
+          {n: 'WithdrawnQty', b: 'จำนวนที่เบิกแล้ว', t: 'decimal', sap: 'ENMNG'},
+          {n: 'ReqDate', b: 'วันที่ต้องการเบิก', t: 'date', sap: 'BDTER', p: 'date'}
+        ],
+        rows: UNITS.map(u => [u.code, u.code, u.res, '0001', u.mo, u.mat, '2', '1', '2026-11-05'])},
+
+      {id: 'vStockBalance', name: 'vStockBalance', schema: 'bi_pm', domain: 'sparepart', sub: 'Stock', cert: 'certified', cls: 'confidential',
+        th: 'ยอดสต็อกอะไหล่คงคลัง (Stock Balance)', en: 'Sparepart stock balance', tags: ['stock', 'inventory', 'คงคลัง', 'อะไหล่', 'MARD', 'MBEW'],
+        desc: 'ยอดคงคลังอะไหล่ปัจจุบันแยกตาม Plant และ Storage Location พร้อมมูลค่าสต็อกและหน่วยนับ',
+        grain: '1 แถวต่อ Plant × Storage Location × Material', co: 'CompanyCode', coMode: 'direct', pl: 'Plant', date: 'AsOfDate', src: 'SAP MARD / MBEW', refresh: 'รายวัน (ตามรอบ pipeline Fabric)',
+        cols: [
+          {n: 'CompanyCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'Plant', b: 'รหัส Plant', t: 'varchar(10)', sap: 'WERKS', k: 'PK'},
+          {n: 'StorageLoc', b: 'คลังจัดเก็บ', t: 'varchar(10)', sap: 'LGORT', k: 'PK'},
+          {n: 'MatNo', b: 'เลขวัสดุ', t: 'varchar(18)', sap: 'MATNR', k: 'PK', p: 'mat'},
+          {n: 'MatDesc', b: 'ชื่ออะไหล่', t: 'varchar(120)', sap: 'MAKTX'},
+          {n: 'UnrestrictedQty', b: 'จำนวนคงคลังพร้อมใช้', t: 'decimal', sap: 'LABST'},
+          {n: 'StockValueTHB', b: 'มูลค่าสต็อก (บาท)', t: 'decimal', sap: 'SALK3'},
+          {n: 'AsOfDate', b: 'ข้อมูล ณ วันที่', t: 'date', p: 'date'}
+        ],
+        rows: UNITS.map((u, i) => [u.code, u.code, 'WH01', u.mat, u.matDesc, String(6 + i * 2), String((15 + i * 7) * 1000) + '.00', '2026-11-20'])},
+
+      {id: 'vStockEnhance', name: 'vStockEnhance', schema: 'bi_pm', domain: 'sparepart', sub: 'Stock', cert: 'curated', cls: 'confidential',
+        th: 'ข้อมูลสต็อกขยาย + Min/Max & MRP (Stock Enhance)', en: 'Enhanced stock with MRP & reorder point', tags: ['stock', 'MRP', 'reorder', 'min max', 'safety stock', 'MARC'],
+        desc: 'ข้อมูลสต็อกขยายเพิ่มเติมด้วยค่า Min/Max, Reorder Point, Safety Stock, Lead Time และสถานะ Stock-out / Overstock',
+        grain: '1 แถวต่อ Plant × Material', co: 'CompanyCode', coMode: 'direct', pl: 'Plant', date: '', src: 'SAP MARC / MARD', refresh: 'รายวัน (ตามรอบ pipeline Fabric)',
+        cols: [
+          {n: 'CompanyCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'Plant', b: 'รหัส Plant', t: 'varchar(10)', sap: 'WERKS', k: 'PK'},
+          {n: 'MatNo', b: 'เลขวัสดุ', t: 'varchar(18)', sap: 'MATNR', k: 'PK', p: 'mat'},
+          {n: 'MRPType', b: 'ประเภท MRP (VB/PD/ND)', t: 'varchar(10)', sap: 'DISMM'},
+          {n: 'ReorderPoint', b: 'จุดสั่งซื้อซ้ำ (Min)', t: 'decimal', sap: 'MINBE'},
+          {n: 'MaxStockLevel', b: 'สต็อกสูงสุด (Max)', t: 'decimal', sap: 'MABST'},
+          {n: 'OnHandQty', b: 'ยอดคงเหลือปัจจุบัน', t: 'decimal'},
+          {n: 'StockHealth', b: 'สถานะ (Normal / Low / Over)', t: 'varchar(20)'}
+        ],
+        rows: UNITS.map((u, i) => [u.code, u.code, u.mat, 'VB', '4', '12', String(3 + (i % 10)), i % 3 === 0 ? 'Low Stock' : 'Normal'])},
+
+      {id: 'vMovement', name: 'vMovement', schema: 'bi_pm', domain: 'sparepart', sub: 'Movement', cert: 'curated', cls: 'confidential',
+        th: 'การเคลื่อนไหวพัสดุ (Material Movement)', en: 'Inventory goods movements', tags: ['movement', 'GI', 'GR', 'เบิกจ่าย', 'MSEG', 'MKPF', '261', '101'],
+        desc: 'รายการรับเข้า-เบิกจ่ายอะไหล่ (Goods Receipt 101, Goods Issue to MO 261/262) พร้อมมูลค่าและเลขใบสั่งงาน',
+        grain: '1 แถวต่อเอกสารคลัง × รายการ', co: 'CompanyCode', coMode: 'direct', pl: 'Plant', date: 'PostingDate', src: 'SAP MKPF / MSEG / MATDOC', refresh: 'ตามรอบ pipeline Fabric',
+        cols: [
+          {n: 'CompanyCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'Plant', b: 'รหัส Plant', t: 'varchar(10)', sap: 'WERKS'},
+          {n: 'MatDocNo', b: 'เลขเอกสารเคลื่อนไหว', t: 'varchar(15)', sap: 'MBLNR', k: 'PK'},
+          {n: 'PostingDate', b: 'วันที่เคลื่อนไหว', t: 'date', sap: 'BUDAT', p: 'date'},
+          {n: 'MovementType', b: 'ประเภท (101=GR, 261=GI)', t: 'varchar(10)', sap: 'BWART'},
+          {n: 'MatNo', b: 'เลขวัสดุ', t: 'varchar(18)', sap: 'MATNR', k: 'FK', p: 'mat'},
+          {n: 'MONo', b: 'เลขใบสั่งงาน', t: 'varchar(12)', sap: 'AUFNR', k: 'FK', p: 'order'},
+          {n: 'Qty', b: 'จำนวน', t: 'decimal', sap: 'MENGE'},
+          {n: 'AmountTHB', b: 'มูลค่า (บาท)', t: 'decimal', sap: 'DMBTR'}
+        ],
+        rows: UNITS.map((u, i) => [u.code, u.code, `4900182${100 + i}`, '2026-11-08', '261', u.mat, u.mo, '-2', u.amt])},
+
+      {id: 'vMatPOText', name: 'vMatPOText', schema: 'bi_pm', domain: 'sparepart', sub: 'Material Spec', cert: 'curated', cls: 'internal',
+        th: 'คำอธิบายวัสดุสำหรับสั่งซื้อ (Material PO Text)', en: 'Material purchase order text', tags: ['PO text', 'material', 'spec', 'สเปกอะไหล่', 'STXL'],
+        desc: 'ข้อความสเปกแบบละเอียด (Purchase Order Long Text) ของรหัสวัสดุแต่ละตัว สำหรับตรวจสอบรุ่น พาร์ทนัมเบอร์ และสเปกสั่งซื้อ',
+        grain: '1 แถวต่อ Material', co: '', coMode: 'shared', pl: '', date: '', src: 'SAP STXH / STXL (BEST)', refresh: 'ตามรอบ pipeline Fabric',
+        cols: [
+          {n: 'MatNo', b: 'เลขวัสดุ', t: 'varchar(18)', sap: 'MATNR', k: 'PK', p: 'mat'},
+          {n: 'ShortText', b: 'ชื่อย่อวัสดุ', t: 'varchar(120)', sap: 'MAKTX'},
+          {n: 'POText', b: 'รายละเอียดสเปกเต็มสำหรับ PO', t: 'varchar(1000)'}
+        ],
+        rows: [
+          ['100234567', 'MECHANICAL SEAL 2IN', 'MECHANICAL SEAL, CARTRIDGE TYPE, SIZE 2 INCH, SIC/SIC/VITON, FOR PUMP P-101A'],
+          ['100512990', 'CONTROL VALVE TRIM', 'CONTROL VALVE TRIM SET, 316SS, EQUAL PERCENTAGE, CLASS IV'],
+          ['100877120', 'BEARING 6312 C3', 'DEEP GROOVE BALL BEARING, 6312-2Z/C3, SKF OR EQUIVALENT'],
+          ['W2000145', 'EXCHANGER GASKET KIT', 'SPIRAL WOUND GASKET KIT, 316L/GRAPHITE, ASME B16.20'],
+          ['W2000891', 'EXTRUDER GEARBOX SEAL', 'OIL SEAL VITON HIGH-TEMP, EXTRUDER GEARBOX INPUT SHAFT']
+        ]},
+
+      {id: 'vMatSpec', name: 'vMatSpec', schema: 'bi_pm', domain: 'sparepart', sub: 'Material Spec', cert: 'curated', cls: 'internal',
+        th: 'Master วัสดุ / อะไหล่ (Material Spec)', en: 'Material master & specification', tags: ['material', 'วัสดุ', 'อะไหล่', 'spare', 'UNSPSC', 'MATNR'],
+        desc: 'ข้อมูลวัสดุและอะไหล่ พร้อมรหัส UNSPSC, Material Group และหน่วยนับพื้นฐาน',
+        grain: '1 แถวต่อ Material', co: '', coMode: 'shared', pl: '', date: '', src: 'SAP MARA / MAKT', refresh: 'ตามรอบ pipeline Fabric',
+        rules: ['ExtMatGrp คือรหัส UNSPSC ให้เติม 0 ข้างหน้าจนครบ 8 หลักก่อน map'],
+        cols: [
+          {n: 'MatNo', b: 'เลขวัสดุ', t: 'varchar(18)', sap: 'MATNR', k: 'PK', p: 'mat'},
+          {n: 'MatDesc', b: 'ชื่อวัสดุ', t: 'varchar(120)', sap: 'MAKTX'},
+          {n: 'ExtMatGrp', b: 'รหัส UNSPSC', t: 'varchar(20)', sap: 'EXTWG'},
+          {n: 'BaseUOM', b: 'หน่วยนับ', t: 'varchar(10)', sap: 'MEINS'}
+        ],
+        rows: [
+          ['100234567', 'MECHANICAL SEAL 2IN', '40151700', 'EA'],
+          ['100877120', 'BEARING 6312 C3', '31171500', 'EA'],
+          ['W2000145', 'EXCHANGER GASKET KIT', '72101500', 'SET'],
+          ['100512990', 'CONTROL VALVE TRIM', '40141600', 'SET'],
+          ['W2000891', 'EXTRUDER GEARBOX SEAL', '73152100', 'EA']
+        ]},
+
+      {id: 'vMatBOM', name: 'vMatBOM', schema: 'bi_pm', domain: 'sparepart', sub: 'BOM', cert: 'curated', cls: 'internal',
+        th: 'โครงสร้างอะไหล่ประจำเครื่องจักร (Material BOM)', en: 'Equipment bill of materials', tags: ['BOM', 'sparepart', 'equipment', 'IBIP', 'STPO', 'EQST'],
+        desc: 'รายการอะไหล่ (BOM) ที่ผูกกับเครื่องจักรแต่ละตัว ใช้ค้นหาว่าเครื่องจักรไหนใช้อะไหล่รหัสอะไรและจำนวนกี่ชิ้น',
+        grain: '1 แถวต่อ Equipment × Component Material', co: 'CompanyCode', coMode: 'direct', pl: 'Plant', date: '', src: 'SAP EQST / STPO', refresh: 'ตามรอบ pipeline Fabric',
+        cols: [
+          {n: 'CompanyCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'Plant', b: 'รหัส Plant', t: 'varchar(10)', sap: 'WERKS'},
+          {n: 'EQNo', b: 'เลข Equipment', t: 'varchar(18)', sap: 'EQUNR', k: 'FK', p: 'eq'},
+          {n: 'BOMNo', b: 'เลขที่ BOM', t: 'varchar(12)', sap: 'STLNR', k: 'PK'},
+          {n: 'MatNo', b: 'เลขวัสดุอะไหล่', t: 'varchar(18)', sap: 'IDNRK', k: 'FK', p: 'mat'},
+          {n: 'ComponentQty', b: 'จำนวนที่ติดตั้งต่อเครื่อง', t: 'decimal', sap: 'MENGE'}
+        ],
+        rows: UNITS.map((u, i) => [u.code, u.code, u.eq, `BOM-${1000 + i}`, u.mat, '2'])},
+
+      {id: 'vAgingMovement', name: 'vAgingMovement', schema: 'bi_pm', domain: 'sparepart', sub: 'Aging', cert: 'curated', cls: 'confidential',
+        th: 'อายุสต็อกและการไม่เคลื่อนไหว (Aging Movement)', en: 'Slow-moving & dead stock aging', tags: ['aging', 'dead stock', 'slow moving', 'อะไหล่ค้างสต็อก', 'stock'],
+        desc: 'วิเคราะห์อายุสต็อกและจำนวนวันที่ไม่มีการเบิกใช้งาน (Slow-moving / Dead stock) แยกตาม Plant และกลุ่มอายุ (1–3 ปี, >3 ปี)',
+        grain: '1 แถวต่อ Plant × Material', co: 'CompanyCode', coMode: 'direct', pl: 'Plant', date: 'LastMovementDate', src: 'SAP MARD + MATDOC Aging', refresh: 'รายเดือน / รายสัปดาห์',
+        cols: [
+          {n: 'CompanyCode', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'FK', p: 'company'},
+          {n: 'Plant', b: 'รหัส Plant', t: 'varchar(10)', sap: 'WERKS', k: 'PK'},
+          {n: 'MatNo', b: 'เลขวัสดุ', t: 'varchar(18)', sap: 'MATNR', k: 'PK', p: 'mat'},
+          {n: 'LastMovementDate', b: 'วันที่เคลื่อนไหวล่าสุด', t: 'date', p: 'date'},
+          {n: 'AgingDays', b: 'จำนวนวันที่ไม่เคลื่อนไหว', t: 'int'},
+          {n: 'AgingBucket', b: 'ช่วงอายุ (<1Y / 1-3Y / >3Y)', t: 'varchar(20)'},
+          {n: 'StockValueTHB', b: 'มูลค่าค้างสต็อก (บาท)', t: 'decimal'}
+        ],
+        rows: UNITS.map((u, i) => [u.code, u.code, u.mat, '2024-06-15', String(380 + i * 95), i % 2 === 0 ? '1-3 Years' : '>3 Years', String((18 + i * 9) * 1000) + '.00'])},
+
+      /* ══════════════════ 7. RELIABILITY: EPR / IAR (2 — คงตามเดิม) ══════════════════ */
+      {id: 'vMtEPRTrn', name: 'vMtEPRTrn', schema: 'bi_pm', domain: 'reliability', sub: 'EPR', cert: 'curated', cls: 'internal',
+        th: 'รายงานปัญหาเครื่องจักร (EPR)', en: 'Equipment problem reports', tags: ['EPR', 'BLEPR', 'ปัญหา', 'เครื่องจักรเสีย', 'shutdown', 'incident', 'reliability'],
+        desc: 'รายงานปัญหาอุปกรณ์ หมวดปัญหา สถานะโรงงานขณะเกิดเหตุ (Shutdown ทั้งโรงงาน / หน่วยย่อย) และการเชื่อมกับ IAR',
+        grain: '1 แถวต่อรายงาน EPR', co: 'CompanyCode', coMode: 'direct', pl: 'PlantSection', date: 'CreatedDate', src: 'ระบบ EPR (นอก SAP)', refresh: 'ตามรอบ pipeline Fabric',
+        rules: ['Plant เป็นข้อความชื่อบริษัท ไม่ใช่รหัส ให้กรองด้วย CompanyCode', 'Plant shutdown: UPPER(PlantStatus) LIKE \'%SHUTDOWN%\' · Unit shutdown: ใช้ SubPlantStatus', 'ตัดสถานะที่มีคำว่า delete / cancel / reject ออก', 'IsInterfaceIAR = 1 คือมี IAR ที่เชื่อมกัน'],
+        cols: [
+          {n: 'DocumentNo', b: 'เลขเอกสาร EPR', t: 'varchar', k: 'PK', p: 'epr'},
+          {n: 'CompanyCode', b: 'รหัสบริษัท', t: 'varchar', k: 'FK', p: 'company'},
+          {n: 'Plant', b: 'ชื่อบริษัท (ข้อความ)', t: 'varchar'},
+          {n: 'PlantSection', b: 'หน่วยผลิต', t: 'varchar'},
+          {n: 'CreatedDate', b: 'วันที่สร้าง', t: 'date', p: 'date'},
+          {n: 'IncidentDate', b: 'วันที่เกิดเหตุ', t: 'date', p: 'date'},
+          {n: 'Status', b: 'สถานะ', t: 'varchar'},
+          {n: 'SubjectProblem', b: 'หัวข้อปัญหา', t: 'varchar'},
+          {n: 'MainCategoryProblems', b: 'หมวดปัญหา', t: 'varchar'},
+          {n: 'EquipmentType', b: 'ประเภทอุปกรณ์', t: 'varchar'},
+          {n: 'PlantStatus', b: 'สถานะโรงงาน', t: 'varchar'},
+          {n: 'SubPlantStatus', b: 'สถานะหน่วยย่อย', t: 'varchar'},
+          {n: 'IsInterfaceIAR', b: 'เชื่อม IAR (1/0)', t: 'bit'}
+        ],
+        rows: UNITS.map((u, i) => [`EPR-2611-00${42 + i * 3}`, u.code, u.full, u.sec, '2026-11-10', '2026-11-09', i % 2 === 0 ? 'In Progress' : 'Closed', `${u.sec} equipment abnormal leak`, i % 2 === 0 ? 'Mechanical' : 'Instrument', 'Pump', 'Running', i % 2 === 0 ? 'Shutdown' : 'Running', i % 3 === 0 ? '1' : '0'])},
+
+      {id: 'vMtIARTrn', name: 'vMtIARTrn', schema: 'bi_pm', domain: 'reliability', sub: 'IAR', cert: 'curated', cls: 'internal',
+        th: 'รายงานเหตุผิดปกติ Safety / Environment (IAR)', en: 'Incident / abnormal reports', tags: ['IAR', 'safety', 'environment', 'ความปลอดภัย', 'สิ่งแวดล้อม', 'incident', 'Level'],
+        desc: 'รายงานเหตุผิดปกติด้านความปลอดภัยและสิ่งแวดล้อม พร้อมระดับความรุนแรงและอุปกรณ์ที่เกี่ยวข้อง',
+        grain: '1 แถวต่อรายงาน IAR', co: 'RequesterCompanyCode', coMode: 'direct', pl: 'Plant', date: 'SubmittedDate', src: 'ระบบ IAR (นอก SAP)', refresh: 'ตามรอบ pipeline Fabric',
+        rules: ['ความรุนแรง = ระดับที่แย่กว่าระหว่าง SafetyLevel และ EnvironmentLevel (Level 1 รุนแรงสุด)', 'สถานะที่มีคำว่า approve นับว่าปิดแล้ว'],
+        cols: [
+          {n: 'UniqueId', b: 'รหัสระบบ', t: 'varchar', k: 'PK'},
+          {n: 'DocumentNo', b: 'เลขเอกสาร IAR', t: 'varchar', p: 'iar'},
+          {n: 'RequesterCompanyCode', b: 'รหัสบริษัทผู้แจ้ง', t: 'varchar', k: 'FK', p: 'company'},
+          {n: 'RequesterCompanyName', b: 'ชื่อบริษัทผู้แจ้ง', t: 'varchar'},
+          {n: 'SubmittedDate', b: 'วันที่ส่ง', t: 'date', p: 'date'},
+          {n: 'ReportType', b: 'ประเภทรายงาน', t: 'varchar'},
+          {n: 'Status', b: 'สถานะ', t: 'varchar'},
+          {n: 'AbnormalRequestTitle', b: 'หัวข้อ', t: 'varchar'},
+          {n: 'Plant', b: 'ชื่อบริษัท (ข้อความ)', t: 'varchar'},
+          {n: 'EquipmentNo', b: 'เลขอุปกรณ์', t: 'varchar'},
+          {n: 'SafetyLevel', b: 'ระดับ Safety', t: 'varchar', p: 'level'},
+          {n: 'EnvironmentLevel', b: 'ระดับ Environment', t: 'varchar', p: 'level'}
+        ],
+        rows: UNITS.map((u, i) => [`a1f0-00${10 + i}`, `IAR-2611-00${12 + i * 2}`, u.code, u.name, '2026-11-11', i % 3 === 0 ? 'Incident' : 'Abnormal', i % 2 === 0 ? 'Approved' : 'In Progress', `Safety check near ${u.sec}`, u.full, u.eq, i % 3 === 0 ? 'Level 2' : 'Level 3', ''])},
+
+      /* ══════════════════ 8. KPI (3 — schema bi_pm) ══════════════════ */
+      {id: 'vMS_KPI_MTCost', name: 'vMS_KPI_MTCost', schema: 'bi_pm', domain: 'kpi', sub: 'KPI Cost', cert: 'curated', cls: 'confidential',
+        th: 'KPI ค่าซ่อมบำรุง แผน vs จริง รายเดือน', en: 'Monthly maintenance cost KPI', tags: ['KPI', 'MT cost', 'plan', 'actual', 'รายเดือน', 'ผู้บริหาร'],
+        desc: 'ตัวเลขสรุปค่าซ่อมบำรุงรายเดือนระดับ BU (แผนและจริง) ใน schema bi_pm ที่ใช้รายงานผู้บริหาร',
+        grain: '1 แถวต่อ ปี × เดือน × BU × ประเภท (Plan/Actual)', co: '', coMode: 'bu', coCol: 'Plant_', pl: 'Plant_', date: 'Year', src: 'ไฟล์ KPI โหลดเข้า bi_pm', refresh: 'รายเดือน',
+        rules: ['Plant_ คือ BU: TPC = Vinyl, TPE = Polymer, TMMA = MMA'],
+        cols: [
+          {n: 'Year', b: 'ปี', t: 'int'}, {n: 'Month', b: 'เดือน', t: 'int'},
+          {n: 'Plant_', b: 'BU', t: 'varchar', p: 'coname'},
+          {n: 'Type Cost', b: 'Plan / Actual', t: 'varchar'},
+          {n: 'Cost', b: 'จำนวนเงิน', t: 'decimal'}
+        ],
+        rows: [
+          ['2026', '11', 'ROC', 'Plan', '41000000'], ['2026', '11', 'ROC', 'Actual', '38750000'],
+          ['2026', '11', 'MOC', 'Actual', '34200000'],
+          ['2026', '11', 'Polymer', 'Actual', '22100000'],
+          ['2026', '11', 'MMA', 'Actual', '14800000'],
+          ['2026', '11', 'MRR', 'Actual', '9500000'],
+          ['2026', '11', 'CPD', 'Actual', '8200000'],
+          ['2026', '11', 'RIL', 'Actual', '4600000'],
+          ['2026', '11', 'Vinyl', 'Actual', '19300000'],
+          ['2026', '11', 'TPR', 'Actual', '7100000']
+        ]},
+
+      {id: 'vMS_KPI_Safety', name: 'vMS_KPI_Safety', schema: 'bi_pm', domain: 'kpi', sub: 'KPI Safety', cert: 'curated', cls: 'internal',
+        th: 'KPI Safety รายเดือน', en: 'Monthly safety KPI', tags: ['safety', 'KPI', 'contractor', 'ผู้รับเหมา', 'ความปลอดภัย'],
+        desc: 'จำนวนเหตุด้านความปลอดภัยรายเดือน แยกระดับความรุนแรงและผู้รับเหมา ใน schema bi_pm',
+        grain: '1 แถวต่อ BU × ปี × เดือน × ระดับ × ประเภทเหตุ', co: '', coMode: 'bu', coCol: 'BU', pl: 'BU', date: 'Year', src: 'ไฟล์ KPI โหลดเข้า bi_pm', refresh: 'รายเดือน',
+        rules: ['ระวังชื่อคอลัมน์ผู้รับเหมาในต้นทางบางชุดอาจสะกด [Contractor Copany]'],
+        cols: [
+          {n: 'BU', b: 'BU', t: 'varchar'}, {n: 'Year', b: 'ปี', t: 'int'}, {n: 'Month', b: 'เดือน', t: 'int'},
+          {n: 'Severity', b: 'ระดับ', t: 'varchar', p: 'level'},
+          {n: 'Incident Type', b: 'ประเภทเหตุ', t: 'varchar'},
+          {n: 'Contractor Company', b: 'บริษัทผู้รับเหมา', t: 'varchar'},
+          {n: 'Total', b: 'จำนวน', t: 'int'}
+        ],
+        rows: [
+          ['Olefins', '2026', '11', 'Level 3', 'First aid', 'Contractor X (sample)', '2'],
+          ['Polymer', '2026', '11', 'Level 3', 'Near miss', 'Contractor Y (sample)', '1'],
+          ['MMA', '2026', '11', 'Level 3', 'First aid', 'Contractor Z (sample)', '1'],
+          ['MRR', '2026', '11', 'Level 3', 'Near miss', 'Contractor X (sample)', '1'],
+          ['CPD', '2026', '11', 'Level 2', 'Equipment', 'Contractor W (sample)', '1'],
+          ['RIL', '2026', '11', 'Level 3', 'Near miss', 'Contractor X (sample)', '0'],
+          ['Vinyl', '2026', '11', 'Level 2', 'Gas leak', 'Contractor Z (sample)', '1'],
+          ['TPR', '2026', '11', 'Level 3', 'Near miss', 'Contractor Y (sample)', '1']
+        ]},
+
+      {id: 'vMS_KPI_Uptimeloss', name: 'vMS_KPI_Uptimeloss', schema: 'bi_pm', domain: 'kpi', sub: 'KPI Uptime', cert: 'curated', cls: 'internal',
+        th: 'KPI Uptime Loss จากงานซ่อม', en: 'Uptime loss KPI', tags: ['uptime', 'downtime', 'shutdown', 'turndown', 'KPI', 'ชั่วโมงสูญเสีย'],
+        desc: 'ชั่วโมงและเปอร์เซ็นต์ uptime ที่เสียจากเหตุงานซ่อม แยกตามประเภทการหยุด ใน schema bi_pm',
+        grain: '1 แถวต่อเหตุการณ์หยุด', co: '', coMode: 'bu', coCol: 'Plant_', pl: 'Plant_', date: '', src: 'ไฟล์ KPI โหลดเข้า bi_pm', refresh: 'รายเดือน',
+        rules: ["นับเฉพาะ [S/D Type] IN ('Eq','DLSD','FurnaceSD','Turndown') หรือ LIKE 'Turndown Eq%' ยกเว้น 'Turndown Eq_NFL'"],
+        cols: [
+          {n: 'BU1', b: 'BU ระดับ 1', t: 'varchar'}, {n: 'Plant_', b: 'BU / plant', t: 'varchar', p: 'coname'},
+          {n: 'S/D Type', b: 'ประเภทการหยุด', t: 'varchar'},
+          {n: 'EQ No.', b: 'เลข Equipment', t: 'varchar', p: 'eq'},
+          {n: 'FL No.', b: 'Functional Location', t: 'varchar', p: 'fl'},
+          {n: 'Uptime Loss by RMT__%_', b: '% uptime ที่เสีย', t: 'decimal'},
+          {n: 'Hrs. Loss__Hrs._', b: 'ชั่วโมงที่เสีย', t: 'decimal'}
+        ],
+        rows: [
+          ['Olefins', 'ROC', 'Eq', '000000000010023456', '0470-HD1-P101', '0.42', '36'],
+          ['Olefins', 'MOC', 'Turndown', '000000000020004410', '7850-CCS-GD312', '0.18', '14'],
+          ['Poly', 'TPE', 'Turndown Eq', '000000000030007788', '0100-LD1-M205', '0.15', '12'],
+          ['MMA', 'MMA', 'Turndown', '000000000040000321', '1190-B01-E201', '0.21', '18'],
+          ['MRR', 'MRR', 'Eq', '000000000050001122', '1050-TK1-P301', '0.11', '9'],
+          ['CPD', 'CPD', 'Eq', '000000000060004890', '6140-CP1-EX02', '0.28', '24'],
+          ['RIL', 'RIL', 'Turndown', '000000000010023456', '1160-UT1-CW05', '0.05', '4'],
+          ['Vinyl', 'Vinyl', 'Eq', '000000000070002211', '5260-PVC-R102', '0.35', '30'],
+          ['TPR', 'TPR', 'Turndown Eq', '000000000010023456', '7790-PET-P410', '0.12', '10']
+        ]}
+    ],
+
+    /* Relationships across all 8 groups */
+    fks: [
+      /* Common Master */
+      {from: 'vMS_CAT_PlannerGrp', fc: 'Company Code', to: 'vMS_CAT_Company', tc: 'Company Code', co: true},
+      {from: 'vMS_CAT_Location', fc: 'CompanyCode', to: 'vMS_CAT_Company', tc: 'Company Code', co: true},
+      {from: 'vMS_CAT_PlantSection', fc: 'CompanyCode', to: 'vMS_CAT_Company', tc: 'Company Code', co: true},
+      {from: 'vMS_CAT_WorkCtr', fc: 'CompanyCode', to: 'vMS_CAT_Company', tc: 'Company Code', co: true},
+      {from: 'vMS_CAT_WorkCtr', fc: 'CostCenter', to: 'vMS_CAT_CostCtr', tc: 'Cost Center'},
+
+      /* Master Asset & Maintenance Plans */
+      {from: 'vEQMaster', fc: 'CompanyCode', to: 'vMS_CAT_Company', tc: 'Company Code', co: true},
+      {from: 'vEQMaster', fc: 'FLNo', to: 'vFLMaster', tc: 'FLNo'},
+      {from: 'vEQMaster', fc: 'ObjType', to: 'vMS_CAT_ObjType', tc: 'ObjType'},
+      {from: 'vTaskList', fc: 'WorkCenter', to: 'vMS_CAT_WorkCtr', tc: 'WorkCenter'},
+      {from: 'vMPItem', fc: 'EQNo', to: 'vEQMaster', tc: 'EQNo'},
+      {from: 'vMPItem', fc: 'FLNo', to: 'vFLMaster', tc: 'FLNo'},
+      {from: 'vMPItem', fc: 'TaskListGroup', to: 'vTaskList', tc: 'TaskListGroup'},
+      {from: 'vMPObjList', fc: 'MTPNo', to: 'vMPItem', tc: 'MTPNo'},
+      {from: 'vMPObjList', fc: 'EQNo', to: 'vEQMaster', tc: 'EQNo'},
+      {from: 'vMPScheduleOrder', fc: 'MTPNo', to: 'vMPItem', tc: 'MTPNo'},
+      {from: 'vMPScheduleOrder', fc: 'MONo', to: 'vMOConclusion', tc: 'MONo', note: 'MO ที่ออกตามแผน PM'},
+
+      /* MN / MO */
+      {from: 'vMNConclusion', fc: 'ComCode', to: 'vMS_CAT_Company', tc: 'Company Code', co: true},
+      {from: 'vMNConclusion', fc: 'EQNo', to: 'vEQMaster', tc: 'EQNo'},
+      {from: 'vMNConclusion', fc: 'FLNo', to: 'vFLMaster', tc: 'FLNo'},
+      {from: 'vMNConclusion', fc: 'PlannerGrp', to: 'vMS_CAT_PlannerGrp', tc: 'Planner Group'},
+      {from: 'vMNConclusion', fc: 'MONo', to: 'vMOConclusion', tc: 'MONo', note: 'ใบแจ้งงาน → ใบสั่งงาน'},
+      {from: 'vMNActionLog', fc: 'MNNo', to: 'vMNConclusion', tc: 'MNNo'},
+      {from: 'vMNActivity', fc: 'MNNo', to: 'vMNConclusion', tc: 'MNNo'},
+      {from: 'vMNAttachment', fc: 'MNNo', to: 'vMNConclusion', tc: 'MNNo'},
+      {from: 'vMNCatalog', fc: 'MNNo', to: 'vMNConclusion', tc: 'MNNo'},
+      {from: 'vMNTask', fc: 'MNNo', to: 'vMNConclusion', tc: 'MNNo'},
+
+      {from: 'vMOConclusion', fc: 'ComCode', to: 'vMS_CAT_Company', tc: 'Company Code', co: true},
+      {from: 'vMOConclusion', fc: 'ActType', to: 'vMS_CAT_MT_CostType', tc: 'PM Activity Type'},
+      {from: 'vMOConclusion', fc: 'PlannerGrp', to: 'vMS_CAT_PlannerGrp', tc: 'Planner Group', note: 'join คู่กับ Company Code'},
+      {from: 'vMOConclusion', fc: 'EQNo', to: 'vEQMaster', tc: 'EQNo'},
+      {from: 'vMOConclusion', fc: 'FLNo', to: 'vFLMaster', tc: 'FLNo'},
+      {from: 'vMOConclusion', fc: 'SettlementRecv1', to: 'vMS_CAT_CostCtr', tc: 'Cost Center'},
+      {from: 'vMOActionLog', fc: 'MONo', to: 'vMOConclusion', tc: 'MONo'},
+      {from: 'vMOAttachment', fc: 'MONo', to: 'vMOConclusion', tc: 'MONo'},
+      {from: 'vMOBacklog', fc: 'MONo', to: 'vMOConclusion', tc: 'MONo'},
+      {from: 'vMOBacklog', fc: 'WorkCenter', to: 'vMS_CAT_WorkCtr', tc: 'WorkCenter'},
+      {from: 'vMOComponent', fc: 'MONo', to: 'vMOConclusion', tc: 'MONo'},
+      {from: 'vMOComponent', fc: 'MatNo', to: 'vMatSpec', tc: 'MatNo'},
+      {from: 'vMOComponent', fc: 'ResNo', to: 'vReservation', tc: 'ResNo'},
+
+      /* Cost */
+      {from: 'V_CostMonitoring_All_BU', fc: 'Company_Code', to: 'vMS_CAT_Company', tc: 'Company Code', co: true},
+      {from: 'V_CostMonitoring_All_BU', fc: 'Cost_Center', to: 'vMS_CAT_CostCtr', tc: 'Cost Center'},
+      {from: 'V_CostMonitoring_All_BU', fc: 'Cost_Element', to: 'vMS_CAT_Cost_Element', tc: 'Cost Element'},
+      {from: 'V_CostMonitoring_All_BU', fc: 'PM_Order', to: 'vMOConclusion', tc: 'MONo', note: 'ค่าใช้จ่ายของใบสั่งงาน'},
+      {from: 'V_CostMonitoring_All_BU', fc: 'PO', to: 'vPR_PO_Status', tc: 'PONumber'},
+      {from: 'V_CostMonitoring_All_BU', fc: 'Material_Number', to: 'vMatSpec', tc: 'MatNo'},
+      {from: 'V_Cost_FOH_Actual', fc: 'CompanyCode', to: 'vMS_CAT_Company', tc: 'Company Code', co: true},
+      {from: 'V_Cost_FOH_Actual', fc: 'CostCenterNo', to: 'vMS_CAT_CostCtr', tc: 'Cost Center'},
+      {from: 'V_Cost_FOH_Actual', fc: 'CostElement', to: 'vMS_CAT_Cost_Element', tc: 'Cost Element'},
+      {from: 'V_Cost_FOH_Plan', fc: 'CompanyCode', to: 'vMS_CAT_Company', tc: 'Company Code', co: true},
+      {from: 'V_Cost_FOH_Plan', fc: 'CostCenterNo', to: 'vMS_CAT_CostCtr', tc: 'Cost Center'},
+      {from: 'V_Cost_FOH_Plan', fc: 'CostElement', to: 'vMS_CAT_Cost_Element', tc: 'Cost Element'},
+
+      /* Procurement */
+      {from: 'vPR_PO_Status', fc: 'CompanyCode', to: 'vMS_CAT_Company', tc: 'Company Code', co: true},
+      {from: 'vPR_PO_Status', fc: 'OrderNumber', to: 'vMOConclusion', tc: 'MONo'},
+      {from: 'vPR_PO_Status', fc: 'CostCenter', to: 'vMS_CAT_CostCtr', tc: 'Cost Center'},
+      {from: 'vPR_PO_Status', fc: 'VendorCode', to: 'vMS_CAT_Vendor', tc: 'VendorCode'},
+
+      /* Sparepart & Material */
+      {from: 'vReservation', fc: 'CompanyCode', to: 'vMS_CAT_Company', tc: 'Company Code', co: true},
+      {from: 'vReservation', fc: 'MONo', to: 'vMOConclusion', tc: 'MONo'},
+      {from: 'vReservation', fc: 'MatNo', to: 'vMatSpec', tc: 'MatNo'},
+      {from: 'vStockBalance', fc: 'CompanyCode', to: 'vMS_CAT_Company', tc: 'Company Code', co: true},
+      {from: 'vStockBalance', fc: 'MatNo', to: 'vMatSpec', tc: 'MatNo'},
+      {from: 'vStockEnhance', fc: 'MatNo', to: 'vStockBalance', tc: 'MatNo'},
+      {from: 'vMovement', fc: 'CompanyCode', to: 'vMS_CAT_Company', tc: 'Company Code', co: true},
+      {from: 'vMovement', fc: 'MatNo', to: 'vMatSpec', tc: 'MatNo'},
+      {from: 'vMovement', fc: 'MONo', to: 'vMOConclusion', tc: 'MONo'},
+      {from: 'vMatPOText', fc: 'MatNo', to: 'vMatSpec', tc: 'MatNo'},
+      {from: 'vMatBOM', fc: 'EQNo', to: 'vEQMaster', tc: 'EQNo'},
+      {from: 'vMatBOM', fc: 'MatNo', to: 'vMatSpec', tc: 'MatNo'},
+      {from: 'vAgingMovement', fc: 'CompanyCode', to: 'vMS_CAT_Company', tc: 'Company Code', co: true},
+      {from: 'vAgingMovement', fc: 'MatNo', to: 'vMatSpec', tc: 'MatNo'},
+
+      /* Reliability */
+      {from: 'vMtEPRTrn', fc: 'CompanyCode', to: 'vMS_CAT_Company', tc: 'Company Code', co: true},
+      {from: 'vMtIARTrn', fc: 'RequesterCompanyCode', to: 'vMS_CAT_Company', tc: 'Company Code', co: true}
+    ],
+
+    connect: {
+      access: [
+        'ค้นหาตารางที่ต้องการใน catalog นี้ และดูชั้นความลับ',
+        'ส่งคำขอถึง Data Steward ของ domain ระบุตาราง บริษัท และวัตถุประสงค์',
+        'Data Owner อนุมัติ (บังคับสำหรับข้อมูล Confidential)',
+        'Data Custodian เพิ่มบัญชีเข้า security group ของบริษัทนั้นบน Fabric',
+        'เชื่อมต่อได้ · สิทธิ์ถูกทบทวนทุก 6 เดือน'
+      ],
+      tiers: [
+        {k: 'ใช้ก่อน', t: 'Power BI semantic model ที่ Certified', d: 'มี measure และ RLS ตามบริษัทพร้อม เหมาะกับผู้ใช้ทั่วไป (Analyze in Excel ได้)'},
+        {k: 'ถ้าต้องการรายละเอียด', t: 'View ใน bi_pm ที่ Certified / Curated', d: 'ดึงตรงจาก SQL endpoint ต้องกรองบริษัทเอง'},
+        {k: 'เฉพาะ analyst', t: 'ตาราง Raw / stg', d: 'โครงสร้างอาจเปลี่ยน ไม่มีคำอธิบายครบ ใช้เพื่อตรวจสอบย้อนกลับเท่านั้น'}
+      ]
     },
-    {
-      id: 'reliability',
-      th: 'ความเชื่อถือได้ & ความปลอดภัย (EPR / IAR)',
-      short: 'Reliability',
-      color: '#db2777',
-      scope: 'bi_pm',
-      desc: 'รายงานปัญหาอุปกรณ์ การหยุดโรงงาน/หน่วยย่อย (EPR) และเหตุผิดปกติด้าน Safety / Environment (IAR)',
-      owner: 'หัวหน้าฝ่าย Reliability (รอยืนยัน)',
-      steward: 'ทีม Reliability (รอยืนยัน)'
-    },
-    {
-      id: 'other_bipm',
-      th: 'ตาราง bi_pm อื่นๆ (ดึงเพิ่มจาก DB)',
-      short: 'Other bi_pm',
-      color: '#64748b',
-      scope: 'bi_pm',
-      desc: 'ตาราง/view ใน schema ที่ขึ้นต้นด้วย bi_pm / bi.pm ที่ดึงพบใหม่จาก RMTLAKEDB และรอจัดหมวดเพิ่มเติม',
-      owner: 'Data Custodian / Steward (รอจัดสรร)',
-      steward: 'ทีม Fabric / Data Governance'
-    },
-    {
-      id: 'kpi',
-      th: 'KPI รายเดือน (dbo.KPI*)',
-      short: 'KPI (dbo)',
-      color: '#7c3aed',
-      scope: 'dbo_kpi',
-      desc: 'ตารางและ view ใน schema dbo ที่ขึ้นต้นด้วย KPI / MS_KPI สำหรับรายงานตัวเลข KPI ระดับบริษัทและ BU',
-      owner: 'ฝ่าย Performance Management (รอยืนยัน)',
-      steward: 'ผู้จัดทำไฟล์ KPI (รอยืนยัน)'
+
+    gov: {
+      intro: 'ยึดกรอบ DAMA-DMBOK 2 สำหรับการกำกับดูแลข้อมูลบน RMTLAKEDB (Microsoft Fabric) และพร้อมต่อยอดขึ้น Microsoft Purview',
+      pillars: [
+        {t: 'Metadata management', d: 'ทุกตารางมีคำอธิบายธุรกิจ คอลัมน์ คีย์ และที่มา', here: '44 views ใน data.js + รองรับ harvest.json'},
+        {t: 'Data ownership & stewardship', d: 'ทุก domain มี owner อนุมัติสิทธิ์ และ steward ดูแลความถูกต้อง', here: 'owner / steward ครบทั้ง 8 กลุ่มงาน'},
+        {t: 'Data security & classification', d: 'แบ่งชั้นความลับ และจำกัดสิทธิ์ตามบริษัท', here: 'badge Internal / Confidential และข้อเสนอ RLS'},
+        {t: 'Reference & master data', d: 'มี master กลางตัวเดียวต่อเรื่อง และไม่ซ้ำ', here: '10 views ในกลุ่ม Common Master'},
+        {t: 'Data quality', d: 'กำหนดกฎที่ตรวจได้ และติดตามผล', here: 'กฎ DQ จากโค้ดและข้อมูลจริง'},
+        {t: 'Data architecture & lineage', d: 'รู้ว่าข้อมูลมาจากไหน เชื่อมกันอย่างไร', here: 'ER diagram ครอบคลุมทั้ง 8 กลุ่มงาน'}
+      ],
+      roles: [
+        {r: 'Data Owner', who: 'ผู้บริหารเจ้าของ domain', d: 'อนุมัติสิทธิ์ ข้อมูล Confidential, รับรองตาราง Certified, ตัดสินนิยามตัวเลขทางการ'},
+        {r: 'Data Steward', who: 'ผู้เชี่ยวชาญธุรกิจของ domain', d: 'ดูแลคำอธิบายใน catalog, กฎ DQ, ตอบคำถามผู้ใช้, รับคำขอสิทธิ์'},
+        {r: 'Data Custodian', who: 'ทีม IT / Fabric admin', d: 'ดูแล pipeline, security group, endpoint, backup และ performance'},
+        {r: 'Data Consumer', who: 'ผู้ใช้ Excel / Power BI', d: 'ใช้ข้อมูลตามสิทธิ์, กรองบริษัทเสมอ, แจ้งปัญหาคุณภาพข้อมูล'},
+        {r: 'Data Analyst', who: 'ผู้สร้างรายงาน / semantic model', d: 'สร้าง model ตามมาตรฐาน, ขอ certification, ไม่แชร์ข้อมูลดิบข้ามบริษัท'},
+        {r: 'Governance council', who: 'ตัวแทน owner ทุก domain', d: 'ทบทวนมาตรฐานรายไตรมาส ตัดสินข้อขัดแย้งนิยาม'}
+      ],
+      cert: [
+        {k: 'certified', medal: 'Gold', d: 'Owner รับรองแล้ว ผ่านกฎ DQ มีคำอธิบายครบ ใช้ทำตัวเลขทางการได้'},
+        {k: 'curated', medal: 'Silver', d: 'มีคำอธิบายและ join ที่ตรวจแล้ว แต่ยังไม่ได้รับรองเป็นตัวเลขทางการ'},
+        {k: 'raw', medal: 'Bronze', d: 'สำเนาจากต้นทาง คำอธิบายไม่ครบ ใช้ตรวจสอบย้อนกลับเท่านั้น'}
+      ],
+      cls: [
+        {k: 'Internal', d: 'พนักงานที่ได้รับสิทธิ์ดูได้ เช่น Common Master, Asset, MN/MO, EPR/IAR'},
+        {k: 'Confidential', d: 'ข้อมูลเงิน สต็อก และผู้ขาย (Cost, PR/PO, Stock, Vendor, KPI Cost) ต้องได้รับอนุมัติและจำกัดตามบริษัท'},
+        {k: 'Restricted', d: 'ข้อมูลส่วนบุคคล เปิดเฉพาะผู้มีหน้าที่ ปิดบังใน semantic model ตาม PDPA'}
+      ],
+      meta: [
+        {k: 'Technical name', d: 'schema.table ตามจริง'},
+        {k: 'Business name (TH/EN)', d: 'ชื่อที่ผู้ใช้เข้าใจ'},
+        {k: 'Description & grain', d: 'ใช้ทำอะไร 1 แถวคืออะไร'},
+        {k: 'Owner & steward', d: 'ผู้รับผิดชอบที่ติดต่อได้'},
+        {k: 'Classification & certification', d: 'ชั้นความลับ และระดับความเชื่อถือ'},
+        {k: 'Company / plant / date column', d: 'คอลัมน์ที่ต้องใช้กรอง'},
+        {k: 'Source & lineage', d: 'ตาราง SAP หรือระบบต้นทาง'},
+        {k: 'Refresh cadence', d: 'รอบอัปเดต และเวลาที่ข้อมูลพร้อม'},
+        {k: 'Keys & joins', d: 'PK และความสัมพันธ์ที่ใช้ได้'},
+        {k: 'Business rules', d: 'เงื่อนไขที่ต้องใส่ทุกครั้ง'},
+        {k: 'Sample values', d: 'ตัวอย่างค่าเพื่อค้นหาจากตัวอย่าง'},
+        {k: 'Known issues', d: 'ข้อจำกัดที่ผู้ใช้ต้องรู้'}
+      ],
+      dq: [
+        {dim: 'Uniqueness', rule: 'Company Code ใน master ต้องไม่ซ้ำ (ควรใช้ DISTINCT กันยอดเบิ้ล)', t: 'vMS_CAT_Company', s: 'พบปัญหา'},
+        {dim: 'Uniqueness', rule: 'Cost Center หนึ่งตัวต้องมี BU เดียว (ใช้ MIN(BU))', t: 'vMS_CAT_CostCtr', s: 'พบปัญหา'},
+        {dim: 'Uniqueness', rule: 'Planner Group ต้อง join คู่กับ Company Code', t: 'vMS_CAT_PlannerGrp', s: 'พบปัญหา'},
+        {dim: 'Completeness', rule: 'Company_Code ต้องไม่เป็น NULL และตัด Cost_Element 00009%', t: 'V_CostMonitoring_All_BU', s: 'กรองอยู่แล้วใน query'},
+        {dim: 'Consistency', rule: 'ทุกรายงาน FOH ต้องตัด ReversalFlag = X', t: 'V_Cost_FOH_Actual', s: 'พบปัญหา'},
+        {dim: 'Consistency', rule: 'นิยามใบสั่งงานปิดแล้วต้องเหมือนกัน (RCLS/WACD เทียบ CLSD/TECO)', t: 'vMOConclusion', s: 'พบปัญหา'},
+        {dim: 'Validity', rule: 'Plant ใน EPR / IAR ต้องกรองผ่าน CompanyCode ไม่ใช่ข้อความชื่อบริษัท', t: 'vMtEPRTrn, vMtIARTrn', s: 'พบปัญหา'},
+        {dim: 'Timeliness', rule: 'MAX(Posting_Date) ห่างจากวันนี้ไม่เกิน 1 วันทำการ', t: 'V_CostMonitoring_All_BU', s: 'ต้องสร้างกฎ'}
+      ],
+      naming: [
+        {k: 'Company code', std: 'CompanyCode ทุกตาราง', now: 'Company_Code, ComCode, [Company Code], RequesterCompanyCode'},
+        {k: 'Plant', std: 'PlantCode = รหัส SAP WERKS · PlantName แยก', now: 'Plant (ข้อความใน EPR), Plant_ (BU ใน KPI)'},
+        {k: 'ช่องว่าง / อักขระพิเศษ', std: 'PascalCase ไม่มีช่องว่างหรือวงเล็บ', now: '[MT Cost  Type], [Uptime Loss by RMT__%_], [S/D Type]'},
+        {k: 'การสะกด', std: 'ตรวจคำก่อน publish', now: 'SpartPartActualAmt'},
+        {k: 'ชื่อ view', std: 'v + Domain + Entity เช่น vMOConclusion, vMS_KPI_MTCost', now: 'V_ / v ปนกัน (V_CostMonitoring_All_BU vs vMOConclusion)'}
+      ],
+      roadmap: [
+        {p: 'Phase 1 · เสร็จแล้ว', t: 'Catalog 8 กลุ่ม · 44 views', d: 'ครบทุกสายงานใน bi_pm (Common Master, Master Asset, MN/MO, Cost, PR/PO, Sparepart, EPR/IAR, KPI) พร้อมตัวอย่างแยกบริษัท'},
+        {p: 'Phase 2 · พร้อมใช้งาน', t: 'Harvest metadata สดจาก RMTLAKEDB', d: 'รัน scripts/harvest_rmtlakedb.py ดึงคอลัมน์จริงและตัวอย่างข้อมูลแยกตามบริษัท พร้อม mask ข้อมูลอ่อนไหว'},
+        {p: 'Phase 3', t: 'Microsoft Purview', d: 'scan Fabric, business glossary, lineage อัตโนมัติ และ endorsement ใน Fabric'},
+        {p: 'Phase 4', t: 'Semantic model + RLS', d: 'Certified model ต่อ domain พร้อม RLS ตามบริษัท และ workflow ขอสิทธิ์'}
+      ]
     }
-  ],
-
-  /* Auto-grouping rules applied when harvesting new bi_pm* / bi.pm* tables from RMTLAKEDB */
-  autoGroupRules: [
-    {domain: 'master_asset', sub: 'Master / Asset', re: '(ms_|cat_|dim|master|company|costctr|cost_ctr|planner|costtype|eqmaster|flmaster|equipment|funcloc|matspec|material)'},
-    {domain: 'cost_budget', sub: 'Cost / Budget', re: '(cost|foh|budget|spend|actual|plan|lineitem|gl_|fi_|co_|expense|accrual)'},
-    {domain: 'work_order', sub: 'Order / Procurement', re: '(mo|order|workorder|wo_|backlog|notif|pr_|po_|procure|purch|vendor|gr_|inv|contract)'},
-    {domain: 'reliability', sub: 'Reliability / Safety', re: '(epr|iar|rel|safety|incident|shutdown|uptime|downtime|abnormal|hazard|failure|rca)'}
-  ],
-
-  /* Patterns used by "search by example". w = score weight. */
-  patterns: [
-    {id: 'company', home: 'vMS_CAT_Company', re: '^\\d{4}$', label: 'Company Code (4 หลัก)', w: 16},
-    {id: 'coname', home: 'vMS_CAT_Company', re: '^(ROC|MOC|TPE|TMMA|MMA|MTT|RTC|GSC|ICO|RIL|TPC|TPR|MRR|CPD)$', label: 'ชื่อย่อบริษัท', w: 16},
-    {id: 'cc', home: 'vMS_CAT_CostCtr', re: '^\\d{8}$', label: 'Cost Center (8 หลัก = Company Code + 4)', w: 12},
-    {id: 'order', home: 'vMOConclusion', re: '^0*40\\d{8}$', label: 'เลขใบสั่งงานซ่อม (MO / PM Order)', w: 18},
-    {id: 'po', home: 'vPR_PO_Status', re: '^45\\d{8}(-\\d+)?$', label: 'เลขใบสั่งซื้อ PO', w: 18},
-    {id: 'pr', home: 'vPR_PO_Status', re: '^10\\d{8}$', label: 'เลขใบขอซื้อ PR', w: 18},
-    {id: 'ce', home: 'V_PM_COST_ACTUAL_ALL', re: '^0*5\\d{5}$', label: 'Cost Element / GL (เช่น 521001)', w: 16},
-    {id: 'act', home: 'vMS_CAT_MT_CostType', re: '^Z(0[1-6]|2[1-8]|4\\d|5[0-2]|6[1-3]|71|8[12]|99|A[1-4])$', label: 'PM Activity Type (ประเภทงานซ่อม)', w: 18},
-    {id: 'mostat', home: 'vMOConclusion', re: '^(INIT|PLND|INPR|WMAT|WMAN|RSCH|WAQC|WAPR|WTPR|PLAN|REDY|WPSD|WPCN|WTPO|RCLS|WACD|CLSD|TECO)$', label: 'สถานะใบสั่งงาน (User status)', w: 18},
-    {id: 'pg', home: 'vMS_CAT_PlannerGrp', re: '^(ME[12RS]|EM[12]|IE[12]|IM[12]|AM[12]|PM[12]|SFT|OP1)$', label: 'Planner Group', w: 16},
-    {id: 'eq', home: 'vEQMaster', re: '^0{6,}\\d{6,}$', label: 'เลข Equipment (มี 0 นำหน้ายาว)', w: 14},
-    {id: 'fl', home: 'vFLMaster', re: '^\\d{4}-[A-Z0-9]+-[A-Z0-9-]+$', label: 'Functional Location', w: 14},
-    {id: 'mat', home: 'vMatSpec', re: '^(W\\d{6,}|1\\d{8})$', label: 'Material Number (W = มีสัญญา)', w: 12},
-    {id: 'abc', home: 'vEQMaster', re: '^[ABC+]$', label: 'ABC indicator (ความสำคัญเครื่องจักร)', w: 6},
-    {id: 'epr', home: 'vMtEPRTrn', re: '^EPR', label: 'เลขเอกสาร EPR', w: 18},
-    {id: 'iar', home: 'vMtIARTrn', re: '^IAR', label: 'เลขเอกสาร IAR', w: 18},
-    {id: 'level', home: 'vMtIARTrn', re: '^Level\\s?[123]', label: 'ระดับความรุนแรง', w: 12},
-    {id: 'date', re: '^(19|20)\\d{2}-?\\d{2}-?\\d{2}$', label: 'วันที่', w: 3},
-    {id: 'section', home: 'vMS_CAT_PlannerGrp', re: '^(ME|MER|MES|EE|IE|ROI)$', label: 'Section / ส่วนงาน', w: 10}
-  ],
-
-  examples: ['0470', '4010023456', 'Z41', '521001', '04701042', 'PR Wait Release', 'ME1', 'ค่าอะไหล่', 'shutdown'],
-
-  questions: [
-    {q: 'ค่าซ่อมบำรุงจริงรายเดือน แยกบริษัท / BU', why: 'ตารางหลักของค่าใช้จ่ายผันแปร (VC) ทุกบริษัท เชื่อม Cost Center เพื่อแยก BU', t: ['V_PM_COST_ACTUAL_ALL', 'vMS_CAT_CostCtr']},
-    {q: 'ใบสั่งงานซ่อม สถานะ และ backlog', why: 'หัวใบสั่งงาน พร้อมสถานะ วันที่ และค่าแรง/อะไหล่ แผนเทียบจริง', t: ['vMOConclusion', 'vMS_CAT_PlannerGrp']},
-    {q: 'แยกงาน PM / CM / Breakdown', why: 'แปลง Activity Type (Z01…ZA4) เป็นหมวดงานซ่อม', t: ['vMS_CAT_MT_CostType', 'vMOConclusion']},
-    {q: 'PR / PO ค้างอนุมัติ หรือรอรับของ', why: 'สถานะทุกขั้นตั้งแต่ PR ถึง GR และใบแจ้งหนี้', t: ['vPR_PO_Status']},
-    {q: 'FOH แผนเทียบจริง', why: 'งบและค่าใช้จ่ายคงที่ ระดับ Cost Center รายเดือน', t: ['vRMT_FOH_Plan', 'vRMT_FOH_Actual']},
-    {q: 'ปัญหาเครื่องจักรและ plant shutdown (EPR)', why: 'รายงานปัญหาอุปกรณ์ พร้อมสถานะโรงงานตอนเกิดเหตุ', t: ['vMtEPRTrn']},
-    {q: 'เหตุผิดปกติด้าน Safety / Environment (IAR)', why: 'รายงานเหตุผิดปกติ ระดับความรุนแรง Level 1–3', t: ['vMtIARTrn']},
-    {q: 'KPI รายเดือน: MT cost, Uptime, Safety', why: 'ตัวเลขสรุปรายเดือนระดับ BU ที่ใช้รายงานผู้บริหาร (schema dbo)', t: ['MS_KPI_MTCost', 'MS_KPI_Uptime', 'MS_KPI_Safety']}
-  ],
-
-  master: {
-    table: 'bi_pm.vMS_CAT_Company',
-    note: 'Company Code ซ้ำได้ใน master (โค้ดปัจจุบันใช้ DISTINCT / MIN เพื่อกันยอดเบิ้ล) · คอลัมน์ Maint. planning plant / Maint. plant มีใน master แต่ยังไม่มี query ใดอ่าน — ค่าใน catalog จะเติมเมื่อดึง metadata สด · TPC-SP ยังไม่มีใน master'
-  },
-
-  /* Plant tabs in Maintic MGT → company names in master → SAP codes + BU aliases for KPI/indirect filtering */
-  companies: [
-    {tab: 'ROC', names: ['ROC'], codes: ['0470'], buAliases: ['ROC', 'Olefins'], full: 'RAYONG OLEFINS CO., LTD.', ppl: '0470', pl: '0470'},
-    {tab: 'MOC', names: ['MOC'], codes: ['7850'], buAliases: ['MOC', 'Olefins'], full: 'MAP TA PHUT OLEFINS', ppl: '7850', pl: '7850'},
-    {tab: 'TPE', names: ['TPE'], codes: ['0100'], buAliases: ['TPE', 'Polymer', 'Poly'], full: 'THAI POLYETHYLENE', ppl: '0100', pl: '0100'},
-    {tab: 'MMA', names: ['TMMA'], codes: ['1190'], buAliases: ['MMA', 'TMMA'], full: 'THAI MMA CO., LTD.', ppl: '1190', pl: '1190'},
-    {tab: 'MRR', names: ['MTT', 'RTC'], codes: ['1050', '0790'], buAliases: ['MRR', 'MTT', 'RTC'], full: 'MTT (Map Ta Phut Tank) + RTC', rollup: true, ppl: '1050', pl: '1050'},
-    {tab: 'CPD', names: ['GSC', 'ICO'], codes: ['6140', '2220'], buAliases: ['CPD', 'GSC', 'ICO'], full: 'GSC (Grand Siam) + ICO (SCG ICO)', rollup: true, ppl: '6140', pl: '6140'},
-    {tab: 'RIL', names: ['RIL'], codes: ['1160'], buAliases: ['RIL'], full: 'RAYONG INDUSTRIAL LAND', ppl: '1160', pl: '1160'},
-    {tab: 'TPC', names: ['TPC'], codes: ['5260'], buAliases: ['TPC', 'Vinyl'], full: 'THAI PLASTIC AND CHEMICALS', ppl: '5260', pl: '5260'},
-    {tab: 'TPR', names: ['TPR'], codes: ['7790'], buAliases: ['TPR'], full: 'THAI PET RESIN', ppl: '7790', pl: '7790'}
-  ],
-
-  plantNotes: [
-    '<b>Plant ในตาราง SAP</b> (<code>V_PM_COST_ACTUAL_ALL.Plant</code>, <code>vPR_PO_Status.Plant</code>) คือรหัส plant (WERKS) ใช้กรองระดับโรงงานภายในบริษัทเดียวกัน',
-    '<b>Plant ใน EPR / IAR</b> (<code>vMtEPRTrn.Plant</code>, <code>vMtIARTrn.Plant</code>) เป็น<b>ข้อความชื่อบริษัท</b> เช่น “Rayong Olefins…” ไม่ใช่รหัส ระบบปัจจุบันใช้ <code>LIKE \'%Rayong Olefins%\'</code> ให้กรองด้วย <code>CompanyCode</code> / <code>RequesterCompanyCode</code> แทน',
-    '<b>Plant_ ในตาราง KPI</b> (<code>dbo.MS_KPI_*</code>) คือ BU ระดับรายงาน เช่น Vinyl, Polymer, MMA, ROC, MOC, MRR, CPD (TPC = Vinyl, TPE = Polymer, TMMA = MMA)',
-    '<b>PlantSection</b> (เช่น HD1–HD4, CCS, LD1, B01) คือหน่วยผลิตย่อย ใช้ใน EPR / IAR และ Equipment',
-    'ค่าตัวอย่างในโหมด offline เป็นข้อมูลจำลองตามรูปแบบ SAP ครบทั้ง 9 กลุ่มบริษัท และจะเปลี่ยนเป็นข้อมูลจริงแยกตามบริษัททันทีเมื่อโหลด <code>harvest.json</code>'
-  ],
-  coRecommend: [
-    'สร้าง view <code>bi_pm.vDim_Company</code> หนึ่งแถวต่อ Company Code (dedupe จาก master) พร้อม CompanyShortName, BU group (ROC/MOC/TPE/MMA/MRR/CPD) และ plant หลัก',
-    'ใน Power BI ให้ทุก fact เชื่อมกับ dimension นี้ผ่านคอลัมน์ company ของตัวเอง แล้วตั้ง Row-level security ตาม Company Code เพื่อให้ผู้ใช้แต่ละบริษัทเห็นเฉพาะข้อมูลตัวเอง:'
-  ],
-  rlsDax: "-- Power BI role \"Company access\" on table vDim_Company\n-- UserCompany = ตาราง mapping อีเมลผู้ใช้ → Company Code ที่ได้รับอนุมัติ\nVAR me = USERPRINCIPALNAME()\nRETURN\n    vDim_Company[Company Code]\n        IN CALCULATETABLE ( VALUES ( UserCompany[Company Code] ), UserCompany[UPN] = me )",
-
-  tables: [
-    /* ───────── GROUP 1: MASTER & ASSET (bi_pm) ───────── */
-    {id: 'vMS_CAT_Company', name: 'vMS_CAT_Company', schema: 'bi_pm', domain: 'master_asset', sub: 'Master', cert: 'certified', cls: 'internal',
-      th: 'Master บริษัท: รหัส ↔ ชื่อ', en: 'Company master', tags: ['company', 'บริษัท', 'master', 'plant', 'BUKRS'],
-      desc: 'ตารางแปลง Company Code (SAP BUKRS) เป็นชื่อย่อและชื่อเต็มของบริษัท ใช้เป็นมิติกลางของทุกตาราง',
-      grain: '1 แถวต่อ Company Code (มีซ้ำได้ ต้อง DISTINCT)', co: 'Company Code', coMode: 'direct', pl: 'Maint. Plant', date: '', src: 'SAP T001 + ข้อมูลเสริม', refresh: 'ตามรอบ pipeline Fabric (รอยืนยัน)',
-      rules: ['Company Code อาจซ้ำ ให้ SELECT DISTINCT [Company Code],[Company Name] ก่อน join ไม่อย่างนั้นยอดจะเบิ้ล'],
-      cols: [
-        {n: 'Company Code', b: 'รหัสบริษัท', t: 'varchar(10)', sap: 'BUKRS', k: 'PK', p: 'company'},
-        {n: 'Company Name', b: 'ชื่อย่อบริษัท', t: 'varchar(100)', sap: '', p: 'coname'},
-        {n: 'Full Company Name', b: 'ชื่อเต็ม', t: 'varchar(255)', sap: 'BUTXT'},
-        {n: 'Maint. Planning plant', b: 'Plant ที่วางแผนซ่อม', t: 'varchar(10)', sap: 'IWERK'},
-        {n: 'Maint. Plant', b: 'Plant ที่ทำงานซ่อม', t: 'varchar(10)', sap: 'SWERK'}
-      ],
-      rows: [
-        ['0470', 'ROC', 'RAYONG OLEFINS CO., LTD.', '0470', '0470'],
-        ['7850', 'MOC', 'MAP TA PHUT OLEFINS', '7850', '7850'],
-        ['0100', 'TPE', 'THAI POLYETHYLENE', '0100', '0100'],
-        ['1190', 'TMMA', 'THAI MMA CO., LTD.', '1190', '1190'],
-        ['1050', 'MTT', 'MAP TA PHUT TANK TERMINAL', '1050', '1050'],
-        ['0790', 'RTC', 'RAYONG TERMINAL CO., LTD.', '0790', '0790'],
-        ['6140', 'GSC', 'GRAND SIAM COMPOSITES', '6140', '6140'],
-        ['2220', 'ICO', 'SCG ICO POLYMER', '2220', '2220'],
-        ['1160', 'RIL', 'RAYONG INDUSTRIAL LAND', '1160', '1160'],
-        ['5260', 'TPC', 'THAI PLASTIC AND CHEMICALS', '5260', '5260'],
-        ['7790', 'TPR', 'THAI PET RESIN', '7790', '7790']
-      ]},
-    {id: 'vMS_CAT_CostCtr', name: 'vMS_CAT_CostCtr', schema: 'bi_pm', domain: 'master_asset', sub: 'Master', cert: 'curated', cls: 'internal',
-      th: 'Master Cost Center → BU', en: 'Cost center to business unit', tags: ['cost center', 'BU', 'ศูนย์ต้นทุน', 'KOSTL'],
-      desc: 'แปลง Cost Center เป็น BU (Olefins, Polymer, Vinyl, MRR, MMA…) ใช้จัดกลุ่มค่าใช้จ่ายทั้ง VC และ FOH',
-      grain: '1 แถวต่อ Cost Center (มีซ้ำ BU ต่างกัน)', co: '', coMode: 'prefix', coCol: 'Cost Center', pl: '', date: '', src: 'SAP CSKS + mapping BU', refresh: 'ตามรอบ pipeline Fabric (รอยืนยัน)',
-      rules: ['Cost Center ซ้ำได้ ให้ใช้ MIN(BU) GROUP BY [Cost Center]', 'Cost Center ที่ไม่พบให้แสดงเป็น UNKNOWN', '4 หลักแรกของ Cost Center คือ Company Code สามารถใช้กรองตามบริษัทได้ (เช่น LIKE \'0470%\')', 'ระบบปัจจุบันบางรายงานใช้ dbo.MS_CAT_CostCtr แทน — ควรรวมเหลือตัวเดียว'],
-      cols: [
-        {n: 'Cost Center', b: 'ศูนย์ต้นทุน (4 หลักแรก = Company Code)', t: 'varchar', sap: 'KOSTL', k: 'PK', p: 'cc'},
-        {n: 'BU', b: 'หน่วยธุรกิจ', t: 'varchar'}
-      ],
-      rows: [
-        ['04701042', 'ROC'], ['04701043', 'ROC'],
-        ['78501021', 'MOC'], ['78501822', 'MOC'],
-        ['01000501', 'Polymer'], ['01000508', 'Polymer'],
-        ['11909121', 'MMA'],
-        ['10502110', 'MRR'], ['07903015', 'MRR'],
-        ['61401201', 'CPD'], ['22201405', 'CPD'],
-        ['11601010', 'RIL'],
-        ['52604100', 'Vinyl'], ['52604120', 'Vinyl'],
-        ['77901102', 'TPR']
-      ]},
-    {id: 'vMS_CAT_PlannerGrp', name: 'vMS_CAT_PlannerGrp', schema: 'bi_pm', domain: 'master_asset', sub: 'Master', cert: 'curated', cls: 'internal',
-      th: 'Master Planner Group → Section', en: 'Planner group to section', tags: ['planner', 'section', 'ส่วนงาน', 'ME', 'EE', 'IE'],
-      desc: 'แปลงกลุ่มผู้วางแผน (Planner Group) เป็นส่วนงาน ME / EE / IE / ROI ใช้แยกงานซ่อมตามสาขา',
-      grain: '1 แถวต่อ Planner Group ต่อบริษัท', co: 'Company Code', coMode: 'direct', pl: '', date: '', src: 'SAP T024I', refresh: 'ตามรอบ pipeline Fabric (รอยืนยัน)',
-      rules: ['Planner Group ซ้ำข้ามบริษัท ต้อง join ด้วย Planner Group + Company Code (โค้ดปัจจุบัน join แค่ Planner Group)', 'Section “ME” หมายถึง ME, MER, MES'],
-      cols: [
-        {n: 'Planner Group', b: 'กลุ่มผู้วางแผน', t: 'varchar', sap: 'INGRP', k: 'PK', p: 'pg'},
-        {n: 'Section', b: 'ส่วนงาน', t: 'varchar', p: 'section'},
-        {n: 'Company Code', b: 'รหัสบริษัท', t: 'varchar', sap: 'BUKRS', k: 'PK', p: 'company'},
-        {n: 'Company', b: 'ชื่อย่อบริษัท', t: 'varchar', p: 'coname'},
-        {n: 'Planner Grp Description', b: 'คำอธิบาย', t: 'varchar'}
-      ],
-      rows: [
-        ['ME1', 'ME', '0470', 'ROC', 'Mechanical 1'],
-        ['MER', 'MER', '0470', 'ROC', 'Mechanical rotating'],
-        ['EM1', 'EE', '7850', 'MOC', 'Electrical 1'],
-        ['IE1', 'IE', '7850', 'MOC', 'Instrument 1'],
-        ['IE1', 'IE', '0100', 'TPE', 'Instrument 1'],
-        ['EM1', 'EE', '0100', 'TPE', 'Electrical 1'],
-        ['AM1', 'ROI', '1190', 'TMMA', 'Autonomous maintenance'],
-        ['ME2', 'ME', '1190', 'TMMA', 'Mechanical 2'],
-        ['ME1', 'ME', '1050', 'MTT', 'Tank Mechanical 1'],
-        ['IE1', 'IE', '0790', 'RTC', 'Terminal Instrument 1'],
-        ['ME1', 'ME', '6140', 'GSC', 'Compounding Mechanical'],
-        ['EM1', 'EE', '2220', 'ICO', 'ICO Electrical'],
-        ['ME1', 'ME', '1160', 'RIL', 'Utility Mechanical'],
-        ['ME1', 'ME', '5260', 'TPC', 'PVC Mechanical 1'],
-        ['IE2', 'IE', '5260', 'TPC', 'PVC Instrument 2'],
-        ['ME1', 'ME', '7790', 'TPR', 'PET Mechanical 1']
-      ]},
-    {id: 'vMS_CAT_MT_CostType', name: 'vMS_CAT_MT_CostType', schema: 'bi_pm', domain: 'master_asset', sub: 'Master', cert: 'curated', cls: 'internal',
-      th: 'Master ประเภทงานซ่อม (Activity Type)', en: 'PM activity type to cost category', tags: ['activity type', 'PM', 'CM', 'breakdown', 'ประเภทงาน', 'งานซ่อม'],
-      desc: 'แปลง PM Activity Type (Z01…ZA4) เป็นหมวดค่าซ่อม เช่น PM Routine, Breakdown, Cleaning และกลุ่ม PM / CM',
-      grain: '1 แถวต่อ Activity Type', co: '', coMode: 'shared', pl: '', date: '', src: 'SAP T353I + mapping', refresh: 'ตามรอบ pipeline Fabric (รอยืนยัน)',
-      rules: ['ชื่อคอลัมน์มีช่องว่าง 2 ช่อง: [MT Cost  Type]', 'ค่ามีช่องว่างท้าย เช่น \'4.Breakdown \' ให้ RTRIM ก่อนเทียบ'],
-      cols: [
-        {n: 'PM Activity Type', b: 'ประเภทงานซ่อม', t: 'varchar', sap: 'ILART', k: 'PK', p: 'act'},
-        {n: 'MT Cost  Type', b: 'หมวดค่าซ่อม', t: 'varchar', d: 'มีช่องว่าง 2 ช่องในชื่อ'},
-        {n: 'MT Cost  Type_2', b: 'หมวดย่อย (Time / Condition base)', t: 'varchar'},
-        {n: 'Order Type Group', b: 'PM หรือ CM', t: 'varchar'}
-      ],
-      rows: [
-        ['Z01', '1.PM  Routine', 'PM Time Base', 'PM'],
-        ['Z02', '2.PM  Inspection', 'PM Time Base', 'PM'],
-        ['Z03', '3.PM Condition Base', 'PM Condition Base', 'PM'],
-        ['Z41', '4.Breakdown ', '', 'CM'],
-        ['Z61', '7.Cleaning ', '', 'CM'],
-        ['Z71', '8.Modification', '', 'CM']
-      ]},
-    {id: 'vEQMaster', name: 'vEQMaster', schema: 'bi_pm', domain: 'master_asset', sub: 'Asset', cert: 'curated', cls: 'internal',
-      th: 'Master เครื่องจักร (Equipment)', en: 'Equipment master', tags: ['equipment', 'เครื่องจักร', 'อุปกรณ์', 'ABC', 'EQUNR'],
-      desc: 'ข้อมูลเครื่องจักรรายตัว ประเภทวัตถุ (Object type) และระดับความสำคัญ ABC',
-      grain: '1 แถวต่อ Equipment', co: '', coMode: 'shared', pl: '', date: '', src: 'SAP EQUI / EQUZ', refresh: 'ตามรอบ pipeline Fabric (รอยืนยัน)',
-      rules: ['ABC ที่ใช้รายงาน = ABC ของ Equipment ถ้าว่างใช้ของ Functional Location ถ้าว่างอีกให้เป็น C', 'ไม่มีคอลัมน์บริษัทโดยตรง ให้กรองบริษัทผ่านใบสั่งงาน (vMOConclusion.ComCode)'],
-      note: 'ER diagram ในแอปเดิมใช้ชื่อ EQUNR / ObjectType แต่ชื่อจริงคือ EQNo / ObjType',
-      cols: [
-        {n: 'EQNo', b: 'เลข Equipment', t: 'varchar(18)', sap: 'EQUNR', k: 'PK', p: 'eq'},
-        {n: 'ObjType', b: 'ประเภทวัตถุ', t: 'varchar', sap: 'EQART'},
-        {n: 'ABCInd', b: 'ระดับความสำคัญ A/B/C', t: 'char(1)', sap: 'ABCKZ', p: 'abc'}
-      ],
-      rows: [
-        ['000000000010023456', 'PUMP_CENT', 'A'],
-        ['000000000010031002', 'EXCHANGER', 'B'],
-        ['000000000020004410', 'CTRLVALVE', 'B'],
-        ['000000000030007788', 'MOTOR_AC', 'C'],
-        ['000000000040000321', 'COMPRESSOR', 'A'],
-        ['000000000050001122', 'TANK_STOR', 'A'],
-        ['000000000060004890', 'EXTRUDER', 'A'],
-        ['000000000070002211', 'REACTOR', 'A']
-      ]},
-    {id: 'vFLMaster', name: 'vFLMaster', schema: 'bi_pm', domain: 'master_asset', sub: 'Asset', cert: 'curated', cls: 'internal',
-      th: 'Master ตำแหน่งติดตั้ง (Functional Location)', en: 'Functional location master', tags: ['functional location', 'ตำแหน่ง', 'FL', 'TPLNR'],
-      desc: 'ตำแหน่งติดตั้งในโรงงาน ใช้ระบุพื้นที่และสืบทอดค่า ABC ให้เครื่องจักร',
-      grain: '1 แถวต่อ Functional Location', co: '', coMode: 'prefix', coCol: 'FLNo', pl: '', date: '', src: 'SAP IFLOT', refresh: 'ตามรอบ pipeline Fabric (รอยืนยัน)',
-      rules: ['4 หลักแรกของ FLNo คือรหัส Plant/Company (เช่น 0470-HD1-P101) ใช้กรองแยกบริษัทได้ด้วย LIKE \'<CompanyCode>-%\''],
-      note: 'ER diagram ในแอปเดิมใช้ชื่อ TPLNR แต่ชื่อจริงคือ FLNo',
-      cols: [
-        {n: 'FLNo', b: 'รหัส Functional Location', t: 'varchar(40)', sap: 'TPLNR', k: 'PK', p: 'fl'},
-        {n: 'ABCInd', b: 'ระดับความสำคัญ', t: 'char(1)', sap: 'ABCKZ', p: 'abc'}
-      ],
-      rows: [
-        ['0470-HD1-P101', 'A'], ['0470-HD2-SCAF', 'C'],
-        ['7850-CCS-GD312', 'B'],
-        ['0100-LD1-M205', 'B'],
-        ['1190-B01-E201', 'A'],
-        ['1050-TK1-P301', 'A'], ['0790-JET-V104', 'B'],
-        ['6140-CP1-EX02', 'A'], ['2220-IC1-BL09', 'B'],
-        ['1160-UT1-CW05', 'B'],
-        ['5260-PVC-R102', 'A'],
-        ['7790-PET-P410', 'B']
-      ]},
-    {id: 'vMatSpec', name: 'vMatSpec', schema: 'bi_pm', domain: 'master_asset', sub: 'Asset', cert: 'curated', cls: 'internal',
-      th: 'Master วัสดุ / อะไหล่', en: 'Material master', tags: ['material', 'วัสดุ', 'อะไหล่', 'spare', 'UNSPSC', 'MATNR'],
-      desc: 'ข้อมูลวัสดุและอะไหล่ พร้อมรหัส UNSPSC ใช้จัดหมวดการใช้จ่าย',
-      grain: '1 แถวต่อ Material', co: '', coMode: 'shared', pl: '', date: '', src: 'SAP MARA', refresh: 'ตามรอบ pipeline Fabric (รอยืนยัน)',
-      rules: ['ExtMatGrp คือรหัส UNSPSC ให้เติม 0 ข้างหน้าจนครบ 8 หลักก่อน map'],
-      cols: [
-        {n: 'MatNo', b: 'เลขวัสดุ', t: 'varchar(18)', sap: 'MATNR', k: 'PK', p: 'mat'},
-        {n: 'ExtMatGrp', b: 'รหัส UNSPSC', t: 'varchar', sap: 'EXTWG'}
-      ],
-      rows: [
-        ['100234567', '40151700'],
-        ['100877120', '31171500'],
-        ['W2000145', '72101500'],
-        ['100512990', '40141600'],
-        ['W2000891', '73152100']
-      ]},
-
-    /* ───────── GROUP 2: WORK ORDER & PROCUREMENT (bi_pm) ───────── */
-    {id: 'vMOConclusion', name: 'vMOConclusion', schema: 'bi_pm', domain: 'work_order', sub: 'Order (MO)', cert: 'certified', cls: 'internal',
-      th: 'ใบสั่งงานซ่อม: สถานะ วันที่ และค่าใช้จ่ายแผน/จริง', en: 'Maintenance order header', tags: ['order', 'MO', 'work order', 'ใบสั่งงาน', 'backlog', 'สถานะ', 'AUFNR', 'ค่าแรง', 'ค่าอะไหล่'],
-      desc: 'หัวใบสั่งงานซ่อม (Maintenance Order) ทุกบริษัท พร้อมสถานะ ประเภทงาน วันที่ตามแผน และยอดแผน/จริงแยกค่าแรงภายใน ค่าแรงภายนอก เครื่องมือ บริการ อะไหล่ และ non-stock',
-      grain: '1 แถวต่อใบสั่งงาน (MONo)', co: 'ComCode', coMode: 'direct', pl: '', date: 'CreateDate', src: 'SAP AUFK / AFIH / JEST', refresh: 'ตามรอบ pipeline Fabric (รอยืนยัน)',
-      rules: [
-        'Activity type: Z01–Z04, Z06 = PM · Z05 = CM2 · Z21–Z28 = MO · Z41–Z52 = CM (breakdown) · Z61–Z63 = Cleaning · Z71 = SM · Z81–Z82 = TA · Z99 = REF · ZA1–ZA4 = REP',
-        'Breakdown ที่ไม่ได้วางแผน = ActType ช่วง CM และ MTPNo ว่าง',
-        'Backlog: สถานะ INIT, PLND, INPR, WMAT, WMAN, RSCH, WAQC, WAPR, WTPR, PLAN, REDY (+ WPSD, WPCN, WTPO) · ปิดแล้ว: RCLS, WACD',
-        'ไม่นับ Planner Group SFT, AM1, AM2, OP1 ใน backlog',
-        'คอลัมน์ค่าอะไหล่จริงสะกดว่า SpartPartActualAmt (สะกดผิดในระบบต้นทาง)'
-      ],
-      cols: [
-        {n: 'ComCode', b: 'รหัสบริษัท', t: 'varchar', sap: 'BUKRS', p: 'company'},
-        {n: 'MONo', b: 'เลขใบสั่งงาน', t: 'varchar(12)', sap: 'AUFNR', k: 'PK', p: 'order'},
-        {n: 'ActType', b: 'ประเภทงานซ่อม', t: 'varchar', sap: 'ILART', k: 'FK', p: 'act'},
-        {n: 'MOUsrStatus', b: 'สถานะใบสั่งงาน', t: 'varchar', sap: 'JEST (user status)', p: 'mostat'},
-        {n: 'MTPNo', b: 'เลขแผนซ่อม (ว่าง = ไม่ได้วางแผน)', t: 'varchar', sap: 'WARPL'},
-        {n: 'CreateDate', b: 'วันที่สร้าง', t: 'date/text', sap: 'ERDAT', p: 'date'},
-        {n: 'BasicSDate', b: 'วันเริ่มตามแผน', t: 'date/text', sap: 'GSTRP', p: 'date'},
-        {n: 'BasicEDate', b: 'วันเสร็จตามแผน', t: 'date/text', sap: 'GLTRP', p: 'date'},
-        {n: 'PlannerGrp', b: 'กลุ่มผู้วางแผน', t: 'varchar', sap: 'INGPR', k: 'FK', p: 'pg'},
-        {n: 'EQNo', b: 'เลข Equipment', t: 'varchar', sap: 'EQUNR', k: 'FK', p: 'eq'},
-        {n: 'FLNo', b: 'Functional Location', t: 'varchar', sap: 'TPLNR', k: 'FK', p: 'fl'},
-        {n: 'SettlementRecv1', b: 'Cost Center ที่รับต้นทุน', t: 'varchar', sap: 'COBRB', k: 'FK', p: 'cc'},
-        {n: 'IntLaborActualAmt', b: 'ค่าแรงภายใน (จริง)', t: 'decimal'},
-        {n: 'ServiceActualAmt', b: 'ค่าบริการ (จริง)', t: 'decimal'},
-        {n: 'SpartPartActualAmt', b: 'ค่าอะไหล่ (จริง)', t: 'decimal', d: 'มีคู่ *PlanAmt และ ExtLabor, Tool, NonStock ด้วย'}
-      ],
-      rows: [
-        ['0470', '4010023456', 'Z41', 'INPR', '', '2026-10-28', '2026-11-01', '2026-11-05', 'ME1', '000000000010023456', '0470-HD1-P101', '04701042', '3200.00', '0.00', '18450.00'],
-        ['0470', '4010023471', 'Z81', 'PLND', '', '2026-10-15', '2026-11-04', '2026-11-20', 'MER', '000000000010031002', '0470-HD2-SCAF', '04701043', '0.00', '96000.00', '0.00'],
-        ['7850', '4020011890', 'Z01', 'RCLS', '300001245', '2026-10-20', '2026-11-06', '2026-11-07', 'IE1', '000000000020004410', '7850-CCS-GD312', '78501021', '850.00', '0.00', '12300.00'],
-        ['0100', '4030005512', 'Z03', 'WMAT', '300002210', '2026-11-02', '2026-11-09', '2026-11-12', 'EM1', '000000000030007788', '0100-LD1-M205', '01000501', '1500.00', '0.00', '7420.50'],
-        ['1190', '4040000877', 'Z61', 'REDY', '', '2026-11-05', '2026-11-12', '2026-11-14', 'ME2', '000000000040000321', '1190-B01-E201', '11909121', '0.00', '45200.00', '0.00'],
-        ['1050', '4050004120', 'Z02', 'INPR', '300003105', '2026-11-03', '2026-11-10', '2026-11-12', 'ME1', '000000000050001122', '1050-TK1-P301', '10502110', '2400.00', '18500.00', '6200.00'],
-        ['0790', '4050004899', 'Z41', 'WMAT', '', '2026-11-08', '2026-11-11', '2026-11-13', 'IE1', '000000000020004410', '0790-JET-V104', '07903015', '1100.00', '0.00', '9800.00'],
-        ['6140', '4060007731', 'Z41', 'PLND', '', '2026-11-06', '2026-11-14', '2026-11-16', 'ME1', '000000000060004890', '6140-CP1-EX02', '61401201', '4100.00', '27500.00', '14300.00'],
-        ['2220', '4060007902', 'Z01', 'RCLS', '300004012', '2026-10-25', '2026-11-02', '2026-11-04', 'EM1', '000000000030007788', '2220-IC1-BL09', '22201405', '950.00', '0.00', '4150.00'],
-        ['1160', '4070001188', 'Z01', 'REDY', '300004500', '2026-11-09', '2026-11-15', '2026-11-16', 'ME1', '000000000010023456', '1160-UT1-CW05', '11601010', '1800.00', '12000.00', '3500.00'],
-        ['5260', '4080009340', 'Z41', 'INPR', '', '2026-11-04', '2026-11-08', '2026-11-11', 'ME1', '000000000070002211', '5260-PVC-R102', '52604100', '5200.00', '64000.00', '21900.00'],
-        ['7790', '4090002265', 'Z03', 'PLND', '300005118', '2026-11-07', '2026-11-13', '2026-11-15', 'ME1', '000000000010023456', '7790-PET-P410', '77901102', '1650.00', '0.00', '8900.00']
-      ]},
-    {id: 'vMOConclusion_With_ObjType', name: 'vMOConclusion_With_ObjType', schema: 'bi_pm', domain: 'work_order', sub: 'Order (MO)', cert: 'curated', cls: 'internal',
-      th: 'ใบสั่งงาน + ประเภทวัตถุ + คำอธิบาย', en: 'Order with object type', tags: ['order', 'object type', 'work center', 'คำอธิบายงาน'],
-      desc: 'ใบสั่งงานพร้อมคำอธิบายงาน ประเภทวัตถุ (OBJ) และ Main work center ใช้ร่วมกับตารางค่าใช้จ่ายเพื่อดูว่าเงินลงที่เครื่องจักรประเภทใด',
-      grain: '1 แถวต่อใบสั่งงาน', co: '', coMode: 'prefix', coCol: 'SettlementRecv1', pl: '', date: '', src: 'SAP AUFK / AFIH / EQUI', refresh: 'ตามรอบ pipeline Fabric (รอยืนยัน)',
-      rules: ['ไม่มีคอลัมน์บริษัทโดยตรง: กรองบริษัทผ่าน Cost Center (SettlementRecv1) / FLNo หรือ join vMOConclusion.ComCode', 'ควรตรวจว่า MONo ไม่ซ้ำก่อน join (มีสคริปต์ตรวจซ้ำในระบบ)'],
-      cols: [
-        {n: 'MONo', b: 'เลขใบสั่งงาน', t: 'varchar', sap: 'AUFNR', k: 'PK', p: 'order'},
-        {n: 'MODesc', b: 'คำอธิบายงาน', t: 'varchar', sap: 'KTEXT'},
-        {n: 'ActType', b: 'ประเภทงานซ่อม', t: 'varchar', sap: 'ILART', k: 'FK', p: 'act'},
-        {n: 'PlannerGrp', b: 'กลุ่มผู้วางแผน', t: 'varchar', sap: 'INGPR', p: 'pg'},
-        {n: 'FLNo', b: 'Functional Location', t: 'varchar', sap: 'TPLNR', k: 'FK', p: 'fl'},
-        {n: 'EQNo', b: 'เลข Equipment', t: 'varchar', sap: 'EQUNR', k: 'FK', p: 'eq'},
-        {n: 'OBJ', b: 'ประเภทวัตถุ', t: 'varchar', sap: 'EQART'},
-        {n: 'MainWorkCenter', b: 'Work center หลัก', t: 'varchar', sap: 'VAPLZ'},
-        {n: 'SettlementRecv1', b: 'Cost Center ที่รับต้นทุน', t: 'varchar', p: 'cc'}
-      ],
-      rows: [
-        ['4010023456', 'Repair seal pump P-101A', 'Z41', 'ME1', '0470-HD1-P101', '000000000010023456', 'PUMP_CENT', 'MECH-HD1', '04701042'],
-        ['4020011890', 'Replace gauge GD312', 'Z01', 'IE1', '7850-CCS-GD312', '000000000020004410', 'CTRLVALVE', 'INST-CCS', '78501021'],
-        ['4030005512', 'Motor bearing change M-205', 'Z03', 'EM1', '0100-LD1-M205', '000000000030007788', 'MOTOR_AC', 'ELEC-LD1', '01000501'],
-        ['4040000877', 'Heat exchanger cleaning E-201', 'Z61', 'ME2', '1190-B01-E201', '000000000040000321', 'EXCHANGER', 'MECH-B01', '11909121'],
-        ['4050004120', 'Tank transfer pump inspection', 'Z02', 'ME1', '1050-TK1-P301', '000000000050001122', 'TANK_STOR', 'MECH-TK1', '10502110'],
-        ['4050004899', 'Jetty control valve overhaul', 'Z41', 'IE1', '0790-JET-V104', '000000000020004410', 'CTRLVALVE', 'INST-JET', '07903015'],
-        ['4060007731', 'Extruder gearbox seal repair', 'Z41', 'ME1', '6140-CP1-EX02', '000000000060004890', 'EXTRUDER', 'MECH-CP1', '61401201'],
-        ['4060007902', 'Blower PM service BL-09', 'Z01', 'EM1', '2220-IC1-BL09', '000000000030007788', 'MOTOR_AC', 'ELEC-IC1', '22201405'],
-        ['4070001188', 'Cooling water pump PM', 'Z01', 'ME1', '1160-UT1-CW05', '000000000010023456', 'PUMP_CENT', 'MECH-UT1', '11601010'],
-        ['4080009340', 'PVC Reactor agitator seal', 'Z41', 'ME1', '5260-PVC-R102', '000000000070002211', 'REACTOR', 'MECH-PVC', '52604100'],
-        ['4090002265', 'PET melt pump vibration check', 'Z03', 'ME1', '7790-PET-P410', '000000000010023456', 'PUMP_CENT', 'MECH-PET', '77901102']
-      ]},
-    {id: 'vPR_PO_Status', name: 'vPR_PO_Status', schema: 'bi_pm', domain: 'work_order', sub: 'Procurement', cert: 'certified', cls: 'confidential',
-      th: 'สถานะ PR → PO → GR → Invoice', en: 'PR/PO/GR status', tags: ['PR', 'PO', 'GR', 'จัดซื้อ', 'ขอซื้อ', 'สั่งซื้อ', 'vendor', 'ผู้ขาย', 'accrual', 'รอรับของ', 'อนุมัติ'],
-      desc: 'ติดตามรายการขอซื้อ/สั่งซื้อทุกขั้น ตั้งแต่ PR รออนุมัติ ถึงรับของและใบแจ้งหนี้ ผูกกับใบสั่งงานและ Cost Center',
-      grain: '1 แถวต่อรายการ PR / PO', co: 'CompanyCode', coMode: 'direct', pl: 'Plant', date: 'PRRequestDate', src: 'SAP EBAN / EKKO / EKPO / EKBE', refresh: 'ตามรอบ pipeline Fabric (รอยืนยัน)',
-      rules: [
-        'PO_Item คือคีย์รวมรูปแบบ “<PO>-<item>” ใช้ join กับ V_PM_COST_ACTUAL_ALL: CONCAT(PO, \'-\', CAST(TRY_CAST(PO_Item AS INT) AS VARCHAR))',
-        'PR ที่ยังเปิด: PRClosed เป็น 0, ว่าง หรือ NULL · DeliveryCompletedInd = X คือส่งของครบ',
-        'GR ที่ยังไม่มีใบแจ้งหนี้ (accrual): QuantityInvoiced < GRQuantity',
-        'MaterialGroup NM00 = Material direct'
-      ],
-      cols: [
-        {n: 'CompanyCode', b: 'รหัสบริษัท', t: 'varchar', sap: 'BUKRS', k: 'FK', p: 'company'},
-        {n: 'Plant', b: 'Plant', t: 'varchar', sap: 'WERKS'},
-        {n: 'PRNumber', b: 'เลข PR', t: 'varchar', sap: 'BANFN', p: 'pr'},
-        {n: 'PRItem', b: 'รายการ PR', t: 'varchar', sap: 'BNFPO'},
-        {n: 'PONumber', b: 'เลข PO', t: 'varchar', sap: 'EBELN', p: 'po'},
-        {n: 'POItem', b: 'รายการ PO', t: 'varchar', sap: 'EBELP'},
-        {n: 'PO_Item', b: 'คีย์รวม PO-รายการ', t: 'varchar', k: 'PK', p: 'po'},
-        {n: 'PRRequestDate', b: 'วันที่ขอซื้อ', t: 'date', sap: 'BADAT', p: 'date'},
-        {n: 'PRItemText', b: 'รายละเอียดสินค้า', t: 'varchar', sap: 'TXZ01'},
-        {n: 'VendorName', b: 'ผู้ขาย', t: 'varchar', sap: 'LFA1-NAME1'},
-        {n: 'ALLSTATUS', b: 'สถานะรวม', t: 'varchar'},
-        {n: 'pr_status', b: 'สถานะ PR', t: 'varchar'},
-        {n: 'po_status', b: 'สถานะ PO', t: 'varchar'},
-        {n: 'gr_status', b: 'สถานะรับของ', t: 'varchar'},
-        {n: 'OrderNumber', b: 'เลขใบสั่งงาน', t: 'varchar', sap: 'AUFNR', k: 'FK', p: 'order'},
-        {n: 'CostCenter', b: 'ศูนย์ต้นทุน', t: 'varchar', sap: 'KOSTL', k: 'FK', p: 'cc'},
-        {n: 'GLaccountNumber', b: 'บัญชี GL / Cost Element', t: 'varchar', sap: 'SAKTO', p: 'ce'},
-        {n: 'MaterialGroup', b: 'กลุ่มวัสดุ', t: 'varchar', sap: 'MATKL'},
-        {n: 'GrossOrderValueOrderCurr', b: 'มูลค่า PO', t: 'decimal', sap: 'BRTWR', d: 'มีคอลัมน์อื่นอีก เช่น GRQuantity, QuantityInvoiced, InvoiceValueLC, PRClosed'}
-      ],
-      rows: [
-        ['0470', '0470', '1001234567', '10', '4500123456', '10', '4500123456-10', '2026-10-12', 'Scaffolding service HD1', 'Vendor A (sample)', 'Wait GR', 'PR Final Approved', 'PO Approved', 'Wait GR', '4010023471', '04701043', '521101', 'SV01', '96000.00'],
-        ['7850', '7850', '1001239001', '20', '4500124001', '20', '4500124001-20', '2026-10-25', 'Pressure gauge 0-16 bar', 'Vendor B (sample)', 'Completed', 'PR Final Approved', 'PO Approved', 'GR Completed', '4020011890', '78501021', '521999', 'NM00', '12300.00'],
-        ['0100', '0100', '1001240555', '10', '', '', '', '2026-11-20', 'Bearing 6312 C3', '', 'PR Wait Release', 'PR Wait Release', '', '', '4030005512', '01000501', '521002', 'SP02', '7420.50'],
-        ['1190', '1190', '1001241200', '10', '4500125570', '10', '4500125570-10', '2026-11-01', 'Heat exchanger cleaning', 'Vendor C (sample)', 'Wait GR: Partial', 'PR Final Approved', 'PO Approved', 'Wait GR: Partial', '4040000877', '11909121', '521101', 'SV01', '45200.00'],
-        ['1050', '1050', '1001242310', '10', '4500126110', '10', '4500126110-10', '2026-11-02', 'Tank pump seal kit', 'Vendor D (sample)', 'Wait GR', 'PR Final Approved', 'PO Approved', 'Wait GR', '4050004120', '10502110', '521101', 'SV01', '18500.00'],
-        ['0790', '0790', '1001242890', '10', '', '', '', '2026-11-08', 'Control valve trim set', '', 'PR Wait Release', 'PR Wait Release', '', '', '4050004899', '07903015', '521001', 'SP01', '9800.00'],
-        ['6140', '6140', '1001243400', '10', '4500126800', '10', '4500126800-10', '2026-11-05', 'Extruder gearbox repair', 'Vendor E (sample)', 'Wait GR', 'PR Final Approved', 'PO Approved', 'Wait GR', '4060007731', '61401201', '521101', 'SV01', '27500.00'],
-        ['2220', '2220', '1001243912', '10', '4500126950', '10', '4500126950-10', '2026-10-26', 'Blower belt & pulley', 'Vendor B (sample)', 'Completed', 'PR Final Approved', 'PO Approved', 'GR Completed', '4060007902', '22201405', '521001', 'SP01', '4150.00'],
-        ['1160', '1160', '1001244105', '10', '4500127120', '10', '4500127120-10', '2026-11-09', 'Cooling pump alignment', 'Vendor A (sample)', 'Wait GR', 'PR Final Approved', 'PO Approved', 'Wait GR', '4070001188', '11601010', '521101', 'SV01', '12000.00'],
-        ['5260', '5260', '1001244680', '10', '4500127540', '10', '4500127540-10', '2026-11-04', 'Reactor agitator mechanical seal', 'Vendor C (sample)', 'Wait GR: Partial', 'PR Final Approved', 'PO Approved', 'Wait GR: Partial', '4080009340', '52604100', '521101', 'SV01', '64000.00'],
-        ['7790', '7790', '1001245011', '10', '4500127890', '10', '4500127890-10', '2026-11-07', 'PET pump bearing set', 'Vendor B (sample)', 'Completed', 'PR Final Approved', 'PO Approved', 'GR Completed', '4090002265', '77901102', '521002', 'SP02', '8900.00']
-      ]},
-
-    /* ───────── GROUP 3: COST & BUDGET (bi_pm) ───────── */
-    {id: 'V_PM_COST_ACTUAL_ALL', name: 'V_PM_COST_ACTUAL_ALL', schema: 'bi_pm', domain: 'cost_budget', sub: 'Variable Cost (VC)', cert: 'certified', cls: 'confidential',
-      th: 'ค่าใช้จ่ายซ่อมบำรุงจริง (VC) ทุกบริษัท', en: 'PM actual cost, all companies', tags: ['cost', 'actual', 'ค่าใช้จ่าย', 'ค่าซ่อม', 'ค่าอะไหล่', 'ค่าบริการ', 'VC', 'spending', 'stocked', 'service'],
-      desc: 'ตารางหลักของค่าใช้จ่ายผันแปรงานซ่อม (Variable cost) รวมจาก SAP ECC และ TMMA เป็นรายการบัญชีต้นทุน ระบุใบสั่งงาน Cost Center Cost Element PO และวัสดุ',
-      grain: '1 แถวต่อรายการบัญชีต้นทุน (line item)', co: 'Company_Code', coMode: 'direct', pl: 'Plant', date: 'Posting_Date', src: 'SAP COEP/COBK (ECC) ∪ TMMA → vPM_COST_ACTUAL_LINEITEM*', refresh: 'ตามรอบ pipeline Fabric (รอยืนยัน)',
-      filters: ["Cost_Element NOT LIKE '00009%'"],
-      rules: [
-        'ตัดรายการ Cost_Element ขึ้นต้น 00009 ออกทุกครั้ง และกรอง Company_Code IS NOT NULL',
-        'Posting_Date เป็นได้ทั้ง DATE และข้อความ YYYYMMDD ให้แปลงด้วย TRY_CONVERT ก่อนกรองช่วงวัน',
-        'Stocked = Cost_Element 521001–521003 · Service = 521101 · 521999 = Material direct ไม่มีสัญญา · Material_Number ขึ้นต้น W = มีสัญญา',
-        'ยอดเงินคือ Value_Object_Currency (THB) ให้ TRY_CAST เป็นตัวเลขก่อนรวม',
-        'ไม่มี reversal flag ในตารางนี้'
-      ],
-      note: 'บางรายงานในระบบกรองด้วย Company_Short_Name (ROC) บางรายงานกรองด้วย Company_Code (0470) — แนะนำให้ใช้ Company_Code เป็นมาตรฐาน',
-      cols: [
-        {n: 'Posting_Date', b: 'วันที่ลงบัญชี', t: 'date / text', sap: 'BUDAT', p: 'date'},
-        {n: 'Company_Code', b: 'รหัสบริษัท', t: 'varchar', sap: 'BUKRS', k: 'FK', p: 'company'},
-        {n: 'Company_Short_Name', b: 'ชื่อย่อบริษัท', t: 'varchar', p: 'coname'},
-        {n: 'Plant', b: 'Plant', t: 'varchar', sap: 'WERKS'},
-        {n: 'Cost_Center', b: 'ศูนย์ต้นทุน', t: 'varchar', sap: 'KOSTL', k: 'FK', p: 'cc'},
-        {n: 'Cost_Element', b: 'รหัสบัญชีต้นทุน', t: 'varchar', sap: 'KSTAR', p: 'ce'},
-        {n: 'Cost_Element_Name', b: 'ชื่อบัญชีต้นทุน', t: 'varchar'},
-        {n: 'Value_Object_Currency', b: 'จำนวนเงิน (บาท)', t: 'decimal', sap: 'WOGBTR'},
-        {n: 'PM_Order', b: 'เลขใบสั่งงาน', t: 'varchar', sap: 'AUFNR', k: 'FK', p: 'order'},
-        {n: 'Name', b: 'ข้อความรายการ', t: 'varchar', sap: 'SGTXT'},
-        {n: 'PO', b: 'เลข PO', t: 'varchar', sap: 'EBELN', k: 'FK', p: 'po'},
-        {n: 'PO_Item', b: 'รายการใน PO', t: 'varchar', sap: 'EBELP'},
-        {n: 'Material_Number', b: 'เลขวัสดุ', t: 'varchar', sap: 'MATNR', k: 'FK', p: 'mat'},
-        {n: 'Material_Description', b: 'ชื่อวัสดุ', t: 'varchar', sap: 'MAKTX'}
-      ],
-      rows: [
-        ['2026-11-03', '0470', 'ROC', '0470', '04701042', '521001', 'Spare parts - stocked', '18450.00', '4010023456', 'Repair seal pump P-101A', '', '', '100234567', 'MECHANICAL SEAL 2IN'],
-        ['2026-11-05', '0470', 'ROC', '0470', '04701043', '521101', 'Maintenance service', '96000.00', '4010023471', 'Scaffolding HD1 shutdown', '4500123456', '10', '', ''],
-        ['20261107', '7850', 'MOC', '7850', '78501021', '521999', 'Material direct - no contract', '12300.00', '4020011890', 'Replace gauge GD312', '4500124001', '20', '', 'PRESSURE GAUGE 0-16 BAR'],
-        ['2026-11-10', '0100', 'TPE', '0100', '01000501', '521002', 'Spare parts - stocked', '7420.50', '4030005512', 'Motor bearing change', '', '', '100877120', 'BEARING 6312 C3'],
-        ['2026-11-12', '1190', 'TMMA', '1190', '11909121', '521101', 'Maintenance service', '45200.00', '4040000877', 'Heat exchanger cleaning E-201', '4500125570', '10', 'W2000145', 'CLEANING SERVICE CONTRACT'],
-        ['2026-11-11', '1050', 'MTT', '1050', '10502110', '521101', 'Maintenance service', '18500.00', '4050004120', 'Tank pump seal replacement', '4500126110', '10', '', ''],
-        ['2026-11-13', '0790', 'RTC', '0790', '07903015', '521001', 'Spare parts - stocked', '9800.00', '4050004899', 'Jetty valve trim replacement', '', '', '100512990', 'CONTROL VALVE TRIM'],
-        ['2026-11-14', '6140', 'GSC', '6140', '61401201', '521101', 'Maintenance service', '27500.00', '4060007731', 'Extruder gearbox seal repair', '4500126800', '10', 'W2000891', 'GEARBOX OVERHAUL CONTRACT'],
-        ['2026-11-04', '2220', 'ICO', '2220', '22201405', '521001', 'Spare parts - stocked', '4150.00', '4060007902', 'Blower belt replacement', '4500126950', '10', '100877120', 'V-BELT SPB 2500'],
-        ['2026-11-15', '1160', 'RIL', '1160', '11601010', '521101', 'Maintenance service', '12000.00', '4070001188', 'Cooling water pump alignment', '4500127120', '10', '', ''],
-        ['2026-11-09', '5260', 'TPC', '5260', '52604100', '521101', 'Maintenance service', '64000.00', '4080009340', 'PVC Reactor agitator seal', '4500127540', '10', 'W2000145', 'MECHANICAL SEAL SERVICE'],
-        ['2026-11-13', '7790', 'TPR', '7790', '77901102', '521002', 'Spare parts - stocked', '8900.00', '4090002265', 'PET melt pump bearing set', '4500127890', '10', '100877120', 'BEARING 6312 C3']
-      ]},
-    {id: 'vPM_COST_ACTUAL_LINEITEM', name: 'vPM_COST_ACTUAL_LINEITEM', schema: 'bi_pm', domain: 'cost_budget', sub: 'Variable Cost (Raw)', cert: 'raw', cls: 'confidential', erdCols: true,
-      th: 'รายการต้นทุนดิบจาก SAP ECC', en: 'ECC cost line items (source)', tags: ['line item', 'ECC', 'GJAHR', 'PERIO', 'source'],
-      desc: 'รายการต้นทุนระดับเอกสารจาก SAP ECC เป็นต้นทางของ V_PM_COST_ACTUAL_ALL ใช้เมื่อต้องตรวจสอบย้อนกลับถึงเอกสารบัญชี',
-      grain: '1 แถวต่อรายการเอกสารต้นทุน', co: 'BUKRS', coMode: 'direct', pl: '', date: 'GJAHR', src: 'SAP COEP / COBK', refresh: 'ตามรอบ pipeline Fabric (รอยืนยัน)',
-      note: 'โค้ดปัจจุบันใช้เพียง GJAHR และ PERIO — รายชื่อคอลัมน์ครบดึงได้จากสคริปต์ Phase 2 (harvest_rmtlakedb.py) ใช้ V_PM_COST_ACTUAL_ALL แทนสำหรับงานทั่วไป',
-      cols: [
-        {n: 'BUKRS', b: 'รหัสบริษัท (SAP ECC)', t: 'varchar(4)', sap: 'BUKRS', p: 'company'},
-        {n: 'GJAHR', b: 'ปีบัญชี', t: 'text', sap: 'GJAHR'},
-        {n: 'PERIO', b: 'งวดบัญชี', t: 'text', sap: 'PERIO'}
-      ],
-      rows: [
-        ['0470', '2026', '011'], ['7850', '2026', '011'], ['0100', '2026', '011'],
-        ['1050', '2026', '011'], ['0790', '2026', '011'], ['6140', '2026', '011'],
-        ['2220', '2026', '011'], ['1160', '2026', '011'], ['5260', '2026', '011'], ['7790', '2026', '011']
-      ]},
-    {id: 'vPM_COST_ACTUAL_LINEITEM_TMMA', name: 'vPM_COST_ACTUAL_LINEITEM_TMMA', schema: 'bi_pm', domain: 'cost_budget', sub: 'Variable Cost (Raw)', cert: 'raw', cls: 'confidential',
-      th: 'รายการต้นทุนดิบของ TMMA', en: 'TMMA cost line items (source)', tags: ['TMMA', 'MMA', 'line item', 'source'],
-      desc: 'รายการต้นทุนของ TMMA (Company Code 1190) ซึ่งมาจากระบบแยก ถูก UNION เข้า V_PM_COST_ACTUAL_ALL',
-      grain: '1 แถวต่อรายการต้นทุน', co: '', coMode: 'fixed', fixedCo: ['1190'], pl: '', date: 'Posting_Date', src: 'ระบบบัญชี TMMA', refresh: 'ตามรอบ pipeline Fabric (รอยืนยัน)',
-      note: 'ตารางนี้มีเฉพาะข้อมูลของ TMMA (1190) เท่านั้น · ER diagram เดิมระบุเป็น PostingDate แต่ชื่อจริงคือ Posting_Date',
-      cols: [
-        {n: 'Posting_Date', b: 'วันที่ลงบัญชี', t: 'date', sap: 'BUDAT', p: 'date'}
-      ],
-      rows: [['2026-11-12'], ['2026-11-15'], ['2026-11-18']]},
-    {id: 'vRMT_FOH_Actual', name: 'vRMT_FOH_Actual', schema: 'bi_pm', domain: 'cost_budget', sub: 'FOH', cert: 'curated', cls: 'confidential',
-      th: 'ค่าใช้จ่ายคงที่ (FOH) จริง', en: 'Fixed overhead actuals', tags: ['FOH', 'fixed cost', 'ค่าใช้จ่ายคงที่', 'actual', 'reversal'],
-      desc: 'ค่าใช้จ่ายคงที่ (Fixed overhead) จริงระดับ Cost Center / Cost Element จาก FI-CO',
-      grain: '1 แถวต่อรายการลงบัญชี', co: 'CompanyCode', coMode: 'direct', pl: '', date: 'PostingDate', src: 'SAP FI-CO', refresh: 'ตามรอบ pipeline Fabric (รอยืนยัน)',
-      filters: ["(ReversalFlag IS NULL OR ReversalFlag <> N'X')"],
-      rules: ['ตัดรายการกลับรายการออกทุกครั้ง: ReversalFlag IS NULL OR ReversalFlag <> \'X\'', 'ปัจจุบันบางรายงานไม่ได้ตัด reversal ทำให้ตัวเลขไม่ตรงกัน'],
-      cols: [
-        {n: 'CompanyCode', b: 'รหัสบริษัท', t: 'varchar', sap: 'BUKRS', k: 'FK', p: 'company'},
-        {n: 'PostingDate', b: 'วันที่ลงบัญชี', t: 'date', sap: 'BUDAT', p: 'date'},
-        {n: 'CostCenterNo', b: 'ศูนย์ต้นทุน', t: 'varchar', sap: 'KOSTL', k: 'FK', p: 'cc'},
-        {n: 'CostElement', b: 'บัญชีต้นทุน', t: 'varchar', sap: 'KSTAR', p: 'ce'},
-        {n: 'Amount', b: 'จำนวนเงิน', t: 'decimal'},
-        {n: 'ReversalFlag', b: 'X = กลับรายการ', t: 'char(1)', sap: 'STFLG'}
-      ],
-      rows: [
-        ['0470', '2026-11-30', '04701042', '531010', '220000.00', ''],
-        ['0470', '2026-11-30', '04701042', '531010', '-15000.00', 'X'],
-        ['7850', '2026-11-30', '78501822', '532200', '84000.00', ''],
-        ['0100', '2026-11-30', '01000501', '531010', '61500.00', ''],
-        ['1190', '2026-11-30', '11909121', '531010', '54000.00', ''],
-        ['1050', '2026-11-30', '10502110', '532200', '39000.00', ''],
-        ['0790', '2026-11-30', '07903015', '531010', '28500.00', ''],
-        ['6140', '2026-11-30', '61401201', '531010', '47200.00', ''],
-        ['2220', '2026-11-30', '22201405', '532200', '23100.00', ''],
-        ['1160', '2026-11-30', '11601010', '531010', '31800.00', ''],
-        ['5260', '2026-11-30', '52604100', '531010', '112000.00', ''],
-        ['7790', '2026-11-30', '77901102', '532200', '42600.00', '']
-      ]},
-    {id: 'vRMT_FOH_Plan', name: 'vRMT_FOH_Plan', schema: 'bi_pm', domain: 'cost_budget', sub: 'FOH', cert: 'curated', cls: 'confidential',
-      th: 'งบค่าใช้จ่ายคงที่ (FOH) รายเดือน', en: 'Fixed overhead plan', tags: ['FOH', 'plan', 'budget', 'งบประมาณ', 'แผน'],
-      desc: 'งบประมาณ FOH รายงวด ระดับ Cost Center / Cost Element / Internal order',
-      grain: '1 แถวต่อบริษัท × ปี × งวด × Cost Center × Cost Element', co: 'CompanyCode', coMode: 'direct', pl: '', date: 'Year', src: 'SAP CO planning', refresh: 'ตามรอบ pipeline Fabric (รอยืนยัน)',
-      rules: ['Year เป็นข้อความ 4 หลัก Period คือ 1–12', 'สกุลเงินตั้งต้น THB'],
-      cols: [
-        {n: 'CompanyCode', b: 'รหัสบริษัท', t: 'varchar', sap: 'BUKRS', k: 'FK', p: 'company'},
-        {n: 'Year', b: 'ปี', t: 'varchar(4)', sap: 'GJAHR'},
-        {n: 'Period', b: 'งวด (เดือน)', t: 'int', sap: 'PERIO'},
-        {n: 'CostCenterNo', b: 'ศูนย์ต้นทุน', t: 'varchar', sap: 'KOSTL', k: 'FK', p: 'cc'},
-        {n: 'CostElement', b: 'บัญชีต้นทุน', t: 'varchar', sap: 'KSTAR', p: 'ce'},
-        {n: 'InternalOrderNo', b: 'Internal order', t: 'varchar', sap: 'AUFNR'},
-        {n: 'Amount', b: 'จำนวนเงิน', t: 'decimal'},
-        {n: 'Currency', b: 'สกุลเงิน', t: 'varchar', sap: 'WAERS'}
-      ],
-      rows: [
-        ['0470', '2026', '11', '04701042', '531010', '', '210000.00', 'THB'],
-        ['7850', '2026', '11', '78501822', '532200', '', '90000.00', 'THB'],
-        ['0100', '2026', '11', '01000501', '531010', '', '60000.00', 'THB'],
-        ['1190', '2026', '11', '11909121', '531010', '', '55000.00', 'THB'],
-        ['1050', '2026', '11', '10502110', '532200', '', '40000.00', 'THB'],
-        ['0790', '2026', '11', '07903015', '531010', '', '30000.00', 'THB'],
-        ['6140', '2026', '11', '61401201', '531010', '', '50000.00', 'THB'],
-        ['2220', '2026', '11', '22201405', '532200', '', '25000.00', 'THB'],
-        ['1160', '2026', '11', '11601010', '531010', '', '35000.00', 'THB'],
-        ['5260', '2026', '11', '52604100', '531010', '', '115000.00', 'THB'],
-        ['7790', '2026', '11', '77901102', '532200', '', '45000.00', 'THB']
-      ]},
-
-    /* ───────── GROUP 4: RELIABILITY & SAFETY (bi_pm) ───────── */
-    {id: 'vMtEPRTrn', name: 'vMtEPRTrn', schema: 'bi_pm', domain: 'reliability', sub: 'EPR', cert: 'curated', cls: 'internal',
-      th: 'รายงานปัญหาเครื่องจักร (EPR)', en: 'Equipment problem reports', tags: ['EPR', 'BLEPR', 'ปัญหา', 'เครื่องจักรเสีย', 'shutdown', 'incident', 'reliability'],
-      desc: 'รายงานปัญหาอุปกรณ์ หมวดปัญหา สถานะโรงงานขณะเกิดเหตุ (Shutdown ทั้งโรงงาน / หน่วยย่อย) และการเชื่อมกับ IAR',
-      grain: '1 แถวต่อรายงาน EPR', co: 'CompanyCode', coMode: 'direct', pl: 'PlantSection', date: 'CreatedDate', src: 'ระบบ EPR (นอก SAP)', refresh: 'ตามรอบ pipeline Fabric (รอยืนยัน)',
-      rules: ['Plant เป็นข้อความชื่อบริษัท ไม่ใช่รหัส ให้กรองด้วย CompanyCode', 'Plant shutdown: UPPER(PlantStatus) LIKE \'%SHUTDOWN%\' · Unit shutdown: ใช้ SubPlantStatus', 'ตัดสถานะที่มีคำว่า delete / cancel / reject ออก', 'IsInterfaceIAR = 1 คือมี IAR ที่เชื่อมกัน'],
-      cols: [
-        {n: 'DocumentNo', b: 'เลขเอกสาร EPR', t: 'varchar', k: 'PK', p: 'epr'},
-        {n: 'CompanyCode', b: 'รหัสบริษัท', t: 'varchar', k: 'FK', p: 'company'},
-        {n: 'Plant', b: 'ชื่อบริษัท (ข้อความ)', t: 'varchar'},
-        {n: 'PlantSection', b: 'หน่วยผลิต', t: 'varchar'},
-        {n: 'CreatedDate', b: 'วันที่สร้าง', t: 'date', p: 'date'},
-        {n: 'IncidentDate', b: 'วันที่เกิดเหตุ', t: 'date', p: 'date'},
-        {n: 'Status', b: 'สถานะ', t: 'varchar'},
-        {n: 'SubjectProblem', b: 'หัวข้อปัญหา', t: 'varchar'},
-        {n: 'MainCategoryProblems', b: 'หมวดปัญหา', t: 'varchar'},
-        {n: 'EquipmentType', b: 'ประเภทอุปกรณ์', t: 'varchar'},
-        {n: 'PlantStatus', b: 'สถานะโรงงาน', t: 'varchar'},
-        {n: 'SubPlantStatus', b: 'สถานะหน่วยย่อย', t: 'varchar'},
-        {n: 'IsInterfaceIAR', b: 'เชื่อม IAR (1/0)', t: 'bit'}
-      ],
-      rows: [
-        ['EPR-2611-0042', '0470', 'Rayong Olefins Co., Ltd.', 'HD1', '2026-11-01', '2026-10-31', 'In Progress', 'PV-677 seal leak', 'Mechanical', 'Pump', 'Running', 'Shutdown', '0'],
-        ['EPR-2611-0057', '7850', 'Map Ta Phut Olefins Co., Ltd.', 'CCS', '2026-11-06', '2026-11-06', 'Closed', 'GD312 gauge failure', 'Instrument', 'Control valve', 'Running', 'Running', '0'],
-        ['EPR-2611-0061', '0100', 'Thai Polyethylene Co., Ltd.', 'LD1', '2026-11-09', '2026-11-08', 'In Progress', 'Motor M-205 trip', 'Electrical', 'Motor', 'Shutdown', 'Shutdown', '1'],
-        ['EPR-2611-0068', '1190', 'Thai MMA Co., Ltd.', 'B01', '2026-11-10', '2026-11-10', 'Closed', 'E-201 fouling pressure drop', 'Mechanical', 'Exchanger', 'Running', 'Turndown', '0'],
-        ['EPR-2611-0072', '1050', 'Map Ta Phut Tank Terminal', 'TK1', '2026-11-11', '2026-11-11', 'In Progress', 'Transfer pump P-301 vibration', 'Mechanical', 'Pump', 'Running', 'Running', '0'],
-        ['EPR-2611-0075', '0790', 'Rayong Terminal Co., Ltd.', 'JET', '2026-11-12', '2026-11-12', 'Closed', 'Loading arm valve stuck', 'Instrument', 'Control valve', 'Running', 'Shutdown', '0'],
-        ['EPR-2611-0079', '6140', 'Grand Siam Composites', 'CP1', '2026-11-13', '2026-11-12', 'In Progress', 'Extruder EX-02 oil leak', 'Mechanical', 'Extruder', 'Running', 'Shutdown', '1'],
-        ['EPR-2611-0081', '2220', 'SCG ICO Polymer', 'IC1', '2026-11-14', '2026-11-14', 'Closed', 'Blower BL-09 high temp', 'Electrical', 'Blower', 'Running', 'Running', '0'],
-        ['EPR-2611-0084', '1160', 'Rayong Industrial Land', 'UT1', '2026-11-15', '2026-11-15', 'Closed', 'Cooling water pump noise', 'Mechanical', 'Pump', 'Running', 'Running', '0'],
-        ['EPR-2611-0088', '5260', 'Thai Plastic and Chemicals', 'PVC', '2026-11-16', '2026-11-15', 'In Progress', 'Reactor R-102 agitator seal', 'Mechanical', 'Reactor', 'Running', 'Shutdown', '1'],
-        ['EPR-2611-0092', '7790', 'Thai PET Resin', 'PET', '2026-11-17', '2026-11-17', 'Closed', 'Melt pump P-410 bearing wear', 'Mechanical', 'Pump', 'Running', 'Turndown', '0']
-      ]},
-    {id: 'vMtIARTrn', name: 'vMtIARTrn', schema: 'bi_pm', domain: 'reliability', sub: 'IAR', cert: 'curated', cls: 'internal',
-      th: 'รายงานเหตุผิดปกติ Safety / Environment (IAR)', en: 'Incident / abnormal reports', tags: ['IAR', 'safety', 'environment', 'ความปลอดภัย', 'สิ่งแวดล้อม', 'incident', 'Level'],
-      desc: 'รายงานเหตุผิดปกติด้านความปลอดภัยและสิ่งแวดล้อม พร้อมระดับความรุนแรงและอุปกรณ์ที่เกี่ยวข้อง',
-      grain: '1 แถวต่อรายงาน IAR', co: 'RequesterCompanyCode', coMode: 'direct', pl: 'Plant', date: 'SubmittedDate', src: 'ระบบ IAR (นอก SAP)', refresh: 'ตามรอบ pipeline Fabric (รอยืนยัน)',
-      rules: ['ความรุนแรง = ระดับที่แย่กว่าระหว่าง SafetyLevel และ EnvironmentLevel (Level 1 รุนแรงสุด)', 'สถานะที่มีคำว่า approve นับว่าปิดแล้ว'],
-      cols: [
-        {n: 'UniqueId', b: 'รหัสระบบ', t: 'varchar', k: 'PK'},
-        {n: 'DocumentNo', b: 'เลขเอกสาร IAR', t: 'varchar', p: 'iar'},
-        {n: 'RequesterCompanyCode', b: 'รหัสบริษัทผู้แจ้ง', t: 'varchar', k: 'FK', p: 'company'},
-        {n: 'RequesterCompanyName', b: 'ชื่อบริษัทผู้แจ้ง', t: 'varchar'},
-        {n: 'SubmittedDate', b: 'วันที่ส่ง', t: 'date', p: 'date'},
-        {n: 'ReportType', b: 'ประเภทรายงาน', t: 'varchar'},
-        {n: 'Status', b: 'สถานะ', t: 'varchar'},
-        {n: 'AbnormalRequestTitle', b: 'หัวข้อ', t: 'varchar'},
-        {n: 'Plant', b: 'ชื่อบริษัท (ข้อความ)', t: 'varchar'},
-        {n: 'EquipmentNo', b: 'เลขอุปกรณ์', t: 'varchar'},
-        {n: 'SafetyLevel', b: 'ระดับ Safety', t: 'varchar', p: 'level'},
-        {n: 'EnvironmentLevel', b: 'ระดับ Environment', t: 'varchar', p: 'level'}
-      ],
-      rows: [
-        ['a1f0-0001', 'IAR-2611-0012', '0470', 'ROC', '2026-11-02', 'Abnormal', 'Approved', 'Steam leak near P-101A', 'Rayong Olefins Co., Ltd.', '000000000010023456', 'Level 3', ''],
-        ['a1f0-0002', 'IAR-2611-0019', '0100', 'TPE', '2026-11-09', 'Incident', 'In Progress', 'Motor M-205 trip, smoke', 'Thai Polyethylene Co., Ltd.', '000000000030007788', 'Level 2', 'Level 3'],
-        ['a1f0-0003', 'IAR-2611-0021', '7850', 'MOC', '2026-11-06', 'Abnormal', 'Approved', 'Instrument air pressure drop', 'Map Ta Phut Olefins Co., Ltd.', '000000000020004410', 'Level 3', ''],
-        ['a1f0-0004', 'IAR-2611-0024', '1190', 'TMMA', '2026-11-11', 'Abnormal', 'Approved', 'Minor flange drip at E-201', 'Thai MMA Co., Ltd.', '000000000040000321', 'Level 3', 'Level 3'],
-        ['a1f0-0005', 'IAR-2611-0027', '1050', 'MTT', '2026-11-12', 'Abnormal', 'Approved', 'Tank bund drain valve seepage', 'Map Ta Phut Tank Terminal', '000000000050001122', '', 'Level 3'],
-        ['a1f0-0006', 'IAR-2611-0029', '0790', 'RTC', '2026-11-13', 'Abnormal', 'In Progress', 'Jetty hose coupling wear', 'Rayong Terminal Co., Ltd.', '000000000020004410', 'Level 3', ''],
-        ['a1f0-0007', 'IAR-2611-0032', '6140', 'GSC', '2026-11-14', 'Incident', 'In Progress', 'Hot oil mist near EX-02', 'Grand Siam Composites', '000000000060004890', 'Level 2', 'Level 3'],
-        ['a1f0-0008', 'IAR-2611-0035', '2220', 'ICO', '2026-11-15', 'Abnormal', 'Approved', 'Dust collector differential high', 'SCG ICO Polymer', '000000000030007788', '', 'Level 3'],
-        ['a1f0-0009', 'IAR-2611-0037', '1160', 'RIL', '2026-11-16', 'Abnormal', 'Approved', 'CW pump guard loose bolt', 'Rayong Industrial Land', '000000000010023456', 'Level 3', ''],
-        ['a1f0-0010', 'IAR-2611-0040', '5260', 'TPC', '2026-11-16', 'Incident', 'In Progress', 'VCM detector alarm at R-102', 'Thai Plastic and Chemicals', '000000000070002211', 'Level 2', 'Level 2'],
-        ['a1f0-0011', 'IAR-2611-0043', '7790', 'TPR', '2026-11-18', 'Abnormal', 'Approved', 'Steam trap bypass leak', 'Thai PET Resin', '000000000010023456', 'Level 3', '']
-      ]},
-
-    /* ───────── GROUP 5: KPI (dbo — optional outside bi_pm) ───────── */
-    {id: 'MS_KPI_MTCost', name: 'MS_KPI_MTCost', schema: 'dbo', domain: 'kpi', sub: 'KPI Cost', cert: 'curated', cls: 'confidential',
-      th: 'KPI ค่าซ่อมบำรุง แผน vs จริง รายเดือน', en: 'Monthly maintenance cost KPI', tags: ['KPI', 'MT cost', 'plan', 'actual', 'รายเดือน', 'ผู้บริหาร'],
-      desc: 'ตัวเลขสรุปค่าซ่อมบำรุงรายเดือนระดับ BU (แผนและจริง) ที่ใช้รายงานผู้บริหาร',
-      grain: '1 แถวต่อ ปี × เดือน × BU × ประเภท (Plan/Actual)', co: '', coMode: 'bu', coCol: 'Plant_', pl: 'Plant_', date: 'Year', src: 'ไฟล์ KPI (Excel) โหลดเข้า Fabric', refresh: 'รายเดือน (รอยืนยัน)',
-      rules: ['Plant_ คือ BU: TPC = Vinyl, TPE = Polymer, TMMA = MMA'],
-      cols: [
-        {n: 'Year', b: 'ปี', t: 'int'}, {n: 'Month', b: 'เดือน', t: 'int'},
-        {n: 'Plant_', b: 'BU', t: 'varchar', p: 'coname'},
-        {n: 'Type Cost', b: 'Plan / Actual', t: 'varchar'},
-        {n: 'Cost', b: 'จำนวนเงิน', t: 'decimal'}
-      ],
-      rows: [
-        ['2026', '11', 'ROC', 'Plan', '41000000'], ['2026', '11', 'ROC', 'Actual', '38750000'],
-        ['2026', '11', 'MOC', 'Actual', '34200000'],
-        ['2026', '11', 'Polymer', 'Actual', '22100000'],
-        ['2026', '11', 'MMA', 'Actual', '14800000'],
-        ['2026', '11', 'MRR', 'Actual', '9500000'],
-        ['2026', '11', 'CPD', 'Actual', '8200000'],
-        ['2026', '11', 'RIL', 'Actual', '4600000'],
-        ['2026', '11', 'Vinyl', 'Actual', '19300000'],
-        ['2026', '11', 'TPR', 'Actual', '7100000']
-      ]},
-    {id: 'MS_KPI_Uptime', name: 'MS_KPI_Uptime', schema: 'dbo', domain: 'kpi', sub: 'KPI Uptime', cert: 'curated', cls: 'internal',
-      th: 'KPI Uptime loss จากงานซ่อม', en: 'Uptime loss KPI', tags: ['uptime', 'downtime', 'shutdown', 'turndown', 'KPI', 'ชั่วโมงสูญเสีย'],
-      desc: 'ชั่วโมงและเปอร์เซ็นต์ uptime ที่เสียจากเหตุงานซ่อม แยกตามประเภทการหยุด',
-      grain: '1 แถวต่อเหตุการณ์หยุด', co: '', coMode: 'bu', coCol: 'Plant_', pl: 'Plant_', date: '', src: 'ไฟล์ KPI (Excel) โหลดเข้า Fabric', refresh: 'รายเดือน (รอยืนยัน)',
-      rules: ["นับเฉพาะ [S/D Type] IN ('Eq','DLSD','FurnaceSD','Turndown') หรือ LIKE 'Turndown Eq%' ยกเว้น 'Turndown Eq_NFL'"],
-      cols: [
-        {n: 'BU1', b: 'BU ระดับ 1', t: 'varchar'}, {n: 'Plant_', b: 'BU / plant', t: 'varchar', p: 'coname'},
-        {n: 'S/D Type', b: 'ประเภทการหยุด', t: 'varchar'},
-        {n: 'EQ No.', b: 'เลข Equipment', t: 'varchar', p: 'eq'},
-        {n: 'FL No.', b: 'Functional Location', t: 'varchar', p: 'fl'},
-        {n: 'Uptime Loss by RMT__%_', b: '% uptime ที่เสีย', t: 'decimal'},
-        {n: 'Hrs. Loss__Hrs._', b: 'ชั่วโมงที่เสีย', t: 'decimal'}
-      ],
-      rows: [
-        ['Olefins', 'ROC', 'Eq', '000000000010023456', '0470-HD1-P101', '0.42', '36'],
-        ['Olefins', 'MOC', 'Turndown', '000000000020004410', '7850-CCS-GD312', '0.18', '14'],
-        ['Poly', 'TPE', 'Turndown Eq', '000000000030007788', '0100-LD1-M205', '0.15', '12'],
-        ['MMA', 'MMA', 'Turndown', '000000000040000321', '1190-B01-E201', '0.21', '18'],
-        ['MRR', 'MRR', 'Eq', '000000000050001122', '1050-TK1-P301', '0.11', '9'],
-        ['CPD', 'CPD', 'Eq', '000000000060004890', '6140-CP1-EX02', '0.28', '24'],
-        ['RIL', 'RIL', 'Turndown', '000000000010023456', '1160-UT1-CW05', '0.05', '4'],
-        ['Vinyl', 'Vinyl', 'Eq', '000000000070002211', '5260-PVC-R102', '0.35', '30'],
-        ['TPR', 'TPR', 'Turndown Eq', '000000000010023456', '7790-PET-P410', '0.12', '10']
-      ]},
-    {id: 'MS_KPI_Safety', name: 'MS_KPI_Safety', schema: 'dbo', domain: 'kpi', sub: 'KPI Safety', cert: 'curated', cls: 'internal',
-      th: 'KPI Safety รายเดือน', en: 'Monthly safety KPI', tags: ['safety', 'KPI', 'contractor', 'ผู้รับเหมา', 'ความปลอดภัย'],
-      desc: 'จำนวนเหตุด้านความปลอดภัยรายเดือน แยกระดับความรุนแรงและผู้รับเหมา',
-      grain: '1 แถวต่อ BU × ปี × เดือน × ระดับ × ประเภทเหตุ', co: '', coMode: 'bu', coCol: 'BU', pl: 'BU', date: 'Year', src: 'ไฟล์ KPI (Excel) โหลดเข้า Fabric', refresh: 'รายเดือน (รอยืนยัน)',
-      rules: ['ชื่อคอลัมน์ [Contractor Copany] สะกดผิดในต้นทาง'],
-      cols: [
-        {n: 'BU', b: 'BU', t: 'varchar'}, {n: 'Year', b: 'ปี', t: 'int'}, {n: 'Month', b: 'เดือน', t: 'int'},
-        {n: 'Severity', b: 'ระดับ', t: 'varchar', p: 'level'},
-        {n: 'Incident Type', b: 'ประเภทเหตุ', t: 'varchar'},
-        {n: 'Contractor Copany', b: 'บริษัทผู้รับเหมา', t: 'varchar'},
-        {n: 'Total', b: 'จำนวน', t: 'int'}
-      ],
-      rows: [
-        ['Olefins', '2026', '11', 'Level 3', 'First aid', 'Contractor X (sample)', '2'],
-        ['Polymer', '2026', '11', 'Level 3', 'Near miss', 'Contractor Y (sample)', '1'],
-        ['MMA', '2026', '11', 'Level 3', 'First aid', 'Contractor Z (sample)', '1'],
-        ['MRR', '2026', '11', 'Level 3', 'Near miss', 'Contractor X (sample)', '1'],
-        ['CPD', '2026', '11', 'Level 2', 'Equipment', 'Contractor W (sample)', '1'],
-        ['RIL', '2026', '11', 'Level 3', 'Near miss', 'Contractor X (sample)', '0'],
-        ['Vinyl', '2026', '11', 'Level 2', 'Gas leak', 'Contractor Z (sample)', '1'],
-        ['TPR', '2026', '11', 'Level 3', 'Near miss', 'Contractor Y (sample)', '1']
-      ]}
-  ],
-
-  /* Relationships actually used in Maintic MGT SQL. co = joins on company code (drawn dashed). lin = lineage, not a join. */
-  fks: [
-    {from: 'V_PM_COST_ACTUAL_ALL', fc: 'Company_Code', to: 'vMS_CAT_Company', tc: 'Company Code', co: true, note: 'ใช้ DISTINCT master ก่อน join'},
-    {from: 'V_PM_COST_ACTUAL_ALL', fc: 'Cost_Center', to: 'vMS_CAT_CostCtr', tc: 'Cost Center', note: 'MIN(BU) เพื่อกันซ้ำ'},
-    {from: 'V_PM_COST_ACTUAL_ALL', fc: 'PM_Order', to: 'vMOConclusion', tc: 'MONo', note: 'ค่าใช้จ่ายของใบสั่งงาน'},
-    {from: 'V_PM_COST_ACTUAL_ALL', fc: 'PM_Order', to: 'vMOConclusion_With_ObjType', tc: 'MONo', note: 'ดูประเภทวัตถุของงาน'},
-    {from: 'V_PM_COST_ACTUAL_ALL', fc: 'PO', to: 'vPR_PO_Status', tc: 'PO_Item', note: "CONCAT(PO,'-',CAST(TRY_CAST(PO_Item AS INT) AS VARCHAR)) = PO_Item"},
-    {from: 'V_PM_COST_ACTUAL_ALL', fc: 'Material_Number', to: 'vMatSpec', tc: 'MatNo', note: 'หมวด UNSPSC'},
-    {from: 'vPM_COST_ACTUAL_LINEITEM', fc: 'BUKRS', to: 'V_PM_COST_ACTUAL_ALL', tc: 'Company_Code', lin: true, note: 'lineage: UNION เป็น V_PM_COST_ACTUAL_ALL'},
-    {from: 'vPM_COST_ACTUAL_LINEITEM_TMMA', fc: 'Posting_Date', to: 'V_PM_COST_ACTUAL_ALL', tc: 'Posting_Date', lin: true, note: 'lineage: UNION เป็น V_PM_COST_ACTUAL_ALL'},
-    {from: 'vMOConclusion', fc: 'ComCode', to: 'vMS_CAT_Company', tc: 'Company Code', co: true},
-    {from: 'vMOConclusion', fc: 'ActType', to: 'vMS_CAT_MT_CostType', tc: 'PM Activity Type', note: 'หมวดงาน PM / CM'},
-    {from: 'vMOConclusion', fc: 'PlannerGrp', to: 'vMS_CAT_PlannerGrp', tc: 'Planner Group', note: 'ควร join Company Code ด้วย'},
-    {from: 'vMOConclusion', fc: 'EQNo', to: 'vEQMaster', tc: 'EQNo'},
-    {from: 'vMOConclusion', fc: 'FLNo', to: 'vFLMaster', tc: 'FLNo'},
-    {from: 'vMOConclusion', fc: 'SettlementRecv1', to: 'vMS_CAT_CostCtr', tc: 'Cost Center'},
-    {from: 'vMOConclusion_With_ObjType', fc: 'MONo', to: 'vMOConclusion', tc: 'MONo', note: '1:1'},
-    {from: 'vMOConclusion_With_ObjType', fc: 'EQNo', to: 'vEQMaster', tc: 'EQNo'},
-    {from: 'vMOConclusion_With_ObjType', fc: 'FLNo', to: 'vFLMaster', tc: 'FLNo', note: 'ABC สำรองจาก FL'},
-    {from: 'vMOConclusion_With_ObjType', fc: 'ActType', to: 'vMS_CAT_MT_CostType', tc: 'PM Activity Type'},
-    {from: 'vMS_CAT_PlannerGrp', fc: 'Company Code', to: 'vMS_CAT_Company', tc: 'Company Code', co: true},
-    {from: 'vPR_PO_Status', fc: 'CompanyCode', to: 'vMS_CAT_Company', tc: 'Company Code', co: true},
-    {from: 'vPR_PO_Status', fc: 'OrderNumber', to: 'vMOConclusion', tc: 'MONo', note: 'PR/PO ของใบสั่งงาน'},
-    {from: 'vPR_PO_Status', fc: 'CostCenter', to: 'vMS_CAT_CostCtr', tc: 'Cost Center'},
-    {from: 'vRMT_FOH_Actual', fc: 'CompanyCode', to: 'vMS_CAT_Company', tc: 'Company Code', co: true},
-    {from: 'vRMT_FOH_Actual', fc: 'CostCenterNo', to: 'vMS_CAT_CostCtr', tc: 'Cost Center'},
-    {from: 'vRMT_FOH_Plan', fc: 'CompanyCode', to: 'vMS_CAT_Company', tc: 'Company Code', co: true},
-    {from: 'vRMT_FOH_Plan', fc: 'CostCenterNo', to: 'vMS_CAT_CostCtr', tc: 'Cost Center'},
-    {from: 'vMtEPRTrn', fc: 'CompanyCode', to: 'vMS_CAT_Company', tc: 'Company Code', co: true},
-    {from: 'vMtIARTrn', fc: 'RequesterCompanyCode', to: 'vMS_CAT_Company', tc: 'Company Code', co: true}
-  ],
-
-  connect: {
-    access: [
-      'ค้นหาตารางที่ต้องการใน catalog นี้ และดูชั้นความลับ',
-      'ส่งคำขอถึง Data Steward ของ domain ระบุตาราง บริษัท และวัตถุประสงค์',
-      'Data Owner อนุมัติ (บังคับสำหรับข้อมูล Confidential)',
-      'Data Custodian เพิ่มบัญชีเข้า security group ของบริษัทนั้นบน Fabric',
-      'เชื่อมต่อได้ · สิทธิ์ถูกทบทวนทุก 6 เดือน'
-    ],
-    excel: [
-      'เปิด Excel → แท็บ <b>Data</b> → <b>Get Data</b> → <b>From Database</b> → <b>From SQL Server Database</b>',
-      'ใส่ <b>Server</b> = SQL endpoint และ <b>Database</b> = <code>RMTLAKEDB</code>',
-      'เลือก <b>Microsoft account</b> → Sign in ด้วยบัญชีบริษัท → <b>Connect</b>',
-      'ในหน้าต่าง Navigator เปิดโฟลเดอร์ <code>bi_pm</code> แล้วเลือก {T}',
-      'กด <b>Transform Data</b> แล้วกรองคอลัมน์ {CO} ให้เหลือบริษัทของคุณ <b>ก่อนโหลด</b> (ห้ามโหลดทุกบริษัท)',
-      'กด <b>Close &amp; Load</b> เป็น Table หรือ PivotTable · อัปเดตครั้งต่อไปด้วย Data → Refresh All'
-    ],
-    pbi: [
-      '<b>Get data</b> → <b>SQL Server</b> (หรือ <b>OneLake catalog</b> → เลือก Lakehouse RMTLAKEDB ถ้าได้รับสิทธิ์)',
-      'ใส่ Server และ Database · เลือก <b>Import</b> สำหรับข้อมูลที่กรองแล้ว หรือ <b>DirectQuery</b> สำหรับ fact ขนาดใหญ่',
-      'Sign in ด้วย <b>Microsoft account</b>',
-      'เลือกตาราง → <b>Transform data</b> → กรอง Company Code และแปลงชนิดข้อมูล (เช่น Posting_Date เป็น Date)',
-      'Model view: เชื่อมทุก fact กับ <code>vMS_CAT_Company</code> ผ่านคอลัมน์บริษัทของตาราง (ดูหน้า Company &amp; plant)',
-      'Publish ไปยัง workspace ของทีม ตั้ง scheduled refresh และ Row-level security ตามบริษัท'
-    ],
-    ssms: [
-      'Server name = SQL endpoint · Authentication = <b>Microsoft Entra MFA</b>',
-      'Options → Connect to database = <code>RMTLAKEDB</code>',
-      'สิทธิ์เป็นแบบอ่านอย่างเดียว ใช้ <code>SELECT TOP</code> และกรอง Company Code เสมอเพื่อลดภาระ Fabric capacity',
-      'ใช้ <code>INFORMATION_SCHEMA.COLUMNS</code> ตรวจรายชื่อคอลัมน์ล่าสุดก่อนเขียน query ถาวร'
-    ],
-    python: "import pyodbc, pandas as pd\n\nconn = pyodbc.connect(\n    \"Driver={ODBC Driver 18 for SQL Server};\"\n    \"Server=<sql-endpoint>,1433;Database=RMTLAKEDB;\"\n    \"Encrypt=yes;Authentication=ActiveDirectoryInteractive;\"\n)\n\ndf = pd.read_sql(\n    \"\"\"SELECT Posting_Date, Cost_Center, Cost_Element, Value_Object_Currency, PM_Order\n       FROM bi_pm.V_PM_COST_ACTUAL_ALL\n       WHERE Company_Code = ? AND Cost_Element NOT LIKE '00009%'\"\"\",\n    conn, params=['0470'])",
-    tiers: [
-      {k: 'ใช้ก่อน', t: 'Power BI semantic model ที่ Certified', d: 'มี measure และ RLS ตามบริษัทพร้อม เหมาะกับผู้ใช้ทั่วไป (Analyze in Excel ได้)'},
-      {k: 'ถ้าต้องการรายละเอียด', t: 'View ใน bi_pm ที่ Certified / Curated', d: 'ดึงตรงจาก SQL endpoint ต้องกรองบริษัทเอง'},
-      {k: 'เฉพาะ analyst', t: 'ตาราง Raw / stg', d: 'โครงสร้างอาจเปลี่ยน ไม่มีคำอธิบายครบ ใช้เพื่อตรวจสอบย้อนกลับเท่านั้น'}
-    ]
-  },
-
-  gov: {
-    intro: 'ยึดกรอบ DAMA-DMBOK 2 ซึ่งเป็นมาตรฐาน data governance ที่ใช้แพร่หลาย เลือกเฉพาะส่วนที่ catalog ต้องรองรับ และออกแบบให้ย้ายขึ้น Microsoft Purview ได้ภายหลัง (Purview คือเครื่องมือ catalog ที่มากับ Fabric)',
-    pillars: [
-      {t: 'Metadata management', d: 'ทุกตารางมีคำอธิบายธุรกิจ คอลัมน์ คีย์ และที่มา', here: 'ไฟล์ data.js + harvest.json คือ metadata repository'},
-      {t: 'Data ownership & stewardship', d: 'ทุก domain มี owner อนุมัติสิทธิ์ และ steward ดูแลความถูกต้อง', here: 'owner / steward ต่อกลุ่มงาน (ร่าง)'},
-      {t: 'Data security & classification', d: 'แบ่งชั้นความลับ และจำกัดสิทธิ์ตามบริษัท', here: 'badge Internal / Confidential และข้อเสนอ RLS'},
-      {t: 'Reference & master data', d: 'มี master กลางตัวเดียวต่อเรื่อง และไม่ซ้ำ', here: 'Company / Cost Center / Planner Group / Activity type'},
-      {t: 'Data quality', d: 'กำหนดกฎที่ตรวจได้ และติดตามผล', here: 'กฎ DQ ด้านล่าง ซึ่งพบจากโค้ดจริง'},
-      {t: 'Data architecture & lineage', d: 'รู้ว่าข้อมูลมาจากไหน ผ่านอะไร', here: 'ER diagram, SAP source และ lineage ของ cost views'}
-    ],
-    roles: [
-      {r: 'Data Owner', who: 'ผู้บริหารเจ้าของ domain', d: 'อนุมัติสิทธิ์ ข้อมูล Confidential, รับรองตาราง Certified, ตัดสินนิยามตัวเลขทางการ'},
-      {r: 'Data Steward', who: 'ผู้เชี่ยวชาญธุรกิจของ domain', d: 'ดูแลคำอธิบายใน catalog, กฎ DQ, ตอบคำถามผู้ใช้, รับคำขอสิทธิ์'},
-      {r: 'Data Custodian', who: 'ทีม IT / Fabric admin', d: 'ดูแล pipeline, security group, endpoint, backup และ performance'},
-      {r: 'Data Consumer', who: 'ผู้ใช้ Excel / Power BI', d: 'ใช้ข้อมูลตามสิทธิ์, กรองบริษัทเสมอ, แจ้งปัญหาคุณภาพข้อมูล'},
-      {r: 'Data Analyst', who: 'ผู้สร้างรายงาน / semantic model', d: 'สร้าง model ตามมาตรฐาน, ขอ certification, ไม่แชร์ข้อมูลดิบข้ามบริษัท'},
-      {r: 'Governance council', who: 'ตัวแทน owner ทุก domain', d: 'ทบทวนมาตรฐานรายไตรมาส ตัดสินข้อขัดแย้งนิยาม'}
-    ],
-    cert: [
-      {k: 'certified', medal: 'Gold', d: 'Owner รับรองแล้ว ผ่านกฎ DQ มีคำอธิบายครบ ใช้ทำตัวเลขทางการได้'},
-      {k: 'curated', medal: 'Silver', d: 'มีคำอธิบายและ join ที่ตรวจแล้ว แต่ยังไม่ได้รับรองเป็นตัวเลขทางการ'},
-      {k: 'raw', medal: 'Bronze', d: 'สำเนาจากต้นทาง คำอธิบายไม่ครบ ใช้ตรวจสอบย้อนกลับเท่านั้น'}
-    ],
-    cls: [
-      {k: 'Internal', d: 'พนักงานที่ได้รับสิทธิ์ดูได้ เช่น master, ใบสั่งงาน, EPR'},
-      {k: 'Confidential', d: 'ข้อมูลเงินและผู้ขาย (ค่าใช้จ่าย, FOH, PR/PO) ต้องได้รับอนุมัติจาก owner และจำกัดตามบริษัท'},
-      {k: 'Restricted', d: 'ข้อมูลส่วนบุคคล (เช่น ชื่อผู้ขอซื้อ) เปิดเฉพาะผู้มีหน้าที่ ปิดบังใน semantic model ตาม PDPA'}
-    ],
-    meta: [
-      {k: 'Technical name', d: 'schema.table ตามจริง'},
-      {k: 'Business name (TH/EN)', d: 'ชื่อที่ผู้ใช้เข้าใจ'},
-      {k: 'Description & grain', d: 'ใช้ทำอะไร 1 แถวคืออะไร'},
-      {k: 'Owner & steward', d: 'ผู้รับผิดชอบที่ติดต่อได้'},
-      {k: 'Classification & certification', d: 'ชั้นความลับ และระดับความเชื่อถือ'},
-      {k: 'Company / plant / date column', d: 'คอลัมน์ที่ต้องใช้กรอง'},
-      {k: 'Source & lineage', d: 'ตาราง SAP หรือระบบต้นทาง'},
-      {k: 'Refresh cadence', d: 'รอบอัปเดต และเวลาที่ข้อมูลพร้อม'},
-      {k: 'Keys & joins', d: 'PK และความสัมพันธ์ที่ใช้ได้'},
-      {k: 'Business rules', d: 'เงื่อนไขที่ต้องใส่ทุกครั้ง'},
-      {k: 'Sample values', d: 'ตัวอย่างค่าเพื่อค้นหาจากตัวอย่าง'},
-      {k: 'Known issues', d: 'ข้อจำกัดที่ผู้ใช้ต้องรู้'}
-    ],
-    dq: [
-      {dim: 'Uniqueness', rule: 'Company Code ใน master ต้องไม่ซ้ำ (ปัจจุบันซ้ำ ต้องใช้ DISTINCT กันยอดเบิ้ล)', t: 'vMS_CAT_Company', s: 'พบปัญหา'},
-      {dim: 'Uniqueness', rule: 'Cost Center หนึ่งตัวต้องมี BU เดียว (ปัจจุบันซ้ำ ใช้ MIN(BU))', t: 'vMS_CAT_CostCtr', s: 'พบปัญหา'},
-      {dim: 'Uniqueness', rule: 'Planner Group ต้อง join คู่กับ Company Code', t: 'vMS_CAT_PlannerGrp', s: 'พบปัญหา'},
-      {dim: 'Validity', rule: 'Company Code ใน fact ทุกตัวต้องมีใน master', t: 'ทุก fact', s: 'ต้องสร้างกฎ'},
-      {dim: 'Completeness', rule: 'Company_Code ต้องไม่เป็น NULL', t: 'V_PM_COST_ACTUAL_ALL', s: 'กรองอยู่แล้วใน query'},
-      {dim: 'Consistency', rule: 'Posting_Date ต้องเป็น DATE ชนิดเดียว (ปัจจุบันปน YYYYMMDD)', t: 'V_PM_COST_ACTUAL_ALL', s: 'พบปัญหา'},
-      {dim: 'Consistency', rule: 'ทุกรายงาน FOH ต้องตัด ReversalFlag = X (บางรายงานยังไม่ตัด)', t: 'vRMT_FOH_Actual', s: 'พบปัญหา'},
-      {dim: 'Consistency', rule: 'นิยามใบสั่งงานปิดแล้วต้องเหมือนกัน (RCLS/WACD เทียบ CLSD/TECO)', t: 'vMOConclusion', s: 'พบปัญหา'},
-      {dim: 'Consistency', rule: 'กรองบริษัทด้วย Company_Code เท่านั้น (บางรายงานใช้ Company_Short_Name)', t: 'V_PM_COST_ACTUAL_ALL', s: 'พบปัญหา'},
-      {dim: 'Validity', rule: 'Plant ใน EPR / IAR ต้องเป็นรหัส ไม่ใช่ข้อความชื่อบริษัท', t: 'vMtEPRTrn, vMtIARTrn', s: 'พบปัญหา'},
-      {dim: 'Accuracy (metadata)', rule: 'ER diagram ในแอปต้องตรงกับชื่อคอลัมน์จริง (เช่น EQNo ไม่ใช่ EQUNR, PRNumber ไม่ใช่ PR_NUMBER)', t: 'erSchema.ts', s: 'แก้ใน catalog นี้แล้ว'},
-      {dim: 'Timeliness', rule: 'MAX(Posting_Date) ห่างจากวันนี้ไม่เกิน 1 วันทำการ', t: 'V_PM_COST_ACTUAL_ALL', s: 'ต้องสร้างกฎ'}
-    ],
-    naming: [
-      {k: 'Company code', std: 'CompanyCode ทุกตาราง', now: 'Company_Code, ComCode, [Company Code], RequesterCompanyCode'},
-      {k: 'Plant', std: 'PlantCode = รหัส SAP WERKS · PlantName แยก', now: 'Plant (ข้อความใน EPR), Plant_ (BU ใน KPI)'},
-      {k: 'ช่องว่าง / อักขระพิเศษ', std: 'PascalCase ไม่มีช่องว่างหรือวงเล็บ', now: '[MT Cost  Type], [Uptime Loss by RMT__%_], [S/D Type]'},
-      {k: 'การสะกด', std: 'ตรวจคำก่อน publish', now: 'SpartPartActualAmt, [Contractor Copany]'},
-      {k: 'วันที่', std: 'ชนิด DATE ชื่อลงท้าย Date', now: 'Posting_Date เป็นข้อความ YYYYMMDD บางแถว, GJAHR เป็นข้อความ'},
-      {k: 'ชื่อ view', std: 'v + Domain + Entity เช่น vPM_OrderHeader', now: 'V_ / v ปนกัน, vMOConclusion'}
-    ],
-    roadmap: [
-      {p: 'Phase 1 · เสร็จแล้ว', t: 'Catalog จากโค้ด + จัดกลุ่ม bi_pm*', d: 'จัดกลุ่มใหม่ตามสายงาน (Master & Asset, MO & PR/PO, VC & FOH, Reliability) พร้อมตัวอย่างข้อมูลกรองตามบริษัทครบ 9 กลุ่ม'},
-      {p: 'Phase 2 · พร้อมใช้งาน', t: 'Harvest metadata สดจาก RMTLAKEDB', d: 'รัน scripts/harvest_rmtlakedb.py ดึง schema ที่ขึ้นต้นด้วย bi_pm / bi.pm และตัวอย่างจริงแยกตามบริษัท พร้อม mask ข้อมูลอ่อนไหว'},
-      {p: 'Phase 3', t: 'Microsoft Purview', d: 'scan Fabric, business glossary, lineage อัตโนมัติ และ endorsement (Certified) ใน Fabric'},
-      {p: 'Phase 4', t: 'Semantic model + RLS', d: 'Certified model ต่อ domain พร้อม RLS ตามบริษัท และ workflow ขอสิทธิ์'}
-    ]
-  }
-};
+  };
+})();
 
 </script>
 <script id="app-script">
@@ -1588,7 +1874,7 @@ try {
  const s = JSON.parse(localStorage.getItem('rmtcat3') || localStorage.getItem('db3cat2') || '{}');
  S.co = s.co || '';
  S.tool = s.tool || 'excel';
- S.scope = ['main', 'bipm', 'dbokpi', 'all'].includes(s.scope) ? s.scope : 'main';
+ S.scope = ['main', 'feat', 'cert', 'all'].includes(s.scope) ? s.scope : 'main';
  S.theme = s.theme === 'dark' ? 'dark' : 'light';
 } catch (e) {}
 const save = () => {
@@ -1721,10 +2007,10 @@ function renderTableCard(t, noteHtml, isRec, extraBadge = '') {
  const coMeta = cObj
   ? (mode === 'shared' ? `กลาง (${sampleCount} แถว)` : `${cObj.tab} · ${sampleCount} แถว`)
   : (filterCol || (mode === 'fixed' ? (t.fixedCo || []).join(',') : 'ใช้ร่วมกัน'));
- return `<button class="tcard${isRec ? ' rec' : ''}" data-go="${esc(slug(t.id))}">
+ return `<button class="tcard${isRec ? ' rec' : ''}${t.featured ? ' feat' : ''}" data-go="${esc(slug(t.id))}">
   <div class="tcard-top">
    <div class="tcard-title"><i class="dot" style="background:${d.color}"></i><span>${esc(t.th)}</span></div>
-   <div class="row" style="gap:5px;justify-content:flex-end">${isRec ? '<span class="badge b-honey">แนะนำ</span>' : ''}${t.discovered ? '<span class="badge b-live">ดึงสด</span>' : ''}${extraBadge}${certB(t, true)}${t.cls === 'confidential' ? '<span class="badge b-conf">Confidential</span>' : ''}</div>
+   <div class="row" style="gap:5px;justify-content:flex-end">${t.featured ? '<span class="badge b-honey">★ เด่น</span>' : ''}${isRec && !t.featured ? '<span class="badge b-honey">แนะนำ</span>' : ''}${t.discovered ? '<span class="badge b-live">ดึงสด</span>' : ''}${extraBadge}${certB(t, true)}${t.cls === 'confidential' ? '<span class="badge b-conf">Confidential</span>' : ''}</div>
   </div>
   <div class="tcard-meta">
    <div><small>Technical Name</small><span class="mono">${esc(full(t))}</span></div>
@@ -1771,15 +2057,14 @@ function interpret(q) {
 }
 
 function updateHomeSummary() {
- const bipmCount = C.tables.filter(t => isBiPmSchema(sch(t))).length;
- const kpiCount = C.tables.filter(t => isDboKpi(sch(t), t.name)).length;
- const total = bipmCount + kpiCount;
+ const total = C.tables.length;
+ const groupCount = C.domains.filter(d => C.tables.some(t => t.domain === d.id)).length;
  $('#kpiTotal').textContent = total;
  $('#kpiSub').textContent = S.co
   ? `พร้อมตัวอย่างกรองสำหรับบริษัท ${coLabel()}`
-  : `ตารางใน bi_pm* (${bipmCount}) และ dbo.KPI* (${kpiCount})`;
+  : `ตารางใน schema bi_pm ครอบคลุม ${groupCount} กลุ่มงาน`;
  $('#ctxCoSub').textContent = S.co ? `กำลังกรอง: ${coLabel()}` : `ทุกบริษัท (${C.companies.length} กลุ่ม)`;
- $('#honeyStats').innerHTML = `<div><b>${bipmCount}</b><small>bi_pm*</small></div><div><b>${kpiCount}</b><small>dbo.KPI*</small></div><div><b>${C.companies.length}</b><small>บริษัท</small></div>`;
+ $('#honeyStats').innerHTML = `<div><b>${total}</b><small>bi_pm</small></div><div><b>${groupCount}</b><small>กลุ่มงาน</small></div><div><b>${C.companies.length}</b><small>บริษัท</small></div>`;
  $('#quickQs').innerHTML = C.questions.map(x => `<button class="qitem" data-go="${esc(slug(x.t[0]))}"><div><b>${esc(x.q)}</b><small>${esc((byId[x.t[0]] || {}).name || x.t[0])}</small></div><span class="tri">▸</span></button>`).join('');
  bindGo($('#quickQs'));
 }
@@ -1788,8 +2073,8 @@ function renderHome() {
  updateHomeSummary();
  const o = $('#homeout');
  if (!S.q.trim()) {
-  $('#homeFocusTitle').textContent = S.co ? `ตารางหลักสำหรับ ${S.co}` : 'ตารางยอดนิยม (Certified & หลัก)';
-  const featured = ['V_PM_COST_ACTUAL_ALL', 'vMOConclusion', 'vPR_PO_Status', 'vMS_CAT_Company', 'MS_KPI_MTCost']
+  $('#homeFocusTitle').textContent = S.co ? `ตารางเด่นสำหรับ ${S.co}` : 'ตารางเด่น & ยอดนิยม (Featured)';
+  const featured = ['vMNConclusion', 'vMOConclusion', 'V_CostMonitoring_All_BU', 'vPR_PO_Status', 'vStockBalance', 'vMS_KPI_MTCost']
    .map(id => byId[id]).filter(Boolean);
   o.innerHTML = `<div class="stack-cards">${featured.map((t, i) => renderTableCard(t, esc(t.desc).slice(0, 74) + '…', i === 0)).join('')}</div>`;
   return bindGo(o);
@@ -1984,7 +2269,7 @@ function renderTable(t) {
  $('#tout').innerHTML = `
  <div class="crumb"><a href="#home" id="back">← ${S.q ? `ผลการค้นหา “${esc(S.q)}”` : 'กลับหน้าหลัก'}</a><span>/</span><a href="#model">${esc(d.th)}</a></div>
  <div class="thead">
-  <div class="row">${certB(t)}${clsB(t)}${domB(t)}${subB(t)}${t.discovered ? '<span class="badge b-live">ดึงสดจาก DB</span>' : ''}</div>
+  <div class="row">${t.featured ? '<span class="badge b-honey">★ ตารางเด่น</span>' : ''}${certB(t)}${clsB(t)}${domB(t)}${subB(t)}${t.discovered ? '<span class="badge b-live">ดึงสดจาก DB</span>' : ''}</div>
   <h1 style="font-size:clamp(26px,3.8vw,38px)">${esc(t.th)}</h1>
   <div class="tech"><code>${esc(full(t))}</code><button class="btn sm" data-copy="tname">คัดลอกชื่อตาราง</button><span id="tname" hidden>${esc(full(t))}</span></div>
   <p style="font-size:16px;color:var(--ink-2);margin:2px 0 0">${esc(t.desc)}</p>
@@ -2032,8 +2317,8 @@ function renderTable(t) {
 function visibleTables() {
  return C.tables.filter(t => {
   const s = sch(t);
-  if (S.scope === 'bipm') return isBiPmSchema(s);
-  if (S.scope === 'dbokpi') return isDboKpi(s, t.name);
+  if (S.scope === 'feat') return !!t.featured;
+  if (S.scope === 'cert') return t.cert === 'certified';
   if (S.scope === 'main') return isTargetObject(s, t.name);
   return true;
  });
@@ -2042,11 +2327,12 @@ function visibleTables() {
 function renderModel() {
  const pool = visibleTables();
  const schemasFound = [...new Set(pool.map(sch))];
- $('#mlead').innerHTML = `${pool.length} ตาราง/view ใน schema ${schemasFound.map(s => `<code>${esc(s)}</code>`).join(', ')} · จัดกลุ่มใหม่ตามสายงาน${S.co ? ` · กำลังกรองบริษัท <b>${esc(coLabel())}</b>` : ''}`;
+ const groupCount = C.domains.filter(d => pool.some(t => t.domain === d.id)).length;
+ $('#mlead').innerHTML = `${pool.length} views ใน ${groupCount} กลุ่มงาน (${schemasFound.map(s => `<code>${esc(s)}</code>`).join(', ')})${S.co ? ` · กำลังกรองบริษัท <b>${esc(coLabel())}</b>` : ''}`;
 
  $('#sc-main').setAttribute('aria-pressed', S.scope === 'main');
- $('#sc-bipm').setAttribute('aria-pressed', S.scope === 'bipm');
- $('#sc-dbokpi').setAttribute('aria-pressed', S.scope === 'dbokpi');
+ $('#sc-feat').setAttribute('aria-pressed', S.scope === 'feat');
+ $('#sc-cert').setAttribute('aria-pressed', S.scope === 'cert');
  $('#sc-all').setAttribute('aria-pressed', S.scope === 'all');
  $('#gv-group').setAttribute('aria-pressed', S.groupView === 'business');
  $('#gv-schema').setAttribute('aria-pressed', S.groupView === 'schema');
@@ -2061,6 +2347,7 @@ function renderModel() {
   .map(d => `<button data-d="${d.id}" aria-pressed="${S.domf === d.id}">${d.color ? `<i class="dot" style="background:${d.color}"></i>` : ''}${esc(d.th)} <span class="muted">${dc[d.id] || 0}</span></button>`).join('');
  $('#dom').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.domf = b.dataset.d; renderModel(); };
 
+ const sortFeat = list => [...list].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
  const shown = pool.filter(t => S.domf === 'all' || t.domain === S.domf);
 
  if (S.groupView === 'schema') {
@@ -2068,13 +2355,13 @@ function renderModel() {
   shown.forEach(t => { const s = sch(t); if (!bySch.has(s)) bySch.set(s, []); bySch.get(s).push(t); });
   $('#tlist').innerHTML = [...bySch.entries()].map(([s, list]) => `
    <div class="grpsec">
-    <div class="grphead"><div><h3><i class="dot" style="background:${isBiPmSchema(s) ? '#2eb872' : '#6366f1'}"></i>Schema <code>${esc(s)}</code></h3></div><span class="badge">${list.length} ตาราง/view</span></div>
-    <div class="tgrid">${list.map(t => renderTableCard(t, '', false)).join('')}</div>
+    <div class="grphead"><div><h3><i class="dot" style="background:${isBiPmSchema(s) ? '#2eb872' : '#6366f1'}"></i>Schema <code>${esc(s)}</code></h3></div><span class="badge">${list.length} views</span></div>
+    <div class="tgrid">${sortFeat(list).map(t => renderTableCard(t, '', false)).join('')}</div>
    </div>`).join('');
  } else {
   const groupsToShow = S.domf === 'all' ? activeDomains : activeDomains.filter(d => d.id === S.domf);
   $('#tlist').innerHTML = groupsToShow.map(d => {
-   const list = shown.filter(t => t.domain === d.id);
+   const list = sortFeat(shown.filter(t => t.domain === d.id));
    if (!list.length) return '';
    return `<div class="grpsec">
     <div class="grphead">
@@ -2087,20 +2374,15 @@ function renderModel() {
  }
  bindGo($('#tlist'));
 
- const U = (C.live?.uncatalogued || []).filter(u => {
-  if (S.scope === 'bipm') return isBiPmSchema(u.schema);
-  if (S.scope === 'dbokpi') return isDboKpi(u.schema, u.name);
-  if (S.scope === 'main') return isTargetObject(u.schema, u.name);
-  return true;
- });
+ const U = (C.live?.uncatalogued || []).filter(u => S.scope === 'all' || isTargetObject(u.schema, u.name));
  $('#uncat').innerHTML = U.length ? `<div class="surface" style="margin-top:22px"><h2>พบเพิ่มใน RMTLAKEDB (${U.length})</h2><p class="small muted">ตารางที่รอเพิ่มคำอธิบายโดย Data Steward</p><div class="scroll" style="max-height:420px;overflow-y:auto"><table class="stack"><thead><tr><th>Object</th><th>ชนิด</th><th>คอลัมน์</th></tr></thead><tbody>${U.slice(0, 300).map(u => `<tr><td><code>${esc(u.schema)}.${esc(u.name)}</code></td><td>${esc(u.type)}</td><td>${esc(u.columns)}</td></tr>`).join('')}</tbody></table></div></div>` : '';
 
  drawErd(pool);
 }
 
 $('#sc-main').onclick = () => { S.scope = 'main'; save(); renderModel(); };
-$('#sc-bipm').onclick = () => { S.scope = 'bipm'; save(); renderModel(); };
-$('#sc-dbokpi').onclick = () => { S.scope = 'dbokpi'; save(); renderModel(); };
+$('#sc-feat').onclick = () => { S.scope = 'feat'; save(); renderModel(); };
+$('#sc-cert').onclick = () => { S.scope = 'cert'; save(); renderModel(); };
 $('#sc-all').onclick = () => { S.scope = 'all'; save(); renderModel(); };
 $('#gv-group').onclick = () => { S.groupView = 'business'; renderModel(); };
 $('#gv-schema').onclick = () => { S.groupView = 'schema'; renderModel(); };
