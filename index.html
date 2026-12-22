@@ -185,6 +185,13 @@ select{
 .b-conf{background:var(--coral);color:#fff}
 .b-live{background:var(--jet);color:var(--jet-ink)}
 .b-honey{background:var(--honey);color:var(--honey-ink)}
+.star-pill{
+  display:inline-grid;place-items:center;
+  width:28px;height:28px;border-radius:50%;
+  background:var(--honey);color:var(--honey-ink);
+  font-size:14px;line-height:1;flex:none;
+  box-shadow:0 3px 10px rgba(235,180,45,.28);
+}
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
 .btn{
   border:1px solid var(--line);background:var(--card-solid);color:var(--ink);
@@ -638,7 +645,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;margi
       <div><b>8</b><small>กลุ่มงาน</small></div>
       <div><b>9</b><small>บริษัท</small></div>
      </div>
-     <button class="honey-fab" id="goModelBtn" title="ไปหน้าสำรวจโมเดลข้อมูล" aria-label="สำรวจโมเดลข้อมูล">→</button>
+     <button class="honey-fab" id="goModelBtn" title="Open Data Model" aria-label="Open Data Model">→</button>
     </div>
 
     <div class="vlist-card">
@@ -659,9 +666,9 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;margi
      <form class="sbox" id="sf" role="search">
       <label for="q" style="position:absolute;left:-9999px">ค้นหาจากตัวอย่างข้อมูล</label>
       <input id="q" type="search" autocomplete="off" placeholder="เช่น 4010023456, 0470, 521001, ค่าอะไหล่">
-      <button type="submit" class="btn sm pri">ค้นหา</button>
+      <button type="submit" class="btn sm pri">Search</button>
      </form>
-     <div class="ex" id="ex">ลองวางค่า:</div>
+     <div class="ex" id="ex">Try:</div>
     </div>
     <div id="homeout"></div>
    </div>
@@ -670,7 +677,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;margi
    <aside class="quick-rail">
     <div class="quick-head">
      <h3><span style="color:#f08c55">✦</span> คำถามที่พบบ่อย</h3>
-     <a href="#model" class="small muted" style="text-decoration:none;font-weight:600">ดูทั้งหมด →</a>
+     <a href="#model" class="small muted" style="text-decoration:none;font-weight:600">View All →</a>
     </div>
     <div class="qlist" id="quickQs"></div>
 
@@ -699,18 +706,18 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;margi
   </div>
   <div class="row">
    <input type="file" id="impFile" accept=".json,.csv" hidden>
-   <button class="btn sm" id="impBtn">นำเข้า harvest.json / CSV</button>
-   <button class="btn sm pri" id="expHtmlBtn" title="บันทึกหน้าเว็บพร้อมข้อมูลทั้งหมดเป็นไฟล์ .html เดี่ยว">ส่งออกเป็น HTML เดี่ยว</button>
-   <button class="btn sm" id="impReset" hidden>ล้างข้อมูลที่นำเข้า</button>
+   <button class="btn sm" id="impBtn">Import Schema / JSON</button>
+   <button class="btn sm pri" id="expHtmlBtn" title="Export standalone HTML file">Export HTML</button>
+   <button class="btn sm" id="impReset" hidden>Reset Import</button>
   </div>
  </div>
 
  <div class="mbar">
   <div class="row">
-   <span class="small muted">แสดงผล:</span>
-   <div class="seg" role="group" aria-label="ตัวกรองตาราง">
-    <button id="sc-main" aria-pressed="true">ทั้งหมด (bi_pm)</button>
-    <button id="sc-feat" aria-pressed="false">★ ตารางเด่น</button>
+   <span class="small muted">Filter:</span>
+   <div class="seg" role="group" aria-label="Table filter">
+    <button id="sc-main" aria-pressed="true">All (bi_pm)</button>
+    <button id="sc-feat" aria-pressed="false">★ Key Tables</button>
    </div>
   </div>
  </div>
@@ -727,9 +734,9 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px;margi
     <p class="small muted" style="margin:0">กดตารางเพื่อไฮไลต์ความสัมพันธ์ กดซ้ำเพื่อเปิดหน้าตาราง · เส้นทึบ = คีย์ธุรกิจ · เส้นประ = Company Code / lineage</p>
    </div>
    <div class="row">
-    <button class="btn sm" id="erd-all" aria-pressed="false">แสดงทุกคอลัมน์</button>
-    <button class="btn sm" id="erd-co" aria-pressed="true">ซ่อนเส้น Company Code</button>
-    <button class="btn sm" id="erd-clr">ล้างการเลือก</button>
+    <button class="btn sm" id="erd-all" aria-pressed="false">Show All Columns</button>
+    <button class="btn sm" id="erd-co" aria-pressed="true">Hide Company Lines</button>
+    <button class="btn sm" id="erd-clr">Clear Selection</button>
    </div>
   </div>
   <div id="erdbox"><svg id="erd" role="img" aria-label="ER diagram ของ RMTLakeDB"></svg></div>
@@ -912,7 +919,7 @@ function renderTableCard(t, noteHtml, isRec, extraBadge = '') {
  return `<button class="tcard${isRec ? ' rec' : ''}${t.featured ? ' feat' : ''}" data-go="${esc(slug(t.id))}">
   <div class="tcard-top">
    <div class="tcard-title"><i class="dot" style="background:${d.color}"></i><span>${esc(t.th)}</span></div>
-   <div class="row" style="gap:5px;justify-content:flex-end">${t.featured ? '<span class="badge b-honey">★ เด่น</span>' : ''}${isRec && !t.featured ? '<span class="badge b-honey">แนะนำ</span>' : ''}${t.discovered ? '<span class="badge b-live">ดึงสด</span>' : ''}${extraBadge}${certB(t, true)}${t.cls === 'confidential' ? '<span class="badge b-conf">Confidential</span>' : ''}</div>
+   <div class="row" style="gap:5px;justify-content:flex-end">${t.featured ? '<span class="star-pill" title="Key Table">★</span>' : ''}${t.discovered ? '<span class="badge b-live">Live</span>' : ''}${extraBadge}</div>
   </div>
   <div class="tcard-meta">
    <div><small>Technical Name</small><span class="mono">${esc(full(t))}</span></div>
@@ -921,7 +928,7 @@ function renderTableCard(t, noteHtml, isRec, extraBadge = '') {
   </div>
   <div class="tcard-foot">
    <span class="small muted">${noteHtml || esc(t.grain || t.desc).slice(0, 62)}</span>
-   <span class="tcard-cta">เปิดดูตาราง →</span>
+   <span class="tcard-cta">Open Table →</span>
   </div>
  </button>`;
 }
@@ -1010,7 +1017,7 @@ function renderHome() {
   const home = byId[k.p.home];
   h += `<div class="interp"><h2>“${esc(k.tok)}” น่าจะเป็น <span>${esc(k.p.label)}</span></h2>
    <p class="small muted" style="margin:0">${home ? `ต้นทางหลักคือ <b>${esc(home.th)}</b> · ` : ''}พบใน ${new Set(k.hits.map(x => x.t.id)).size} ตาราง</p></div>
-   <div class="stack-cards" style="margin-bottom:18px">${k.hits.map(x => renderTableCard(x.t, `คอลัมน์ <code>${esc(x.c.n)}</code> · ${esc(x.c.b)}`, x.rec, x.inSample ? '<span class="badge b-honey">พบในตัวอย่าง</span>' : '')).join('')}</div>`;
+   <div class="stack-cards" style="margin-bottom:18px">${k.hits.map(x => renderTableCard(x.t, `คอลัมน์ <code>${esc(x.c.n)}</code> · ${esc(x.c.b)}`, x.rec, x.inSample ? '<span class="badge">In Sample</span>' : '')).join('')}</div>`;
  }
  if (text.length) h += `<div class="interp"><h2>ตารางที่เกี่ยวกับ “${esc(S.q)}”</h2></div><div class="stack-cards">${text.slice(0, 8).map(x => renderTableCard(x.t, x.col ? `คอลัมน์ <code>${esc(x.col.n)}</code> · ${esc(x.col.b)}` : esc(x.t.desc).slice(0, 72), false)).join('')}</div>`;
  if (!h) h = `<div class="interp"><h2>ยังไม่รู้จัก “${esc(S.q)}”</h2><p class="small muted">ลองวางค่าเดียว เช่น เลขใบสั่งงาน 10 หลัก รหัสบริษัท 4 หลัก หรือพิมพ์ “ค่าอะไหล่”, “PR”, “KPI”</p></div>`;
@@ -1114,16 +1121,16 @@ function recipe(t) {
    ${body}
    <div class="row" style="margin-top:16px;justify-content:space-between">
     <span class="small muted">${conf ? 'ข้อมูล Confidential ต้องได้รับอนุมัติจาก Data Owner ก่อน' : 'ต้องมีสิทธิ์อ่าน RMTLakeDB ก่อนเชื่อมต่อ'}</span>
-    <button class="btn sm" data-copy="req">คัดลอกข้อความขอสิทธิ์</button></div>
+    <button class="btn sm" data-copy="req">Copy Access Request</button></div>
    <textarea id="req" hidden>${esc(`เรียน ${d.steward}\nขอสิทธิ์อ่านข้อมูล ${full(t)} (${t.th})\nบริษัท: ${coLabel() || '(ระบุ)'}\nใช้กับ: ${{excel: 'Excel', pbi: 'Power BI', sql: 'SQL', py: 'Python'}[S.tool]}\nวัตถุประสงค์: (ระบุ)\nชั้นความลับ: ${t.cls === 'confidential' ? 'Confidential — ขออนุมัติจาก ' + d.owner : 'Internal'}`)}</textarea>
   </div></div>`;
 }
-const code = (id, txt) => `<pre id="${id}">${esc(txt)}</pre><div class="row" style="margin-top:10px"><button class="btn sm pri" data-copy="${id}">คัดลอกโค้ด</button></div>`;
+const code = (id, txt) => `<pre id="${id}">${esc(txt)}</pre><div class="row" style="margin-top:10px"><button class="btn sm pri" data-copy="${id}">Copy Code</button></div>`;
 function bindCopy(root) {
  root.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
   const el = document.getElementById(b.dataset.copy); const txt = el.value ?? el.textContent; const was = b.textContent;
-  try { await navigator.clipboard.writeText(txt); b.textContent = 'คัดลอกแล้ว ✓'; }
-  catch (e) { if (el.tagName === 'TEXTAREA') { el.hidden = false; el.select(); } b.textContent = 'เลือกแล้วกด Ctrl+C'; }
+  try { await navigator.clipboard.writeText(txt); b.textContent = 'Copied ✓'; }
+  catch (e) { if (el.tagName === 'TEXTAREA') { el.hidden = false; el.select(); } b.textContent = 'Select & Ctrl+C'; }
   setTimeout(() => b.textContent = was, 2000);
  });
 }
@@ -1161,7 +1168,7 @@ function renderSampleSection(t) {
  const fixedSwitch = res.mode === 'fixed' && !res.rows.length && t.fixedCo?.length
   ? (() => {
    const targetCo = C.companies.find(c => c.codes.some(code => t.fixedCo.includes(code)));
-   return targetCo ? ` <button class="btn sm pri" id="switchFixed" data-co="${esc(targetCo.tab)}">สลับไปดูบริษัท ${esc(targetCo.tab)} (${esc(targetCo.codes.join(', '))})</button>` : '';
+   return targetCo ? ` <button class="btn sm pri" id="switchFixed" data-co="${esc(targetCo.tab)}">Switch to ${esc(targetCo.tab)} (${esc(targetCo.codes.join(', '))})</button>` : '';
   })() : '';
 
  return `<div class="surface sec" id="sampleSec" style="margin-top:22px">
@@ -1173,15 +1180,15 @@ function renderSampleSection(t) {
     ${res.sqlHint && !S.sampleAll ? `<code>${esc(res.sqlHint)}</code>` : ''}
    </div>
    <div class="sctrl">
-    <label class="row small">ฟิลเตอร์บริษัท <select id="sco">${coOpts()}</select></label>
-    ${S.co && res.mode !== 'shared' ? `<button class="btn sm" id="toggleSampleAll" aria-pressed="${S.sampleAll}">${S.sampleAll ? 'กลับมากรองเฉพาะ ' + esc(S.co) : 'ดูทุกบริษัทชั่วคราว'}</button>` : ''}
+    <label class="row small">Company <select id="sco">${coOpts()}</select></label>
+    ${S.co && res.mode !== 'shared' ? `<button class="btn sm" id="toggleSampleAll" aria-pressed="${S.sampleAll}">${S.sampleAll ? 'Filter: ' + esc(S.co) : 'Show All Companies'}</button>` : ''}
    </div>
   </div>
   ${t.sampleLive?.masked?.length ? `<p class="small muted">คอลัมน์ที่ mask แล้ว: ${esc(t.sampleLive.masked.join(', '))}</p>` : ''}
   ${t.live && !t.live.found ? '<div class="warn" style="margin-bottom:10px">ไม่พบตารางนี้ใน RMTLAKEDB ตอนดึง metadata ล่าสุด — อาจถูกเปลี่ยนชื่อหรือย้าย schema</div>' : ''}${t.live?.error ? `<div class="warn" style="margin-bottom:10px">ดึงตัวอย่างไม่สำเร็จ: ${esc(t.live.error)}</div>` : ''}
   ${!res.total && !res.rows.length ? '<div class="warn">ยังไม่มีแถวตัวอย่างสำหรับตารางนี้ — รัน <code>scripts/harvest_rmtlakedb.py</code> เพื่อดึงตัวอย่างจริงแยกตามบริษัท</div>'
    : res.rows.length ? `<div class="scroll"><table class="sample"><thead><tr>${t.cols.map((c, i) => `<th class="${i === res.colIdx && S.co && !S.sampleAll ? 'co' : ''}">${esc(c.n)}<small>${esc(c.b)}</small></th>`).join('')}</tr></thead><tbody>${res.rows.map(r => `<tr>${r.map((v, i) => `<td class="${i === res.colIdx && S.co && !S.sampleAll ? 'co' : ''}">${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
-   : `<div class="warn">ไม่มีแถวตัวอย่างของ <b>${esc(coLabel())}</b> ในตารางนี้${fixedSwitch} <button class="btn sm" id="clrco">ดูทุกบริษัท</button></div>`}
+   : `<div class="warn">ไม่มีแถวตัวอย่างของ <b>${esc(coLabel())}</b> ในตารางนี้${fixedSwitch} <button class="btn sm" id="clrco">Show All Companies</button></div>`}
  </div>`;
 }
 
@@ -1193,9 +1200,9 @@ function renderTable(t) {
  $('#tout').innerHTML = `
  <div class="crumb"><a href="#home" id="back">← ${S.q ? `Search “${esc(S.q)}”` : 'Search'}</a><span>/</span><a href="#model">Data Model · ${esc(d.th)}</a></div>
  <div class="thead">
-  <div class="row">${t.featured ? '<span class="badge b-honey">★ ตารางเด่น</span>' : ''}${certB(t)}${clsB(t)}${domB(t)}${subB(t)}${t.discovered ? '<span class="badge b-live">ดึงสดจาก DB</span>' : ''}</div>
+  <div class="row">${t.featured ? '<span class="star-pill" title="Key Table">★</span>' : ''}${domB(t)}${subB(t)}${t.discovered ? '<span class="badge b-live">Live</span>' : ''}</div>
   <h1 style="font-size:clamp(26px,3.8vw,38px)">${esc(t.th)}</h1>
-  <div class="tech"><code>${esc(full(t))}</code><button class="btn sm" data-copy="tname">คัดลอกชื่อตาราง</button><span id="tname" hidden>${esc(full(t))}</span></div>
+  <div class="tech"><code>${esc(full(t))}</code><button class="btn sm" data-copy="tname">Copy Table Name</button><span id="tname" hidden>${esc(full(t))}</span></div>
   <p style="font-size:16px;color:var(--ink-2);margin:2px 0 0">${esc(t.desc)}</p>
   ${qs.length ? `<div class="use"><span class="small muted" style="background:none;padding:0">ใช้ตอบคำถาม:</span>${qs.map(x => `<span>${esc(x.q)}</span>`).join('')}</div>` : ''}
  </div>
@@ -1261,7 +1268,7 @@ function renderModel() {
  const dc = {all: pool.length};
  pool.forEach(t => dc[t.domain] = (dc[t.domain] || 0) + 1);
 
- $('#dom').innerHTML = [{id: 'all', th: 'ทั้งหมด'}, ...activeDomains]
+ $('#dom').innerHTML = [{id: 'all', th: 'All'}, ...activeDomains]
   .map(d => `<button data-d="${d.id}" aria-pressed="${S.domf === d.id}">${d.color ? `<i class="dot" style="background:${d.color}"></i>` : ''}${esc(d.th)} <span class="muted">${dc[d.id] || 0}</span></button>`).join('');
  $('#dom').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.domf = b.dataset.d; renderModel(); };
 
@@ -1347,8 +1354,8 @@ function applyFocus() {
  svg.querySelectorAll('path.e').forEach(p => { const on = p.dataset.f === f || p.dataset.t === f; p.classList.toggle('lit', on); if (on) { lit.add(p.dataset.f); lit.add(p.dataset.t); } });
  svg.querySelectorAll('.tb').forEach(g => g.classList.toggle('lit', lit.has(g.dataset.id)));
 }
-$('#erd-all').onclick = e => { S.erdAll = !S.erdAll; e.target.setAttribute('aria-pressed', S.erdAll); e.target.textContent = S.erdAll ? 'แสดงเฉพาะคีย์' : 'แสดงทุกคอลัมน์'; drawErd(); };
-$('#erd-co').onclick = e => { S.erdCo = !S.erdCo; e.target.setAttribute('aria-pressed', S.erdCo); e.target.textContent = S.erdCo ? 'ซ่อนเส้น Company Code' : 'แสดงเส้น Company Code'; drawErd(); };
+$('#erd-all').onclick = e => { S.erdAll = !S.erdAll; e.target.setAttribute('aria-pressed', S.erdAll); e.target.textContent = S.erdAll ? 'Keys Only' : 'Show All Columns'; drawErd(); };
+$('#erd-co').onclick = e => { S.erdCo = !S.erdCo; e.target.setAttribute('aria-pressed', S.erdCo); e.target.textContent = S.erdCo ? 'Hide Company Lines' : 'Show Company Lines'; drawErd(); };
 $('#erd-clr').onclick = () => { S.focus = null; applyFocus(); };
 
 /* ---------- guide ---------- */
@@ -1363,7 +1370,7 @@ function renderGuide() {
    <p class="lead" style="margin:6px 0 0">สำหรับผู้ใช้ที่จะขอสิทธิ์ครั้งแรก และสำหรับ Data Owner / Steward ที่ดูแล RMTLakeDB catalog</p>
   </div>
  </div>
- <nav class="toc"><a href="#g-access">ขอสิทธิ์ &amp; แหล่งข้อมูล</a><a href="#g-company">บริษัทและ plant</a><a href="#g-harvest">ดึงข้อมูลสด</a><a href="#g-roles">บทบาท</a><a href="#g-trust">ความเชื่อถือ &amp; ความลับ</a><a href="#g-dq">คุณภาพข้อมูล</a><a href="#g-naming">มาตรฐานชื่อ</a><a href="#g-road">Roadmap</a></nav>
+ <nav class="toc"><a href="#g-access">Access &amp; Sources</a><a href="#g-company">Company &amp; Plant</a><a href="#g-harvest">Live Harvest</a><a href="#g-roles">Roles</a><a href="#g-trust">Trust &amp; Security</a><a href="#g-dq">Data Quality</a><a href="#g-naming">Naming Standards</a><a href="#g-road">Roadmap</a></nav>
 
  <div class="surface sec" id="g-access"><h2>ขอสิทธิ์ครั้งแรก ใช้เวลา 5 ขั้น</h2>
   <div class="flow">${cn.access.map((s, i) => `<div><b>ขั้นที่ ${i + 1}</b>${esc(s)}</div>`).join('')}</div>
@@ -1574,7 +1581,7 @@ $('#expHtmlBtn').onclick = () => {
   if (el) el.innerHTML = '';
  });
  const exEl = bodyClone.querySelector('#ex');
- if (exEl) exEl.innerHTML = 'ลองวางค่า:';
+ if (exEl) exEl.innerHTML = 'Try:';
  const coSel = bodyClone.querySelector('#co');
  if (coSel) coSel.innerHTML = '';
  bodyClone.querySelectorAll('script').forEach(s => s.remove());
